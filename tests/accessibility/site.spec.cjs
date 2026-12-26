@@ -1,0 +1,148 @@
+const { test, expect } = require('@playwright/test');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+const manifest = JSON.parse(readFileSync('public/__qa/manifest.json', 'utf8'));
+const axePath = require.resolve('axe-core/axe.min.js');
+const checksPath = path.resolve('tests/accessibility/checks.js');
+const home = manifest.prefix + '/';
+
+async function audit(page, profile = 'normal') {
+  await page.addScriptTag({ path: axePath });
+  await page.addScriptTag({ path: checksPath });
+  return page.evaluate((mode) => window.PortfolioA11y.audit(window, mode), profile);
+}
+
+for (const url of manifest.pages) {
+  test(`WCAG AA, reflow, enlarged text, and spacing: ${url}`, async ({ page }) => {
+    for (const width of manifest.widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url);
+      const result = await audit(page);
+      expect(result.layout, `Layout at ${width}px: ${url}`).toEqual([]);
+      expect(result.violations, `axe violations at ${width}px: ${url}`).toEqual([]);
+    }
+    for (const profile of ['text-200', 'text-spacing']) {
+      await page.setViewportSize({ width: 320, height: 900 });
+      await page.goto(url);
+      const result = await audit(page, profile);
+      expect(result.layout, `${profile} at 320px: ${url}`).toEqual([]);
+    }
+  });
+}
+
+test('skip link and filter controls work with the keyboard', async ({ page }) => {
+  await page.goto(home);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+  const filter = page.locator('[data-filter]:not([data-filter="*"])').first();
+  await filter.focus();
+  await page.keyboard.press('Enter');
+  await expect(filter).toBeFocused();
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  const visual = await filter.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { underline: style.textDecorationLine, weight: style.fontWeight };
+  });
+  expect(visual.underline).toContain('underline');
+  expect(Number(visual.weight)).toBeGreaterThanOrEqual(700);
+});
+
+test('all projects remain available with JavaScript disabled', async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 900 },
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto('http://127.0.0.1:4175' + home);
+    const projects = page.locator('[data-project]');
+    expect(await projects.count()).toBeGreaterThan(0);
+    for (const project of await projects.all()) await expect(project).toBeVisible();
+    await expect(page.locator('[data-archive-controls]')).toBeHidden();
+  } finally {
+    await context.close();
+  }
+});
+
+test('long tokens, tables, code, and large images do not create horizontal scrolling', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto(manifest.pages.find((url) => url.includes('airbnb-thesis')));
+  await page.locator('.project-body article').evaluate((article) => {
+    const token = 'LongUnbrokenContent'.repeat(40);
+    const paragraph = document.createElement('p');
+    paragraph.textContent = token;
+    const table = document.createElement('table');
+    const row = table.insertRow();
+    row.insertCell().textContent = token;
+    row.insertCell().textContent = token;
+    const code = document.createElement('pre');
+    code.textContent = token;
+    const image = document.createElement('img');
+    image.alt = 'Responsive image test fixture';
+    image.width = 4000;
+    image.height = 2000;
+    image.src =
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="4000" height="2000"><rect width="4000" height="2000" fill="black"/></svg>',
+      );
+    article.append(paragraph, table, code, image);
+  });
+  await page.locator('.project-body article img').evaluate((image) => image.decode());
+  const result = await audit(page, 'text-spacing');
+  expect(result.layout).toEqual([]);
+});
+
+test('reduced motion preference is honored', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(home);
+  expect(await page.locator('html').evaluate((node) => getComputedStyle(node).scrollBehavior)).toBe(
+    'auto',
+  );
+  expect(
+    await page
+      .locator('.card-image svg')
+      .first()
+      .evaluate((node) => getComputedStyle(node).transitionDuration),
+  ).toBe('0s');
+});
+
+test('forced colors retain a visible selected-filter cue', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Forced-color emulation is checked in Chromium.');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto(home);
+  const filter = page.locator('[data-filter]:not([data-filter="*"])').first();
+  await filter.click();
+  expect(await filter.evaluate((node) => getComputedStyle(node).textDecorationLine)).toContain(
+    'underline',
+  );
+  expect(
+    await filter.evaluate((node) => parseFloat(getComputedStyle(node).outlineWidth)),
+  ).toBeGreaterThanOrEqual(2);
+});
+
+test('color-vision simulations preserve non-color filter cues', async ({
+  page,
+  browserName,
+}, testInfo) => {
+  test.skip(browserName !== 'chromium', 'Chromium CDP provides color-vision emulation.');
+  const session = await page.context().newCDPSession(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const type of ['protanopia', 'deuteranopia', 'tritanopia', 'achromatopsia']) {
+    await session.send('Emulation.setEmulatedVisionDeficiency', { type });
+    await page.goto(home);
+    const filter = page.locator('[data-filter]:not([data-filter="*"])').first();
+    await filter.click();
+    await expect(filter).toHaveAttribute('aria-pressed', 'true');
+    expect(await filter.evaluate((node) => getComputedStyle(node).textDecorationLine)).toContain(
+      'underline',
+    );
+    await filter.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: testInfo.outputPath(`${type}.png`) });
+  }
+  await session.detach();
+});

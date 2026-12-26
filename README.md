@@ -164,7 +164,7 @@ The examples below assume a personal-site repository named `SukanyaSharma.github
 
 If the included `.github/workflows/pages.yml` is already active in your repository, disable its **Publish portfolio to GitHub Pages** workflow before using branch publishing: open **Actions → that workflow → … → Disable workflow**. Let an already-running deployment finish or cancel it. Keep GitHub Actions available for GitHub's own Pages publishing job; disable only this custom workflow.
 
-The supplied workflow is an alternative deployment method. Leaving it active would allow a push to `main` to deploy independently of the `gh-pages` branch.
+The supplied workflow is an alternative deployment method and runs manually only. It never deploys automatically on pushes. Disable it when using branch publishing to avoid an accidental manual deployment through a second method.
 
 ### 2. Build the website
 
@@ -261,9 +261,9 @@ To use the included workflow instead of manually updating `gh-pages`:
 1. Add this package's contents at the root of the source repository, including `.github/workflows/pages.yml` and other dotfiles.
 2. Use `main`, or change the workflow's trigger to your source branch.
 3. Select **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-4. Enable **Publish portfolio to GitHub Pages**, then push to `main` or run it manually.
+4. Enable **Publish portfolio to GitHub Pages**, then select **Run workflow** on `main` after content review is complete. This workflow is manual-only.
 
-The workflow installs pinned tools and development dependencies, obtains the actual Pages URL, installs accessibility test browsers, runs `just ci` and `just release`, and deploys `public/` as an artifact only after those checks pass. Use one publishing method at a time. Publishing to your account has not been performed here.
+The workflow installs pinned tools and development dependencies, obtains the actual Pages URL, installs accessibility test browsers, runs `just ci` and `just release`, and deploys `public/` as an artifact only after those checks pass. Use one publishing method at a time. Publishing has not been performed here. Repository visibility remains private; this workflow does not change visibility or GitHub Pages availability under your account's plan.
 
 ## Search discovery and indexing
 
@@ -304,6 +304,8 @@ Official guidance: [Google technical requirements](https://developers.google.com
 ## Continuous integration, linting, tests, and dead links
 
 `.github/workflows/ci.yml` defines **Portfolio CI**. It runs on each push and pull request for source branches containing the workflow, and can be run manually. There are no branch-name or path filters. The separate `gh-pages` branch contains compiled files, not source workflows; GitHub's Pages publishing job handles that branch.
+
+The initial infrastructure-only commit on `main` has an `.initial-content-review` marker and no `content/` directory while the first portfolio copy awaits review. CI still runs lint and independent Python script tests in that stage. The content PR removes the marker and adds the Markdown, enabling the full build, DOM, accessibility, SEO, and dead-link checks. A marker alongside content, or a missing homepage after the marker is removed, fails CI. Do not add this marker back to skip site checks on later changes.
 
 Keep **Portfolio CI** enabled when using `gh-pages` branch publishing. Disable only the optional **Publish portfolio to GitHub Pages** workflow, as described above. The quality workflow is read-only and does not deploy or require repository secrets. It also runs browser accessibility and responsive-layout checks after installing development-only Chromium and WebKit engines.
 

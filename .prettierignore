@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+.tools/
+.openai/
+public/
+static/assets/
+dist/
+reports/
+resources/
+layouts/

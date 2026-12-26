@@ -1,0 +1,10 @@
+User-agent: *
+{{ if hugo.IsServer -}}
+Disallow: /
+{{ else -}}
+Disallow:
+{{ end }}
+{{ $base := urls.Parse site.BaseURL -}}
+{{ if and (in (slice "http" "https") $base.Scheme) (ne $base.Host "") -}}
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{ end }}

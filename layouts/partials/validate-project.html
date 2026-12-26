@@ -1,0 +1,6 @@
+{{- if not .Title -}}{{ errorf "%s: title is required" .File.Path }}{{- end -}}
+{{- if not .Description -}}{{ errorf "%s: description is required" .File.Path }}{{- end -}}
+{{- $page := . -}}
+{{- range slice "category" "experience_type" "period" "organization" "place" "role" "illustration" -}}
+  {{- if not (index $page.Params .) -}}{{ errorf "%s: %s is required for a published project" $page.File.Path . }}{{- end -}}
+{{- end -}}

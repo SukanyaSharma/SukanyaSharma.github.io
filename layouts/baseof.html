@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{{ partial "seo.html" . }}
+<link rel="icon" type="image/svg+xml" href="{{ "assets/favicon.svg" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/style.css" | relURL }}">
+{{ if or .IsHome (eq .Section "projects") }}<script src="{{ "assets/filter.js" | relURL }}" defer></script>{{ end }}
+</head><body>{{ partial "header.html" . }}{{ block "main" . }}{{ end }}{{ partial "footer.html" . }}</body></html>

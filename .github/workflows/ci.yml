@@ -1,0 +1,80 @@
+name: Portfolio CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    name: Lint, tests, accessibility, and dead links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Identify the initial content-review stage
+        id: content
+        shell: bash
+        run: |
+          if [ -f .initial-content-review ]; then
+            test ! -d content
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Portfolio content is awaiting its first review PR; lint and script tests still run."
+          else
+            test -f content/_index.md
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Set up Node for development checks
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned Hugo and just
+        run: |
+          sh scripts/install_tools.sh
+          echo "$GITHUB_WORKSPACE/.tools/bin" >> "$GITHUB_PATH"
+      - name: Install development dependencies
+        run: just dev-setup
+      - name: Lint source and documentation
+        run: just lint
+      - name: Test independent build-validation scripts
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+      - name: Test builds, authoring, search metadata, filtering, and the link checker
+        if: steps.content.outputs.ready == 'true'
+        run: just test
+      - name: Install accessibility test browsers
+        if: steps.content.outputs.ready == 'true'
+        run: just browsers
+      - name: Check accessibility and responsive behavior
+        if: steps.content.outputs.ready == 'true'
+        run: just a11y
+      - name: Check internal and external links
+        if: steps.content.outputs.ready == 'true'
+        run: just links
+      - name: Save the external-link report
+        if: always() && steps.content.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-check-report
+          path: reports/link-check.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Save accessibility results
+        if: always() && steps.content.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-report
+          path: |
+            reports/accessibility.json
+            reports/accessibility-html/
+            reports/accessibility-results/
+          if-no-files-found: warn
+          retention-days: 14

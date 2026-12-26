@@ -1,0 +1,4 @@
+{{ $home := site.Home }}
+<a class="skip" href="#main">{{ $home.Params.ui.skip }}</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="{{ $home.RelPermalink }}">{{ $home.Params.name }} <span>{{ $home.Params.credential }}</span></a>
+<nav class="nav" aria-label="{{ $home.Params.ui.navigation }}">{{ range $home.Params.navigation }}<a{{ if eq .anchor "contact" }} class="contact-nav"{{ end }} href="{{ $home.RelPermalink }}#{{ .anchor }}">{{ .label }}</a>{{ end }}</nav></div></header>

@@ -1,0 +1,11 @@
+{
+  "timeout_seconds": 15,
+  "retries": 2,
+  "workers": 4,
+  "exclude": [
+    {
+      "url": "https://www.linkedin.com/in/sharma-sukanya/",
+      "reason": "LinkedIn returns HTTP 999 to automated clients. Check the profile manually; this exception does not verify that the profile is live."
+    }
+  ]
+}

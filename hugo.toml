@@ -1,0 +1,10 @@
+baseURL = '/'
+locale = 'en-US'
+timeZone = 'America/New_York'
+disableKinds = ['taxonomy', 'term', 'RSS']
+enableRobotsTXT = true
+publishDir = 'public'
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.goldmark.parser.attribute]
+  block = true

@@ -1,0 +1,2 @@
+{{- $name := . | default "housing" -}}{{- $path := printf "static/assets/%s.svg" $name -}}
+{{- if fileExists $path -}}{{ readFile $path | safeHTML }}{{- else -}}{{ errorf "Missing illustration %q; run just assets and select a valid illustration in Markdown" $name }}{{- end -}}
