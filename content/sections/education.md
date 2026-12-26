@@ -17,6 +17,13 @@ Completed during my Master of Urban Planning studies at the University of Illino
 - **[Dangers of a Single Story: A Case Study of Dharavi ‘Slum’ in Mumbai, India](https://www.academia.edu/30774720/Dangers_of_a_Single_Story_A_case_study_of_Dharavi_Slum_in_Mumbai_India)** — Graduate essay exploring narratives about informal settlements.
 - **[The Tale of Two Cities – New York & Mumbai](https://www.academia.edu/30774684/The_tale_of_two_cities_New_York_and_Mumbai)** — Graduate essay on comparative urbanism and globalization.
 
+### Graduate video essays
+
+Whiteboard video essays created by Sukanya Sharma during graduate studies at UIUC.
+
+- **[The Sharing Economy and Urban Housing: The Case of Airbnb](https://youtu.be/_KE53uTM32o)** — Examines casual and commercial hosting, the conversion of long-term rentals to short-term accommodation, housing affordability, displacement, and the role of regulation.
+- **[Ethics in Urban Planning: Navigating Competing Public Interests](https://youtu.be/C_XwPG7W52o)** — Explores ethical dilemmas in planning through examples of land acquisition, urban expansion, and displacement, considering social justice, economic efficiency, environmental protection, and professional integrity.
+
 ### Bachelor of Planning
 
 School of Planning and Architecture, New Delhi · 2012–2016
