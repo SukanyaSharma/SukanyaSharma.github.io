@@ -1,0 +1,50 @@
+---
+title: Local Action Units Resource Guide
+card_title: Making affordable housing programs easier to administer
+description: A municipal resource guide informed by research and engagement on the administration of locally created affordable housing.
+category: Housing
+experience_type: Professional
+period: 2024–2025
+weight: 3
+organization: Metropolitan Area Planning Council
+place: Greater Boston, Massachusetts
+role: Project manager
+featured: true
+featured_order: 2
+illustration: guide
+skills:
+  - Affordable housing
+  - Municipal engagement
+  - Applied research
+  - Resource development
+links:
+  - label: Explore the resource guide
+    url: https://mapc.ma/lau-resource-guide
+draft: false
+---
+
+## The planning question
+
+How can municipalities strengthen their capacity to administer and preserve locally created affordable housing?
+
+## Context
+
+Local Action Units connect local housing decisions with ongoing responsibilities for affordability. This project explored administrative capacity, rent increases, tenant protections, and the information municipalities need to manage these programs.
+
+## My contribution
+
+- Managed development of the resource guide with MAPC colleagues.
+- Coordinated municipal engagement and research with housing practitioners.
+- Translated research into practical information for municipal staff.
+
+## Outputs & current status
+
+- Municipal resource guide published in 2025
+- Municipal focus groups and practitioner interviews
+- Resource release webinar
+
+Guide published. The resource is an output of the project; long-term effects on local administration have not been measured here.
+
+## Collaboration & credits
+
+Developed at MAPC with participating municipalities and housing practitioners.
