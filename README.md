@@ -158,7 +158,9 @@ Generated files live in `static/assets/` and `public/`. They are ignored by Git 
 
 Keep Markdown, CSS, templates, scripts, and `justfile` on your source branch (normally `main`). Publish the **contents of generated `public/`** at the root of the separate `gh-pages` branch.
 
-The examples below assume a personal-site repository named `SukanyaSharma.github.io`. The repository must already exist, and Git must be configured with your name/email and authenticated for GitHub pushes. For a project repository such as `portfolio`, change both the repository URL and the build URL as shown below.
+This source repository is `SukanyaSharma/SukanyaSharma.github.io`; the personal-site examples below use its URL. Git must be configured with your name/email and authenticated for GitHub pushes. For an alternative project repository such as `portfolio`, change both the repository URL and the build URL as shown below.
+
+As of December 26, 2026, the repository remains private and the site is not published. Its GitHub Pages settings currently says **Upgrade or make this repository public to enable Pages**. Publishing therefore needs a repository-visibility decision or an account plan that supports Pages from private repositories. Do not change visibility or publish unreviewed content automatically; the initial copy is in PR #1 for review.
 
 ### 1. Choose one publishing method
 
@@ -276,7 +278,7 @@ Published pages contain the full Markdown-derived content and ordinary internal 
 
 `just check` and `just seo` validate metadata, duplicate titles/descriptions, crawler access, sitemap coverage, and JSON-LD. The authoring tests exercise both root and repository-path production URLs and verify draft/noindex exclusions. These checks run in source CI on every push and pull request. `just release` additionally rejects relative, local, or insecure base URLs. It validates generated files; it does not contact Google or confirm that GitHub is serving the site.
 
-Always build a deployment with the **actual final URL**, including the trailing slash. The repository names below are examples until your repository is chosen:
+Always build a deployment with the **actual final URL**, including the trailing slash. This repository uses the personal-site row; the other rows illustrate alternative deployments:
 
 | Hosting choice                       | Build base URL                               | Sitemap to submit after deployment                      |
 | ------------------------------------ | -------------------------------------------- | ------------------------------------------------------- |

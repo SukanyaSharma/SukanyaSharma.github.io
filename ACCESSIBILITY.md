@@ -34,7 +34,9 @@ The phone-width homepage and enlarged-spacing project layout were visually inspe
 
 ## Automated CI coverage
 
-The Playwright 1.66.1 suite in `tests/accessibility/site.spec.cjs` shares the browser audit helper used in local verification. Its Chromium/WebKit configuration collects 44 tests, including additional keyboard, no-JavaScript, synthetic-content, motion, forced-color, and color-vision cases. Test discovery was validated locally. The complete headless two-engine suite and specialized color-vision/forced-color cases have not been executed in GitHub Actions in this session; repository access is still pending.
+The Playwright 1.66.1 suite in `tests/accessibility/site.spec.cjs` shares the browser audit helper used in local verification. Its Chromium/WebKit configuration collects 44 tests, including additional keyboard, no-JavaScript, synthetic-content, motion, forced-color, and color-vision cases.
+
+On December 26, 2026, [GitHub Actions run 52019140526](https://github.com/SukanyaSharma/SukanyaSharma.github.io/actions/runs/52019140526) completed successfully for content commit `4a4343f3a7059d7769e56ff102b8e9abfc8cfd4e`: **42 browser tests passed, zero failed, and two were intentionally skipped**. The skipped cases are WebKit forced-color and color-vision emulation; both specialized cases passed in Chromium. The same run passed lint, authoring/DOM/script tests, static SEO checks for all 16 pages, and link validation. Five external links passed; the documented LinkedIn exception was reported as skipped and still needs manual review.
 
 Run `just dev-setup`, `just browsers`, and `just a11y` to run that suite. `just ci` includes it. CI saves machine-readable/HTML results and diagnostic files in the accessibility artifact. Temporary audit files are removed before publishing.
 
