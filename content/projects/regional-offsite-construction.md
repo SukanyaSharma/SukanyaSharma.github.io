@@ -1,0 +1,50 @@
+---
+title: Greater Boston Regional Offsite Construction Strategy
+card_title: A regional approach to offsite housing
+description: Coordinating a regional strategy to expand offsite housing construction through research on regulation, development demand, workforce, and manufacturing facility siting.
+category: Housing
+experience_type: Professional
+period: 2024–present
+weight: 1
+organization: Metropolitan Area Planning Council
+place: Greater Boston, Massachusetts
+role: Co-project manager
+featured: true
+featured_order: 1
+illustration: housing
+skills:
+  - Regional coordination
+  - Housing systems
+  - Policy research
+  - Project management
+links:
+  - label: Read the public industry RFI
+    url: https://www.mapc.org/wp-content/uploads/2026/02/MAPC-Greater-Boston-Regional-Offsite-Strategy-RFI-1.pdf
+draft: false
+---
+
+## The planning question
+
+What would it take for offsite housing production to become a more viable part of Greater Boston’s housing delivery system?
+
+## Context
+
+MAPC’s HUD PRO Housing initiative brings together municipal, state, industry, and workforce perspectives to examine the conditions needed for offsite construction. The work considers modular and panelized systems within a broader regional housing production strategy.
+
+## My contribution
+
+- Co-manage the initiative with MAPC colleagues and coordinate research across four working groups.
+- Connect work on regulatory barriers, development pipeline, workforce and labor, and facility siting.
+- Support partner engagement, industry input, and the development of practical regional recommendations.
+
+## Outputs & current status
+
+- Regional strategy research and partner coordination
+- Industry request for information
+- Working group research and recommendations in development
+
+Ongoing. The strategy and recommendations are being developed; implementation outcomes are not yet established.
+
+## Collaboration & credits
+
+A collaborative MAPC initiative with municipal, state, research, industry, and workforce partners. Project leadership and outputs are shared with the MAPC team.
