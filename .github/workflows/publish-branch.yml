@@ -1,0 +1,50 @@
+name: Build gh-pages branch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-gh-pages-branch
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned Hugo and just
+        run: |
+          sh scripts/install_tools.sh
+          echo "$GITHUB_WORKSPACE/.tools/bin" >> "$GITHUB_PATH"
+      - name: Build and validate production output
+        env:
+          HUGO_BASEURL: https://sukanyasharma.github.io/
+          HUGO_GOOGLE_SITE_VERIFICATION: ${{ vars.HUGO_GOOGLE_SITE_VERIFICATION }}
+          HUGO_BING_SITE_VERIFICATION: ${{ vars.HUGO_BING_SITE_VERIFICATION }}
+        run: |
+          just release
+          touch public/.nojekyll
+      - name: Publish generated files to gh-pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          deploy="$(mktemp -d)"
+          git init -b gh-pages "$deploy"
+          git -C "$deploy" remote add origin "$(git remote get-url origin)"
+          git -C "$deploy" config http.https://github.com/.extraheader "$(git config --get http.https://github.com/.extraheader)"
+          if git -C "$deploy" ls-remote --exit-code --heads origin gh-pages; then
+            git -C "$deploy" fetch origin gh-pages
+            git -C "$deploy" reset --hard FETCH_HEAD
+            git -C "$deploy" rm -r --ignore-unmatch .
+          fi
+          cp -a public/. "$deploy/"
+          git -C "$deploy" add --all
+          git -C "$deploy" config user.name github-actions[bot]
+          git -C "$deploy" config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          if ! git -C "$deploy" diff --cached --quiet; then
+            git -C "$deploy" commit -m "Publish portfolio from $GITHUB_SHA"
+            git -C "$deploy" push origin gh-pages
+          fi
