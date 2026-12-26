@@ -15,3 +15,13 @@ events:
 ---
 
 Conversations on housing production and regional approaches to offsite construction.
+
+### Media coverage
+
+**[Can robots — and a new approach to modular building — help Mass. add housing?](https://www.masslive.com/news/2026/04/can-robots-and-a-new-approach-to-modular-building-help-mass-add-housing.html)**
+
+MassLive · Scott Kirsner · April 28, 2026
+
+Quoted as a regional land use planner on zoning, permitting, and inspection barriers and the potential role of modular construction in expanding housing production in Massachusetts.
+
+[Read the syndicated article](https://finance.yahoo.com/sectors/technology/articles/robots-approach-modular-building-help-095045057.html)
