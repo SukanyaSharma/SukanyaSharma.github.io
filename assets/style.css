@@ -2138,3 +2138,63 @@ body {
     width: 100%;
   }
 }
+
+/* Academic profile: native disclosures with visible keyboard focus. */
+.education-degree {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  background: var(--paper);
+}
+.education-degree + .education-degree {
+  margin-top: 1rem;
+  padding-top: clamp(0.85rem, 2vw, 1.5rem);
+}
+.education-record {
+  border: 1px solid var(--control-border);
+  border-radius: 0.5rem;
+  margin-top: 0.75rem;
+}
+.education-record > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-radius: 0.45rem;
+}
+.education-record > summary::-webkit-details-marker {
+  display: none;
+}
+.education-record > summary::after {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.education-record[open] > summary::after {
+  transform: rotate(225deg);
+}
+.education-record-content,
+.education-record > .education-work {
+  padding: 0.75rem 1rem 1rem;
+  margin: 0;
+  border: 0;
+}
+.education-milestone-date {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.education-timeline {
+  margin-top: 0.75rem;
+}
+.education-work-content li {
+  padding: 0.5rem;
+  background: var(--surface);
+  border-radius: 0.35rem;
+}
