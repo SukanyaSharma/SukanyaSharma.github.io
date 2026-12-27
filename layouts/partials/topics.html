@@ -2,7 +2,6 @@
 <section class="topic-map" aria-labelledby="topic-map-title">
 <h3 id="topic-map-title">Explore overlapping topics</h3>
 <p>Choose one or more topics to find work at their intersection. Regional planning describes the scale of work and can overlap with any subject.</p>
-<div data-topic-controls hidden>
 <svg class="topic-map-diagram" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
 <ellipse class="topic-region" cx="180" cy="150" rx="170" ry="76"/>
 <circle class="topic-housing" cx="109" cy="91" r="76"/>
@@ -18,6 +17,7 @@
 </g>
 </svg>
 <p class="topic-map-note">Conceptual diagram: areas and overlaps are not proportional to project counts. Select topics below for actual matches.</p>
+<div data-topic-controls hidden>
 <div class="filter-group" role="group" aria-label="Select overlapping topics">
 {{ range $mapTopics }}<button type="button" class="filter" data-map-topic="{{ . }}" aria-pressed="false" aria-controls="topic-map-results">{{ . }}</button>{{ end }}
 <button type="button" class="filter" data-map-reset aria-controls="topic-map-results">Clear topics</button>
