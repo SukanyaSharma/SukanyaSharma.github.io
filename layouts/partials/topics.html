@@ -27,7 +27,7 @@
 <ul id="topic-map-results" class="topic-map-results">
 {{ range (where site.RegularPages "Section" "projects").ByWeight }}
 {{ $tags := slice .Params.category }}
-{{ with index site.Data.topic_map .File.ContentBaseName }}{{ $tags = $tags | append . }}{{ end }}
+{{ with index hugo.Data.topic_map .File.ContentBaseName }}{{ $tags = $tags | append . }}{{ end }}
 {{ with .Params.topics }}{{ $tags = $tags | append . }}{{ end }}
 {{ $tags = $tags | uniq }}
 <li data-map-project data-map-tags="{{ delimit $tags "|" }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="topic-map-tags">{{ delimit $tags " · " }}</span></li>
