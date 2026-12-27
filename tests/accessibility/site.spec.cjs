@@ -12,11 +12,18 @@ async function audit(page, profile = 'normal') {
   return page.evaluate((mode) => window.PortfolioA11y.audit(window, mode), profile);
 }
 
+async function expandEducationWork(page) {
+  for (const summary of await page.locator('#research details:not([open]) > summary').all()) {
+    await summary.click();
+  }
+}
+
 for (const url of manifest.pages) {
   test(`WCAG AA, reflow, enlarged text, and spacing: ${url}`, async ({ page }) => {
     for (const width of manifest.widths) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(url);
+      if (url === home) await expandEducationWork(page);
       const result = await audit(page);
       expect(result.layout, `Layout at ${width}px: ${url}`).toEqual([]);
       expect(result.violations, `axe violations at ${width}px: ${url}`).toEqual([]);
@@ -24,6 +31,7 @@ for (const url of manifest.pages) {
     for (const profile of ['text-200', 'text-spacing']) {
       await page.setViewportSize({ width: 320, height: 900 });
       await page.goto(url);
+      if (url === home) await expandEducationWork(page);
       const result = await audit(page, profile);
       expect(result.layout, `${profile} at 320px: ${url}`).toEqual([]);
     }
@@ -61,6 +69,39 @@ test('all projects remain available with JavaScript disabled', async ({ browser 
     expect(await projects.count()).toBeGreaterThan(0);
     for (const project of await projects.all()) await expect(project).toBeVisible();
     await expect(page.locator('[data-archive-controls]')).toBeHidden();
+  } finally {
+    await context.close();
+  }
+});
+
+test('education work expands and collapses with the keyboard without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 900 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4175' + home);
+    const groups = page.locator('#research details');
+    test.skip((await groups.count()) === 0, 'Education work groups are not configured.');
+    for (const group of await groups.all()) {
+      const summary = group.locator('summary');
+      const body = group.locator('.education-work-content');
+      await expect(body).toBeHidden();
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      await expect(body).toBeVisible();
+      await expect(summary).toBeFocused();
+      const layout = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        viewport: document.documentElement.clientWidth,
+      }));
+      expect(layout.width).toBeLessThanOrEqual(layout.viewport + 1);
+      await page.keyboard.press('Space');
+      await expect(body).toBeHidden();
+    }
   } finally {
     await context.close();
   }
