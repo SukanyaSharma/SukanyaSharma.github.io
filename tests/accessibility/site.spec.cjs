@@ -276,3 +276,50 @@ test('explorer starts empty with controls left and projects right on desktop', a
   expect(auditResult.violations).toEqual([]);
   await explorer.screenshot({ path: testInfo.outputPath('explorer-phone-initial.png') });
 });
+
+test('engagements have static tags and media is prominent across desktop and phone', async ({
+  page,
+  browser,
+}, testInfo) => {
+  await page.goto(home);
+  const media = page.locator('#media');
+  test.skip((await media.count()) === 0, 'Structured media coverage is not configured.');
+  await expect(page.locator('#speaking input, #speaking select, #speaking button')).toHaveCount(0);
+  const engagements = page.locator('[data-engagement]');
+  expect(await engagements.count()).toBeGreaterThan(0);
+  for (const entry of await engagements.all()) {
+    await expect(entry).toBeVisible();
+    const tag = entry.locator('.engagement-tag');
+    expect(['Conference', 'Public meeting', 'Other']).toContain(await tag.innerText());
+    expect(await tag.evaluate((node) => node.tagName)).toBe('SPAN');
+  }
+  const original = page.locator('[data-media-coverage] h4 a');
+  await expect(original).toHaveAttribute('href', /masslive\.com/);
+  await expect(page.locator('[data-media-coverage]')).toContainText('MassLive');
+  await expect(page.locator('[data-media-coverage]')).toContainText('Scott Kirsner');
+  await expect(page.locator('[data-media-coverage]')).toContainText('April 28, 2026');
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const coverage = await media.boundingBox();
+    const section = await page.locator('#speaking').boundingBox();
+    const events = await page.locator('.talk-list').boundingBox();
+    expect(coverage.width).toBeGreaterThanOrEqual(section.width * 0.95);
+    expect(coverage.y + coverage.height).toBeLessThanOrEqual(events.y + 1);
+    const result = await audit(page);
+    expect(result.layout).toEqual([]);
+    expect(result.violations).toEqual([]);
+    await page
+      .locator('#speaking')
+      .screenshot({ path: testInfo.outputPath(`engagements-media-${width}.png`) });
+  }
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const noScript = await context.newPage();
+    await noScript.goto('http://127.0.0.1:4175' + home);
+    await expect(noScript.locator('#media')).toBeVisible();
+    for (const entry of await noScript.locator('[data-engagement]').all())
+      await expect(entry).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});

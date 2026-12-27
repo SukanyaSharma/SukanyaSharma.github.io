@@ -1641,22 +1641,6 @@ html[data-a11y-text-spacing] p {
   }
 }
 
-.engagement-controls {
-  margin-block: 1rem;
-  max-inline-size: 36rem;
-}
-.engagement-controls label {
-  display: block;
-  margin-bottom: 0.4rem;
-}
-.engagement-controls input {
-  width: 100%;
-  border: 2px solid var(--control-border);
-  background: var(--paper);
-  color: var(--ink);
-  padding: 0.5rem;
-}
-
 /* Folder shortcuts supplement the ordinary site navigation. */
 .folder-navigation {
   display: grid;
@@ -1908,5 +1892,77 @@ html[data-a11y-text-spacing] p {
   .topic-action-show-all[aria-pressed='true'] {
     outline: 2px solid Highlight;
     outline-offset: 2px;
+  }
+}
+
+/* Static engagement tags and a full-width, prominent media feature. */
+.engagement-tag {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.25rem;
+  background: var(--white);
+  color: var(--deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.media-coverage {
+  margin-bottom: 2.5rem;
+  width: 100%;
+  min-width: 0;
+}
+.media-coverage > h3 {
+  margin: 0 0 1rem;
+  font: 1.6rem var(--serif);
+}
+.media-list {
+  display: grid;
+  gap: 1.25rem;
+}
+.media-card {
+  min-width: 0;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--deep);
+  border-radius: 0.35rem;
+  background: var(--white);
+}
+.media-card .media-outlet {
+  margin: 0 0 0.5rem;
+  color: var(--deep);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.media-card h4 {
+  max-width: 45ch;
+  margin: 0 0 0.75rem;
+  font: 1.7rem/1.35 var(--serif);
+}
+.media-byline {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.media-description {
+  max-width: 75ch;
+}
+.media-description p {
+  margin: 0;
+}
+.media-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+@media (max-width: 760px) {
+  .media-card {
+    padding: 1.25rem;
+  }
+  .media-card h4 {
+    font-size: 1.4rem;
   }
 }

@@ -414,7 +414,7 @@ Whenever recipes, script names, output folders, prerequisites, lint/link-check c
 
 ## Notes, reading and engagements
 
-Edit `content/sections/notes.md` and `content/sections/reading.md` to add entries using Markdown headings, dates and links. Both sections appear on the homepage. Edit `content/sections/speaking.md` to add events; optional `scope`, `event_type`, `topics` and `description` fields appear in the engagement list. Use invited roles only when confirmed. The engagement search matches visible event text. Content changes require a review pull request.
+Edit `content/sections/notes.md` and `content/sections/reading.md` to add entries using Markdown headings, dates and links. Both sections appear on the homepage. Edit `content/sections/speaking.md` to add events; `tag` provides a static Conference, Public meeting, or Other label, while `event_type` retains the more specific type for the source record. Optional `scope`, `topics`, and `description` appear in the engagement list. Use invited roles only when confirmed. Every engagement is visible without a search or filter control. Add existing media coverage to `media_items` with `title`, `url`, `publication`, `author`, `date`, `iso_date`, `description`, and optional `related_links`. `media_heading` labels a full-width coverage section before the event list, rendered by `layouts/partials/engagements.html`. Keep the Markdown body to the section introduction so media is not squeezed into the summary column. Content changes require a review pull request.
 
 ## Individual notes and reading entries
 
