@@ -23,6 +23,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(404)
         elif self.path == "/forbidden":
             self.send_response(403)
+        elif self.path == "/limited":
+            type(self).attempts += 1
+            self.send_response(429)
         elif self.path == "/temporary":
             type(self).attempts += 1
             self.send_response(503 if type(self).attempts == 1 else 200)
@@ -66,6 +69,14 @@ class ExternalLinkTests(unittest.TestCase):
             result = check_url(self.base + "/temporary", retries=1)
         self.assertEqual(result.state, "passed")
         self.assertEqual(Handler.attempts, 2)
+
+    def test_persistent_rate_limit_is_warning_after_retries(self):
+        Handler.attempts = 0
+        with patch("scripts.check_external_links.time.sleep"):
+            result = check_url(self.base + "/limited", retries=2)
+        self.assertEqual(result.state, "warning")
+        self.assertEqual(result.status, 429)
+        self.assertEqual(Handler.attempts, 3)
 
     def test_network_failures_remain_failures(self):
         with patch(
