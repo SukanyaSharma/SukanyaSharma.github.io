@@ -26,3 +26,5 @@ My work includes helping municipalities plan for multifamily housing and develop
 Before joining MAPC, I worked on regional economic and workforce development at the Champaign County Regional Planning Commission in Illinois, including labor market analysis and regional economic planning.
 
 I have a Master of Urban Planning from the University of Illinois at Urbana-Champaign and a Bachelor of Planning from the School of Planning and Architecture, New Delhi. I'm certified through the American Institute of Certified Planners (AICP).
+
+I'm also a working mother of two young children.
