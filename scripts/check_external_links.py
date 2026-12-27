@@ -106,6 +106,9 @@ def check_url(url: str, timeout: int = 15, retries: int = 2) -> Result:
             if result.status == 429:
                 result.state = "warning"
                 result.detail += "; rate limit persists after retries; verify manually"
+            elif result.status is None or result.status in RETRYABLE_STATUS:
+                result.state = "warning"
+                result.detail += "; temporary failure persists after retries; verify manually"
             return result
         time.sleep(min(2**attempt, 4))
     raise AssertionError("Unreachable retry state")
