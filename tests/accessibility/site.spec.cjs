@@ -13,8 +13,8 @@ async function audit(page, profile = 'normal') {
 }
 
 async function expandEducationWork(page) {
-  for (const summary of await page.locator('#research details:not([open]) > summary').all()) {
-    await summary.click();
+  for (const group of await page.locator('#research details').all()) {
+    if ((await group.getAttribute('open')) === null) await group.locator('summary').click();
   }
 }
 
