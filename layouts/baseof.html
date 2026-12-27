@@ -6,6 +6,6 @@
 <link rel="preload" href="{{ "assets/fonts/dm-sans-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "assets/fonts/fraunces-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "assets/fonts/ibm-plex-mono-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ "assets/style.css" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/style.css" | relURL }}?v={{ sha256 (readFile "styles/global.css") }}">
 {{ if or .IsHome (eq .Section "projects") }}<script src="{{ "assets/filter.js" | relURL }}" defer></script>{{ end }}
 </head><body>{{ partial "header.html" . }}{{ block "main" . }}{{ end }}{{ partial "footer.html" . }}</body></html>
