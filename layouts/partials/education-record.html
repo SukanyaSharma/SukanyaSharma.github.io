@@ -1,7 +1,11 @@
 {{ $page := .page }}
 {{ with .degree }}
+    {{ $degree := . }}
     {{ with .description }}<div class="education-degree-description">{{ $page.RenderString (dict "display" "block") . }}</div>{{ end }}
     {{ with .timeline }}
+    <details class="education-record">
+      <summary>{{ $degree.journey_label | default "Academic Journey" }}</summary>
+      <div class="education-record-content">
     <ol class="education-timeline">
       {{ range . }}
       <li class="education-milestone">
@@ -17,13 +21,18 @@
       </li>
       {{ end }}
     </ol>
+      </div>
+    </details>
     {{ end }}
-    <div class="education-work">
+    <details class="education-record">
+      <summary>{{ .work_label | default "Selected Academic Work" }}</summary>
+      <div class="education-work">
       {{ range .groups }}
       <details class="education-disclosure">
         <summary>{{ .title }}</summary>
         <div class="education-work-content">{{ $page.RenderString (dict "display" "block") .body }}</div>
       </details>
       {{ end }}
-    </div>
+      </div>
+    </details>
 {{ end }}
