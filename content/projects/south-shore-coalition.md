@@ -16,7 +16,9 @@ skills:
   - Facilitation
   - Municipal engagement
   - Regional coordination
-links: []
+links:
+  - label: MAPC subregional program
+    url: https://sites.google.com/view/mapc-subregions/the-subregions
 draft: false
 ---
 
