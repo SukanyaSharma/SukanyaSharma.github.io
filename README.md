@@ -409,3 +409,7 @@ When adding work samples, provide useful Markdown image alt text that describes 
 | Site still shows an old version      | Confirm the latest push reached the selected publishing branch and its Pages run completed, then refresh. |
 
 Whenever recipes, script names, output folders, prerequisites, lint/link-check configuration, CI, or publishing behavior change, update this README in the same source change. Run `just --list` to check that the documented recipe names still match the justfile.
+
+## Notes, reading and engagements
+
+Edit `content/sections/notes.md` and `content/sections/reading.md` to add entries using Markdown headings, dates and links. Both sections appear on the homepage. Edit `content/sections/speaking.md` to add events; optional `scope`, `event_type`, `topics` and `description` fields appear in the engagement list. Use invited roles only when confirmed. The engagement search matches visible event text. Content changes require a review pull request.
