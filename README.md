@@ -421,3 +421,7 @@ Add Markdown files under `content/notes/` or `content/reading/`. Use `title`, `d
 ## Content integrity
 
 Publish only user-confirmed facts or facts supported by reliable documentation. Do not invent roles, dates, outcomes, links, invitations, notes, reading entries or project imagery. Illustrations are decorative, not project documentation. Review sources and individual attribution before approving content changes. Where evidence is incomplete, omit unsupported specifics or retain the entry as a draft. Do not publish or link the historical CV.
+
+## Overlapping topic map
+
+The project map inherits primary categories from Markdown and uses additional reviewed classifications in `data/topic_map.yaml` (keyed by project filename without extension). Optional Markdown `topics` also contribute. Classifications are editorial labels, not new project facts. Select multiple topics to show their exact intersection. The diagram is schematic and does not encode project counts by area. The complete linked index remains available without JavaScript. Review new classifications in a content PR; do not infer regional scope solely from an employer's name.
