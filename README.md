@@ -417,3 +417,7 @@ Edit `content/sections/notes.md` and `content/sections/reading.md` to add entrie
 ## Individual notes and reading entries
 
 Add Markdown files under `content/notes/` or `content/reading/`. Use `title`, `description`, `date`, optional `topics` (a YAML list), and `draft: true` until reviewed. The section indexes and homepage list published entries automatically. Topic browsing combines existing project categories and skills, engagement topics, and optional note and reading topics. An engagement may specify a `project` using an existing Hugo page path. Do not add unverified content.
+
+## Content integrity
+
+Publish only user-confirmed facts or facts supported by reliable documentation. Do not invent roles, dates, outcomes, links, invitations, notes, reading entries or project imagery. Illustrations are decorative, not project documentation. Review sources and individual attribution before approving content changes. Where evidence is incomplete, omit unsupported specifics or retain the entry as a draft. Do not publish or link the historical CV.
