@@ -34,6 +34,7 @@ MAPC’s HUD PRO Housing initiative brings together municipal, state, industry, 
 ## My contribution
 
 - Co-manage the initiative with MAPC colleagues and coordinate research across four working groups.
+- Co-lead the project’s Advisory Committee with Adam Ploetz, connecting partner input and research across the four working groups.
 - Connect work on regulatory barriers, development pipeline, workforce and labor, and facility siting.
 - Support partner engagement, industry input, and the development of practical regional recommendations.
 
