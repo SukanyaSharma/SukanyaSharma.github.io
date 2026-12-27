@@ -1,9 +1,10 @@
 ---
-title: A foundation in planning.
-eyebrow: Education
+title: Education
+eyebrow: Background
 degrees:
   - id: graduate-study
     level: Graduate study
+    record_label: Graduate timeline and academic work
     title: Master of Urban Planning
     institution: University of Illinois at Urbana-Champaign
     period: 2016–2018
@@ -65,6 +66,7 @@ degrees:
           - **[Ethics in Urban Planning: Navigating Competing Public Interests](https://youtu.be/C_XwPG7W52o)** — Explores ethical dilemmas in planning through examples of land acquisition, urban expansion, and displacement, considering social justice, economic efficiency, environmental protection, and professional integrity.
   - id: undergraduate-study
     level: Undergraduate study
+    record_label: Undergraduate timeline and academic work
     title: Bachelor of Planning
     institution: School of Planning and Architecture, New Delhi
     period: 2012–2016

@@ -471,7 +471,7 @@ button {
   margin-top: 4rem;
 }
 .education h2 {
-  font-size: 2.3rem;
+  font-size: 1.75rem;
 }
 .education-row {
   margin-bottom: 1.6rem;
@@ -1085,10 +1085,10 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 5rem;
-  width: 5rem;
-  height: 5.5rem;
-  padding: 0.5rem;
+  flex: 0 0 3.5rem;
+  width: 3.5rem;
+  height: 4rem;
+  padding: 0.35rem;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 0.5rem;
@@ -1106,6 +1106,7 @@ button {
 }
 .education-degree-heading h3 {
   margin: 0 0 0.35rem;
+  font-size: 1.25rem;
 }
 .education-degree-description {
   margin-top: 1rem;
@@ -1202,17 +1203,26 @@ button {
 .education-disclosure + .education-disclosure {
   border-top: 1px solid var(--line);
 }
-.education-disclosure summary {
+.education-record {
+  margin-top: 0.75rem;
+}
+.education-record-content {
+  padding-top: 0.5rem;
+}
+.education-disclosure > summary,
+.education-record > summary {
   cursor: pointer;
   padding: 0.75rem 0.25rem;
   min-height: 44px;
   color: var(--deep);
   font-weight: 700;
 }
-.education-disclosure summary::marker {
+.education-disclosure > summary::marker,
+.education-record > summary::marker {
   color: var(--deep);
 }
-.education-disclosure summary:hover {
+.education-disclosure > summary:hover,
+.education-record > summary:hover {
   text-decoration: underline;
   text-underline-offset: 0.23em;
 }
@@ -1242,6 +1252,7 @@ button {
   }
 }
 @media print {
+  .education-record::details-content,
   .education-disclosure::details-content {
     content-visibility: visible;
   }
