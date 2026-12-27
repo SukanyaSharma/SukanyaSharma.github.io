@@ -92,25 +92,3 @@
   controls.hidden = false;
   update();
 })();
-
-(() => {
-  const controls = document.querySelector('[data-engagement-controls]');
-  if (!controls) return;
-  const search = document.querySelector('#engagement-search');
-  const rows = [...document.querySelectorAll('[data-engagement]')];
-  const count = document.querySelector('#engagement-count');
-  function update() {
-    const query = search.value.toLocaleLowerCase().trim();
-    let visible = 0;
-    for (const row of rows) {
-      row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
-      if (!row.hidden) visible++;
-    }
-    count.textContent = count.dataset.countTemplate
-      .replace('{visible}', visible)
-      .replace('{total}', rows.length);
-  }
-  search.addEventListener('input', update);
-  controls.hidden = false;
-  update();
-})();
