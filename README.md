@@ -429,3 +429,5 @@ The project map inherits primary categories from Markdown and uses additional re
 ## Homepage folder shortcuts
 
 Edit the `folder_groups` list in `content/_index.md` to change group labels, folder labels or destination anchors. The professional and interests styles distinguish the two groups through labels, layout, icon size and color. Each destination must exist on the homepage. Folder artwork is decorative SVG; links work without JavaScript. Existing navigation remains available.
+
+Project cards use the full project title. An optional `subtitle` in project Markdown frontmatter provides an italicized statement of project purpose; avoid unsupported outcomes or promotional claims.
