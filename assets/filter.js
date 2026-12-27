@@ -62,3 +62,35 @@
   controls.hidden = false;
   update();
 })();
+
+(() => {
+  const controls = document.querySelector('[data-topic-controls]');
+  if (!controls) return;
+  const buttons = [...controls.querySelectorAll('[data-map-topic]')];
+  const rows = [...document.querySelectorAll('[data-map-project]')];
+  const count = controls.querySelector('[data-map-count]');
+  function update() {
+    const selected = buttons
+      .filter((button) => button.getAttribute('aria-pressed') === 'true')
+      .map((button) => button.dataset.mapTopic);
+    let visible = 0;
+    for (const row of rows) {
+      const tags = row.dataset.mapTags.split('|');
+      row.hidden = !selected.every((topic) => tags.includes(topic));
+      if (!row.hidden) visible++;
+    }
+    count.textContent = visible + ' of ' + rows.length + ' projects';
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+      update();
+    });
+  }
+  controls.querySelector('[data-map-reset]').addEventListener('click', () => {
+    for (const button of buttons) button.setAttribute('aria-pressed', 'false');
+    update();
+  });
+  controls.hidden = false;
+  update();
+})();

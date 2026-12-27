@@ -1375,3 +1375,184 @@ html[data-a11y-text-spacing] p {
   padding: 0.65rem 0;
   min-block-size: 2.75rem;
 }
+
+/* Overlapping topic map: schematic geometry, exact matches in the index. */
+.topic-map {
+  margin-block: 2rem;
+}
+.topic-map-diagram {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin-inline: auto;
+}
+.topic-map-diagram circle,
+.topic-map-diagram ellipse {
+  stroke: currentColor;
+  stroke-width: 1.3;
+  fill-opacity: 0.14;
+}
+.topic-region {
+  fill: #8992a8;
+  stroke-dasharray: 5 3;
+}
+.topic-housing {
+  fill: #77977c;
+}
+.topic-land {
+  fill: #9c88aa;
+}
+.topic-economy {
+  fill: #b49b67;
+}
+.topic-map-labels {
+  fill: currentColor;
+  font-size: 12px;
+  font-weight: 600;
+}
+.topic-map-note,
+.topic-map-tags {
+  font-size: 0.875rem;
+}
+.topic-map-results {
+  padding-inline-start: 1.25rem;
+}
+.topic-map-results li {
+  margin-block: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.topic-map-tags {
+  display: block;
+}
+
+.topic-workforce {
+  fill: #6c9baa;
+}
+
+/* Folder shortcuts supplement the ordinary site navigation. */
+.folder-navigation {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 1.5rem 2rem;
+}
+.folder-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 0.25rem;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-radius: 0.5rem;
+}
+.folder-link svg {
+  width: 4rem;
+  max-width: 100%;
+  height: auto;
+  transition: transform 150ms ease;
+}
+.folder-back {
+  fill: #829b87;
+  stroke: #526b58;
+}
+.folder-paper {
+  fill: #faf8f2;
+}
+.folder-front {
+  fill: #a4b6a5;
+  stroke: #526b58;
+}
+.folder-link:nth-child(n + 4) .folder-back {
+  fill: #b5a184;
+}
+.folder-link:nth-child(n + 4) .folder-front {
+  fill: #d0c0a8;
+}
+.folder-link:hover span,
+.folder-link:focus-visible span {
+  text-decoration: underline;
+}
+.folder-link:hover svg,
+.folder-link:focus-visible svg {
+  transform: translateY(-3px);
+}
+@media (max-width: 700px) {
+  .folder-navigation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .folder-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder-link svg {
+    transition: none;
+  }
+  .folder-link:hover svg,
+  .folder-link:focus-visible svg {
+    transform: none;
+  }
+}
+
+.folder-navigation {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.folder-group {
+  min-width: 0;
+}
+.folder-group-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+.folder-group-items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.folder-group-interests {
+  border-inline-start: 1px solid currentColor;
+  padding-inline-start: 1rem;
+}
+.folder-group-interests .folder-group-items {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.folder-group-professional .folder-link .folder-back {
+  fill: #829b87;
+}
+.folder-group-professional .folder-link .folder-front {
+  fill: #a4b6a5;
+}
+.folder-group-interests .folder-link .folder-back {
+  fill: #b5a184;
+}
+.folder-group-interests .folder-link .folder-front {
+  fill: #d0c0a8;
+}
+.folder-group-interests .folder-link svg {
+  width: 3.25rem;
+}
+@media (max-width: 760px) {
+  .folder-navigation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .folder-group-interests {
+    border-inline-start: 0;
+    border-block-start: 1px solid currentColor;
+    padding-inline-start: 0;
+    padding-block-start: 0.75rem;
+  }
+}
+@media (max-width: 480px) {
+  .folder-group-professional .folder-group-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
