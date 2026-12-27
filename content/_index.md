@@ -22,12 +22,12 @@ folder_groups:
     items:
       - label: Projects
         anchor: archive
-      - label: Research & writing
+      - label: About Me
+        anchor: about
+      - label: Academic Profile
         anchor: research
       - label: Speaking & media
         anchor: speaking
-      - label: About
-        anchor: about
   - label: Other interests
     style: interests
     items:
@@ -46,8 +46,10 @@ navigation:
     anchor: notes
   - label: Reading
     anchor: reading
-  - label: About
+  - label: About Me
     anchor: about
+  - label: Academic Profile
+    anchor: research
   - label: Connect
     anchor: contact
 copyright: © 2026 Sukanya Sharma
