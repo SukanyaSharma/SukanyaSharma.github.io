@@ -38,7 +38,7 @@ Graduate research work at the Center for Culturally Responsive Evaluation and As
 - Research and communications support
 - Conference programming and coordination
 
-Graduate assistantship during 2017–2018.
+Two-semester graduate assistantship during 2017–2018.
 
 ## Collaboration & credits
 

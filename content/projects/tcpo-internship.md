@@ -6,7 +6,7 @@ category: Land use
 experience_type: Professional
 period: '2015'
 weight: 14
-organization: Town and Country Planning Organization, Government of India
+organization: Town and Country Planning Organization, Ministry of Urban Development, Government of India
 place: New Delhi, India
 role: Planning intern
 featured: false
@@ -37,7 +37,7 @@ An internship at the Town and Country Planning Organization in New Delhi provide
 
 - Planning research and appraisal support
 
-Internship completed in 2015. Specific contributions are described at the level supported by the résumé.
+Summer internship completed in 2015. Specific contributions are described at the level supported by the résumé.
 
 ## Collaboration & credits
 

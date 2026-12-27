@@ -4,7 +4,7 @@ card_title: Researching a market entry strategy
 description: Interdisciplinary consulting research for a client in the housing and development sector.
 category: Research & education
 experience_type: Academic
-period: '2017–2018'
+period: '2017'
 weight: 13
 organization: Illinois Business Consulting, Gies College of Business
 place: University of Illinois at Urbana-Champaign
@@ -36,7 +36,7 @@ A student consulting engagement through Illinois Business Consulting brought tog
 
 - Team market research and strategy deliverable
 
-Consulting work during graduate studies. Client-identifying details and confidential deliverables are not included.
+One-semester consulting engagement during graduate studies in 2017. Client-identifying details and confidential deliverables are not included.
 
 ## Collaboration & credits
 
