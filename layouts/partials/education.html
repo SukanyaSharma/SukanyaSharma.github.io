@@ -3,7 +3,7 @@
   {{ range . }}
   <article class="education-degree" aria-labelledby="{{ .id }}">
     <div class="education-degree-header">
-      {{ with .logo }}<div class="education-logo"><img src="{{ . | relURL }}" alt="" width="64" height="72" loading="lazy" decoding="async"></div>{{ end }}
+      {{ with .logo }}<div class="education-logo"><img src="{{ . | relURL }}" alt="" width="64" height="72" decoding="async"></div>{{ end }}
       <div class="education-degree-heading">
         {{ with .level }}<p class="education-level">{{ . }}</p>{{ end }}
         <h3 id="{{ .id }}">{{ .title }}</h3>
