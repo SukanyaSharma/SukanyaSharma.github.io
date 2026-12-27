@@ -428,4 +428,4 @@ The project map inherits primary categories from Markdown and uses additional re
 
 ## Homepage folder shortcuts
 
-Edit the `folders` list in `content/_index.md` to change folder labels or destination anchors. Each destination must exist on the homepage. Folder artwork is decorative SVG; links work without JavaScript. Existing navigation remains available.
+Edit the `folder_groups` list in `content/_index.md` to change group labels, folder labels or destination anchors. The professional and interests styles distinguish the two groups through labels, layout, icon size and color. Each destination must exist on the homepage. Folder artwork is decorative SVG; links work without JavaScript. Existing navigation remains available.
