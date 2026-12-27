@@ -36,6 +36,7 @@ ui:
   skip: Skip to content
   navigation: Main navigation
   all: All
+  topics_heading: Browse by topic
   filter_label: Filter projects by focus
   search_label: Find a project
   search_placeholder: Topic, place, role, or year…
