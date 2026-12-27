@@ -26,6 +26,9 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/limited":
             type(self).attempts += 1
             self.send_response(429)
+        elif self.path == "/unavailable":
+            type(self).attempts += 1
+            self.send_response(503)
         elif self.path == "/temporary":
             type(self).attempts += 1
             self.send_response(503 if type(self).attempts == 1 else 200)
@@ -78,13 +81,22 @@ class ExternalLinkTests(unittest.TestCase):
         self.assertEqual(result.status, 429)
         self.assertEqual(Handler.attempts, 3)
 
-    def test_network_failures_remain_failures(self):
+    def test_persistent_server_error_warns_after_retries(self):
+        Handler.attempts = 0
+        with patch("scripts.check_external_links.time.sleep"):
+            result = check_url(self.base + "/unavailable", retries=2)
+        self.assertEqual(result.state, "warning")
+        self.assertEqual(result.status, 503)
+        self.assertEqual(Handler.attempts, 3)
+
+    def test_network_failures_warn_after_retries(self):
         with patch(
             "scripts.check_external_links.urlopen", side_effect=URLError("unreachable")
         ) as request:
             with patch("scripts.check_external_links.time.sleep"):
                 result = check_url("https://example.invalid/", retries=1)
-        self.assertEqual(result.state, "failed")
+        self.assertEqual(result.state, "warning")
+        self.assertIn("verify manually", result.detail)
         self.assertEqual(request.call_count, 2)
 
     def test_collects_unique_destinations_with_sources(self):
