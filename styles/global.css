@@ -1788,7 +1788,6 @@ html[data-a11y-text-spacing] p {
   gap: 0.5rem;
 }
 .folder-group-interests {
-  border-inline-start: 1px solid currentColor;
   padding-inline-start: 1rem;
 }
 .folder-group-interests .folder-group-items {
@@ -1814,8 +1813,6 @@ html[data-a11y-text-spacing] p {
     grid-template-columns: minmax(0, 1fr);
   }
   .folder-group-interests {
-    border-inline-start: 0;
-    border-block-start: 1px solid currentColor;
     padding-inline-start: 0;
     padding-block-start: 0.75rem;
   }
