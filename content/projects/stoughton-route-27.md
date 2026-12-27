@@ -16,7 +16,9 @@ skills:
   - Corridor planning
   - Zoning analysis
   - Project management
-links: []
+links:
+  - label: June 2024 final report
+    url: https://stoughton.org/DocumentCenter/View/4512/Route-27-Zoning-Study-Report-June-2024-PDF
 draft: false
 ---
 
@@ -26,7 +28,7 @@ How can corridor zoning better support local planning objectives?
 
 ## Context
 
-A municipal zoning study focused on the Route 27 corridor in Stoughton.
+A municipal zoning study focused on the Route 27 / Park Street corridor in Stoughton, including existing zoning and land use, community engagement, and recommendations for commercial and residential nodes.
 
 ## My contribution
 
@@ -40,4 +42,4 @@ Study completed in 2024. Subsequent adoption or development outcomes are not doc
 
 ## Collaboration & credits
 
-MAPC project with the Town of Stoughton. Full team credits and the final report link will be added when confirmed.
+MAPC project with the Town of Stoughton. The June 2024 report credits Sukanya Sharma as project manager and Jiwon Park as a fellow planner.

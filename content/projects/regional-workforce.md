@@ -40,7 +40,7 @@ Planning work at the Champaign County Regional Planning Commission addressed eco
 - Labor-shed and business needs analysis
 - Regional economic development plans
 
-Work undertaken during 2019–2021. Individual reports and project credits can be added to the archive.
+Work undertaken during 2019–2021. Individual workstreams are described in the [laborshed analysis](/projects/ccrpc-laborshed/), [business needs assessment](/projects/ccrpc-business-needs/), and [six-county economic development planning](/projects/ccrpc-regional-economic-plan/) entries. Original final reports and detailed credits remain to be documented.
 
 ## Collaboration & credits
 
