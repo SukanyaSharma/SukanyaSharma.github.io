@@ -16,18 +16,18 @@ visual:
   asset: assets/projects/offsite-rfi.svg
   width: 1200
   height: 780
-  alt: Portfolio cover graphic for Greater Boston's offsite construction strategy, identifying MAPC's public request for information issued February 19, 2026.
-  caption: Portfolio cover graphic referencing the public industry RFI; not the official document cover.
-  credit: 'Source: MAPC · RFI, page 1'
-  source_url: https://www.mapc.org/wp-content/uploads/2026/02/MAPC-Greater-Boston-Regional-Offsite-Strategy-RFI-1.pdf
+  alt: Portfolio cover graphic for MAPC's Offsite Construction Level Setting white paper (2025).
+  caption: Portfolio cover graphic referencing the white paper; not the official document cover.
+  credit: 'Source: MAPC · Offsite Construction Level Setting white paper'
+  source_url: https://www.mapc.org/wp-content/uploads/2025/09/Offsite-Construction-White-Paper-2025_v2-9.24.25.pdf
 skills:
   - Regional coordination
   - Housing systems
   - Policy research
   - Project management
 links:
-  - label: Read the public industry RFI
-    url: https://www.mapc.org/wp-content/uploads/2026/02/MAPC-Greater-Boston-Regional-Offsite-Strategy-RFI-1.pdf
+  - label: Read the Offsite Construction Level Setting white paper
+    url: https://www.mapc.org/wp-content/uploads/2025/09/Offsite-Construction-White-Paper-2025_v2-9.24.25.pdf
 draft: false
 ---
 
@@ -49,6 +49,7 @@ MAPC’s HUD PRO Housing initiative brings together municipal, state, industry, 
 ## Outputs & current status
 
 - Regional strategy research and partner coordination
+- Offsite Construction Level Setting white paper
 - Industry request for information
 - Working group research and recommendations in development
 
