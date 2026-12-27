@@ -424,15 +424,19 @@ Add Markdown files under `content/notes/` or `content/reading/`. Use `title`, `d
 
 Publish only user-confirmed facts or facts supported by reliable documentation. Do not invent roles, dates, outcomes, links, invitations, notes, reading entries or project imagery. Illustrations are decorative, not project documentation. Review sources and individual attribution before approving content changes. Where evidence is incomplete, omit unsupported specifics or retain the entry as a draft. Do not publish or link the historical CV.
 
-## Compact topic browser
+## Topic-led project explorer
 
-Configure the optional `ui.topic_tiles` list in `content/_index.md` with `label`, `topic`, and `icon`. Each tile is a multi-select button controlling the existing archive, alongside search. Multiple selected subjects use their exact intersection. `ui.topic_hint` explains this behavior and `ui.all_topics` labels a reset that clears topic selections while preserving search. The empty-state reset clears both topics and search.
+Configure `ui.topic_tiles` in `content/_index.md` with `label`, `topic`, and `icon`. Set `ui.archive_explorer: true` to use the homepage explorer: topic controls on the left and one results panel on the right, stacking vertically at phone widths. The conceptual overlap diagram and generated skills/topic index have been removed from the templates, JavaScript, and CSS.
 
-The archive inherits primary categories from project Markdown, adds reviewed classifications from `data/topic_map.yaml`, and includes optional project `topics`. `layouts/partials/project-topics.html` supplies these tags to each existing archive row. Tile labels can be shorter than their classification keys, such as “Workforce” for “Workforce development.” Review any new or changed project classifications in a content PR.
+`ui.explorer_hint` explains overlapping-topic selection and explicitly directs visitors to **Show all** for the full archive. The instruction, initial prompt, result heading, refinement label, and fallback link text remain in Markdown. Topic selections use their exact intersection.
 
-With tiles configured, the old category-button row, conceptual overlap diagram, second project list, and generated skills/topic index are omitted. Without this configuration the legacy interface remains compatible. No projects or detailed skills are removed. Without JavaScript, filter controls stay hidden and the complete archive remains available.
+The explorer starts with no projects displayed. Selecting a topic shows matching work; adding topics narrows it to shared matches. **Clear topics** is a separate text action that clears the topics and search and returns to the initial prompt. **Show all** is a distinct filled button that clears topics and search and displays every archived project. Removing the last selected topic returns to the prompt. Search is available only after choosing topics or Show all. The no-match reset returns to the prompt and focuses the first topic button.
 
-Tile selection uses a checkmark, underline, contrasting background, and `aria-pressed`, with visible keyboard focus and forced-color support. The grid has two columns and wraps its labels at narrow widths. A final unpaired tile spans both columns as a compact row, allowing Regional planning to remain available alongside the four subject tiles. No separate results component or chart dependency is added.
+The standalone `/projects/` archive retains its complete project list and existing filters, including without JavaScript. A no-JavaScript link in the homepage explorer leads to that complete archive. The homepage's initial project list is hidden in the server-rendered HTML to avoid flashing the full archive before the script initializes.
+
+The archive inherits primary categories from project Markdown, adds reviewed classifications from `data/topic_map.yaml`, and includes optional project `topics`. `layouts/partials/project-topics.html` supplies these tags to each row. Project summaries and detailed skills are preserved; review any new classifications in a content PR.
+
+Topic selections have a checkmark, underline, contrasting background, and `aria-pressed`, with visible focus and forced-color support. Action styles distinguish Clear topics and Show all from topic buttons. Browser checks cover the initial state, intersection, no-match, Clear topics, Show all, phone reflow, desktop column placement, and the no-JavaScript archive path.
 
 ## Homepage folder shortcuts
 

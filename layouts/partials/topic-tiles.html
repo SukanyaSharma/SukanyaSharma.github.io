@@ -1,10 +1,11 @@
 {{ $ui := site.Home.Params.ui }}
+{{ $explorer := and .IsHome $ui.archive_explorer }}
 <section class="topic-browser" aria-labelledby="topic-browser-title">
   <div class="topic-browser-heading">
     {{ if .IsHome }}<h3 id="topic-browser-title">{{ $ui.topics_heading }}</h3>{{ else }}<h2 id="topic-browser-title">{{ $ui.topics_heading }}</h2>{{ end }}
-    <button class="filter topic-reset" type="button" data-topic-reset aria-pressed="true" aria-controls="archive-results">{{ $ui.all_topics }}</button>
+    {{ if not $explorer }}<button class="filter topic-reset" type="button" data-topic-reset aria-pressed="true" aria-controls="archive-results">{{ $ui.all_topics }}</button>{{ end }}
   </div>
-  <p id="topic-browser-hint" class="topic-browser-hint">{{ $ui.topic_hint }}</p>
+  <p id="topic-browser-hint" class="topic-browser-hint">{{ if $explorer }}{{ $ui.explorer_hint }}{{ else }}{{ $ui.topic_hint }}{{ end }}</p>
   <div class="topic-tiles" role="group" aria-labelledby="topic-browser-title" aria-describedby="topic-browser-hint">
     {{ range $ui.topic_tiles }}
     <button class="topic-tile" type="button" data-topic-tile="{{ .topic }}" data-topic-label="{{ .label }}" aria-pressed="false" aria-controls="archive-results">
@@ -21,4 +22,10 @@
     </button>
     {{ end }}
   </div>
+  {{ if $explorer }}
+  <div class="topic-actions">
+    <button class="topic-action-clear" type="button" data-topic-reset aria-controls="archive-results"><span aria-hidden="true">×</span> {{ $ui.clear_topics }}</button>
+    <button class="topic-action-show-all" type="button" data-show-all aria-pressed="false" aria-controls="archive-results">{{ $ui.show_all }}</button>
+  </div>
+  {{ end }}
 </section>

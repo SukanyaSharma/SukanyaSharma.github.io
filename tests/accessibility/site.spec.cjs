@@ -66,6 +66,8 @@ test('all projects remain available with JavaScript disabled', async ({ browser 
   const page = await context.newPage();
   try {
     await page.goto('http://127.0.0.1:4175' + home);
+    const fallback = page.locator('[data-archive-fallback]');
+    if ((await fallback.count()) > 0) await fallback.click();
     const projects = page.locator('[data-project]');
     expect(await projects.count()).toBeGreaterThan(0);
     for (const project of await projects.all()) await expect(project).toBeVisible();
@@ -231,9 +233,46 @@ test('topic tiles support keyboard intersection and reset on a phone', async ({ 
   const reset = page.locator('[data-topic-reset]');
   await reset.focus();
   await page.keyboard.press('Enter');
-  await expect(reset).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-topic-tile][aria-pressed="true"]')).toHaveCount(0);
+  const showAll = page.locator('[data-show-all]');
+  if ((await showAll.count()) > 0) {
+    await expect(page.locator('[data-project]:visible')).toHaveCount(0);
+    await expect(page.locator('[data-archive-start]')).toBeVisible();
+    await showAll.focus();
+    await page.keyboard.press('Enter');
+    await expect(showAll).toHaveAttribute('aria-pressed', 'true');
+  } else {
+    await expect(reset).toHaveAttribute('aria-pressed', 'true');
+  }
   await expect(page.locator('[data-project]:visible')).toHaveCount(
     await page.locator('[data-project]').count(),
   );
+});
+
+test('explorer starts empty with controls left and projects right on desktop', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(home);
+  const explorer = page.locator('.archive-explorer');
+  test.skip((await explorer.count()) === 0, 'The sidebar explorer is not configured.');
+  await expect(page.locator('[data-project]:visible')).toHaveCount(0);
+  await expect(page.locator('[data-archive-start]')).toBeVisible();
+  const controls = await page.locator('.archive-explorer-controls').boundingBox();
+  const results = await page.locator('.archive-explorer-results').boundingBox();
+  expect(controls.x + controls.width).toBeLessThanOrEqual(results.x);
+  await explorer.screenshot({ path: testInfo.outputPath('explorer-desktop-initial.png') });
+  await page.locator('[data-topic-tile="Housing"]').click();
+  expect(await page.locator('[data-project]:visible').count()).toBeGreaterThan(0);
+  await explorer.screenshot({ path: testInfo.outputPath('explorer-desktop-selected.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('[data-topic-reset]').click();
+  await expect(page.locator('[data-project]:visible')).toHaveCount(0);
+  const phoneControls = await page.locator('.archive-explorer-controls').boundingBox();
+  const phoneResults = await page.locator('.archive-explorer-results').boundingBox();
+  expect(phoneControls.y + phoneControls.height).toBeLessThanOrEqual(phoneResults.y + 1);
+  const auditResult = await audit(page);
+  expect(auditResult.layout).toEqual([]);
+  expect(auditResult.violations).toEqual([]);
+  await explorer.screenshot({ path: testInfo.outputPath('explorer-phone-initial.png') });
 });

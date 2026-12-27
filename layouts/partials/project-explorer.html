@@ -1,0 +1,16 @@
+{{ $ui := site.Home.Params.ui }}
+{{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+<div class="archive-explorer">
+  <aside class="archive-explorer-controls" data-archive-controls hidden aria-labelledby="topic-browser-title">
+    {{ partial "topic-tiles.html" . }}
+    <div class="search explorer-search" data-refine-controls hidden><label for="project-search">{{ $ui.explorer_search_label }}</label><input id="project-search" aria-controls="archive-results" type="search" placeholder="{{ $ui.search_placeholder }}" autocomplete="off" disabled></div>
+  </aside>
+  <section class="archive-explorer-results" aria-labelledby="archive-results-title">
+    <h3 id="archive-results-title">{{ $ui.explorer_results_heading }}</h3>
+    <p class="archive-start" data-archive-start role="status" hidden>{{ $ui.explorer_start }}</p>
+    <noscript><p><a data-archive-fallback href="{{ (site.GetPage "/projects").RelPermalink }}">{{ $ui.explorer_fallback }}</a></p></noscript>
+    <p class="results-count" id="results-count" role="status" aria-live="polite" aria-atomic="true" data-count-template="{{ $ui.count_template }}" hidden></p>
+    <div class="archive-list" id="archive-results" hidden>{{ partial "archive-rows.html" $projects }}</div>
+    <div class="empty" id="no-results" hidden><p>{{ $ui.no_results }}</p><button class="button secondary" id="reset-filters" type="button">{{ $ui.reset }}</button></div>
+  </section>
+</div>
