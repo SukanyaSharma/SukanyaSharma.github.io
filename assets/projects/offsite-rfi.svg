@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">Greater Boston Regional Offsite Construction Strategy</title>
+  <desc id="desc">An original portfolio cover graphic referencing MAPC's public 2026 request for information. This is not the official document cover.</desc>
+  <rect width="1200" height="780" fill="#f7f3ea"/>
+  <rect x="848" width="352" height="780" fill="#9c442f"/>
+  <path d="M848 146H1200M848 390H1200M848 634H1200" stroke="#eac2a6" stroke-width="2"/>
+  <text x="68" y="99" fill="#59654a" font-family="'Courier New',monospace" font-size="25">GREATER BOSTON / 2026</text>
+  <path d="M68 136H790" stroke="#9c442f" stroke-width="3"/>
+  <g fill="#252b29" font-family="Georgia,serif" font-size="100">
+    <text x="68" y="284">Offsite</text>
+    <text x="68" y="398">construction</text>
+    <text x="68" y="512">strategy</text>
+  </g>
+  <text x="68" y="600" fill="#59654a" font-family="'Courier New',monospace" font-size="27">REQUEST FOR INFORMATION</text>
+  <text x="68" y="652" fill="#252b29" font-family="'Courier New',monospace" font-size="23">MAPC · Issued February 19, 2026</text>
+  <text x="68" y="732" fill="#555b52" font-family="'Courier New',monospace" font-size="20">Portfolio cover graphic · Original RFI linked below</text>
+  <text x="905" y="462" fill="#f7f3ea" font-family="'Courier New',monospace" font-size="94" transform="rotate(-90 905 462)">RFI</text>
+</svg>

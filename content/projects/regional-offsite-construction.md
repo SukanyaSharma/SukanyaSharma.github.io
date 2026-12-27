@@ -12,6 +12,14 @@ role: Co-project manager
 featured: true
 featured_order: 1
 illustration: housing
+visual:
+  asset: assets/projects/offsite-rfi.svg
+  width: 1200
+  height: 780
+  alt: Portfolio cover graphic for Greater Boston's offsite construction strategy, identifying MAPC's public request for information issued February 19, 2026.
+  caption: Portfolio cover graphic referencing the public industry RFI; not the official document cover.
+  credit: 'Source: MAPC · RFI, page 1'
+  source_url: https://www.mapc.org/wp-content/uploads/2026/02/MAPC-Greater-Boston-Regional-Offsite-Strategy-RFI-1.pdf
 skills:
   - Regional coordination
   - Housing systems
