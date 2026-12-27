@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate deployable HTML, local resources, and the single-CSS contract."""
 
+import hashlib
 import os
 import sys
 from html.parser import HTMLParser
@@ -11,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = (ROOT / (sys.argv[1] if len(sys.argv) > 1 else "public")).resolve()
 base = urlsplit(os.environ.get("HUGO_BASEURL", "/"))
 prefix = base.path.rstrip("/")
+stylesheet_version = hashlib.sha256((ROOT / "styles/global.css").read_bytes()).hexdigest()
+stylesheet_url = prefix + "/assets/style.css?v=" + stylesheet_version
 
 
 class Page(HTMLParser):
@@ -47,7 +50,7 @@ for path, page in pages.items():
     errors.extend(f"{path.relative_to(SITE)}: {v}" for v in page.errors)
     if page.h1 != 1:
         errors.append(f"{path.relative_to(SITE)}: expected one H1; found {page.h1}")
-    if page.css != [prefix + "/assets/style.css"]:
+    if page.css != [stylesheet_url]:
         errors.append(f"{path.name}: expected the single global stylesheet")
     for ref in page.refs:
         u = urlsplit(ref)
