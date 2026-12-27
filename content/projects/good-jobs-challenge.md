@@ -21,8 +21,6 @@ skills:
 links:
   - label: City of Boston initiative
     url: https://www.boston.gov/departments/workforce-development/good-jobs-metro-boston-coalition
-  - label: EDA award announcement
-    url: https://www.eda.gov/archives/2022/news/press-releases/2022/08/03/Economic-Development-and-Industrial-Corporation-of-Boston.htm
 draft: false
 ---
 
