@@ -413,3 +413,7 @@ Whenever recipes, script names, output folders, prerequisites, lint/link-check c
 ## Notes, reading and engagements
 
 Edit `content/sections/notes.md` and `content/sections/reading.md` to add entries using Markdown headings, dates and links. Both sections appear on the homepage. Edit `content/sections/speaking.md` to add events; optional `scope`, `event_type`, `topics` and `description` fields appear in the engagement list. Use invited roles only when confirmed. The engagement search matches visible event text. Content changes require a review pull request.
+
+## Individual notes and reading entries
+
+Add Markdown files under `content/notes/` or `content/reading/`. Use `title`, `description`, `date`, optional `topics` (a YAML list), and `draft: true` until reviewed. The section indexes and homepage list published entries automatically. Topic browsing combines existing project categories and skills, engagement topics, and optional note and reading topics. An engagement may specify a `project` using an existing Hugo page path. Do not add unverified content.
