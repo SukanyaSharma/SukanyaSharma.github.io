@@ -1425,3 +1425,7 @@ html[data-a11y-text-spacing] p {
 .topic-map-tags {
   display: block;
 }
+
+.topic-workforce {
+  fill: #6c9baa;
+}
