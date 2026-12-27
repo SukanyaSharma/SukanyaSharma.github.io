@@ -447,3 +447,9 @@ Project cards use the full project title. An optional `subtitle` in project Mark
 ### Future field-note navigation
 
 Keep the landing page focused on the professional portfolio, with education available as a compact record. Once there is a substantive collection of field notes and reflections spanning educational and professional life, consider a content-view toggle inspired by Hari Gunda’s experience page. Choose the view names from the actual writing; do not adopt “Professional/Fun” or expose empty modes before the content exists.
+
+### Editorial typography and project visuals
+
+The warm editorial palette and all visual styling live in `styles/global.css`. Fraunces carries headings, DM Sans carries body text, and IBM Plex Mono supplies typed dates, labels, folder names, and credits. Fonts are self-hosted with `font-display: swap`; source and license details are in [assets/fonts/README.md](assets/fonts/README.md). Builds copy the checked-in WOFF2 files and do not contact a font service.
+
+An optional `visual` object in project front matter replaces the conceptual illustration with a source-linked image on its card and detail page. Set `asset` to its published `assets/projects/` path, plus `alt`, `width`, `height`, `caption`, `credit`, and `source_url`. Keep source artwork in `assets/projects/`; `just assets` copies it to generated output. Captions and source links are semantic content and follow the existing content-review workflow. A portfolio-made graphic must be labelled as such; do not describe it as an official cover or photograph. Preserve map legends and original analytical colors, and keep image attribution separate from the author's project role.

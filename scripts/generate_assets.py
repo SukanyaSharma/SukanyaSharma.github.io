@@ -22,6 +22,11 @@ def main():
     css = (ROOT / "styles/global.css").read_text()
     (output / "style.css").write_text(css)
     (output / "filter.js").write_text((ROOT / "scripts/archive.js").read_text())
+    # Fonts are self-hosted; production pages need no font-service requests.
+    shutil.copytree(ROOT / "assets/fonts", output / "fonts", dirs_exist_ok=True)
+    media_source = ROOT / "assets/projects"
+    if media_source.exists():
+        shutil.copytree(media_source, output / "projects", dirs_exist_ok=True)
     # Keep verified institutional marks in source and publish local copies.
     logo_output = output / "universities"
     if logo_output.exists():

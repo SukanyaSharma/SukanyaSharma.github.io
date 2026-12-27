@@ -1,15 +1,83 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/dm-sans-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/dm-sans-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/dm-sans-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/fraunces-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/fraunces-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/fraunces-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/ibm-plex-mono-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/ibm-plex-mono-500-normal.woff2') format('woff2');
+}
+
 :root {
-  --ink: #29342e;
-  --deep: #103b33;
-  --muted: #526760;
-  --paper: #faf8f2;
-  --line: #d3dfd7;
-  --accent: #e2e5cb;
+  --ink: #252b29;
+  --deep: #252b29;
+  --muted: #555b52;
+  --paper: #f7f3ea;
+  --line: #d4cbbb;
+  --accent: #e5e5d5;
+  --rust: #9c442f;
+  --olive: #59654a;
+  --surface: #ece9df;
   --white: #fff;
   --focus: #125c9c;
-  --control-border: #526760;
-  --serif: Georgia, 'Times New Roman', serif;
-  --sans: Arial, Helvetica, sans-serif;
+  --control-border: #676657;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', Arial, Helvetica, sans-serif;
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
 }
 * {
   box-sizing: border-box;
@@ -134,7 +202,7 @@ button {
 }
 .hero h1 em {
   font-weight: 400;
-  color: #4c7565;
+  color: var(--rust);
 }
 .hero .intro {
   font-size: 1.13rem;
@@ -156,7 +224,7 @@ button {
   font-weight: 600;
 }
 .button:hover {
-  background: #2c574d;
+  background: var(--rust);
 }
 .button.secondary {
   background: transparent;
@@ -173,7 +241,7 @@ button {
 }
 .hero-art {
   border-radius: 4px;
-  background: #e9f0e8;
+  background: var(--surface);
   position: relative;
   overflow: hidden;
   aspect-ratio: 1/1.06;
@@ -192,7 +260,7 @@ button {
   font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #355a4e;
+  color: var(--olive);
 }
 .hero-art .art-label {
   position: absolute;
@@ -260,7 +328,7 @@ button {
   border-radius: 3px;
   overflow: hidden;
   aspect-ratio: 1.45;
-  background: #dae8dc;
+  background: var(--surface);
   text-decoration: none;
 }
 .card-image svg {
@@ -304,7 +372,7 @@ button {
   margin-top: auto;
 }
 .archive-section {
-  background: #edf2ed;
+  background: var(--surface);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -467,7 +535,7 @@ button {
   }
 }
 .archive-list {
-  border-top: 1px solid #b9cbbf;
+  border-top: 1px solid var(--line);
 }
 .archive-item {
   display: grid;
@@ -475,7 +543,7 @@ button {
   gap: 1.4rem;
   align-items: start;
   padding: 1.5rem 0;
-  border-bottom: 1px solid #c9d7cc;
+  border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 .archive-item:hover .archive-title {
@@ -540,7 +608,7 @@ button {
 }
 .expertise span {
   font-size: 0.875rem;
-  border-bottom: 1px solid #99b5a4;
+  border-bottom: 1px solid var(--control-border);
   padding: 0.3rem 0;
   margin-right: 1rem;
 }
@@ -637,7 +705,7 @@ button {
   margin: 0 0 1rem;
 }
 .contact p {
-  color: #c4d6cd;
+  color: #e0dbcf;
   max-width: 32rem;
   font-size: 0.95rem;
   margin: 0;
@@ -650,8 +718,8 @@ button {
 }
 .site-footer {
   background: var(--deep);
-  color: #c4d6cd;
-  border-top: 1px solid #45665a;
+  color: #e0dbcf;
+  border-top: 1px solid #676657;
   padding: 1.4rem 0;
 }
 .footer-inner {
@@ -760,7 +828,7 @@ button {
 }
 .project-sidebar .skills span {
   display: inline-block;
-  background: #e5ede4;
+  background: var(--surface);
   font-size: 0.875rem;
   padding: 0.25rem 0.5rem;
   margin: 0.2rem 0.2rem 0.2rem 0;
@@ -780,7 +848,7 @@ button {
 }
 .noscript-note {
   padding: 1rem;
-  background: #e5ede4;
+  background: var(--surface);
   font-size: 0.875rem;
 }
 ::selection {
@@ -1095,12 +1163,12 @@ button {
 }
 /* All illustration colors and typography are customized here. */
 :root {
-  --art-dark: #244e3d;
-  --art-mid: #6f9878;
-  --art-light: #b8d49b;
-  --art-paper: #eff6d4;
-  --art-grid: #b2c8b7;
-  --art-bg: #e3ece2;
+  --art-dark: #59654a;
+  --art-mid: #a68d70;
+  --art-light: #c9ceb2;
+  --art-paper: #f6ead5;
+  --art-grid: #d4cbbb;
+  --art-bg: #ece9df;
 }
 .art-fill-dark {
   fill: var(--art-dark);
@@ -1144,7 +1212,7 @@ button {
 }
 .hero-title-emphasis {
   font-weight: 400;
-  color: #4c7565;
+  color: var(--rust);
 }
 .hero .intro p {
   margin: 0;
@@ -1386,7 +1454,7 @@ button {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 1rem;
-  background: #e5ede4;
+  background: var(--surface);
 }
 .project-body article blockquote {
   border-left: 3px solid var(--line);
@@ -1668,21 +1736,21 @@ html[data-a11y-text-spacing] p {
   transition: transform 150ms ease;
 }
 .folder-back {
-  fill: #829b87;
-  stroke: #526b58;
+  fill: #b5866c;
+  stroke: #6f5645;
 }
 .folder-paper {
-  fill: #faf8f2;
+  fill: var(--paper);
 }
 .folder-front {
-  fill: #a4b6a5;
-  stroke: #526b58;
+  fill: #d5ac94;
+  stroke: #6f5645;
 }
 .folder-link:nth-child(n + 4) .folder-back {
-  fill: #b5a184;
+  fill: #a0a68a;
 }
 .folder-link:nth-child(n + 4) .folder-front {
-  fill: #d0c0a8;
+  fill: #c4c8b1;
 }
 .folder-link:hover span,
 .folder-link:focus-visible span {
@@ -1727,16 +1795,16 @@ html[data-a11y-text-spacing] p {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .folder-group-professional .folder-link .folder-back {
-  fill: #829b87;
+  fill: #b5866c;
 }
 .folder-group-professional .folder-link .folder-front {
-  fill: #a4b6a5;
+  fill: #d5ac94;
 }
 .folder-group-interests .folder-link .folder-back {
-  fill: #b5a184;
+  fill: #a0a68a;
 }
 .folder-group-interests .folder-link .folder-front {
-  fill: #d0c0a8;
+  fill: #c4c8b1;
 }
 .folder-group-interests .folder-link svg {
   width: 3.25rem;
@@ -1964,5 +2032,112 @@ html[data-a11y-text-spacing] p {
   }
   .media-card h4 {
     font-size: 1.4rem;
+  }
+}
+
+/* Editorial headings, readable text, and typed archive details. */
+body {
+  font-optical-sizing: auto;
+}
+.hero h1,
+.project-hero h1 {
+  letter-spacing: -0.035em;
+}
+.hero h1 .hero-title-emphasis {
+  margin-block-start: 1rem;
+  font: 400 clamp(1.25rem, 2.5vw, 1.8rem)/1.4 var(--mono);
+  letter-spacing: -0.025em;
+  color: var(--rust);
+}
+.eyebrow,
+.card-meta,
+.project-facts dt,
+.archive-date,
+.talk-row time,
+.career-row time,
+.folder-link span,
+.folder-group-label,
+.art-caption,
+.media-outlet,
+.visual-credit {
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.035em;
+}
+.card-meta {
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+}
+.folder-navigation {
+  margin-block-end: 1rem;
+}
+.folder-link span {
+  font-size: 0.875rem;
+}
+.hero {
+  padding-block-start: 3.5rem;
+}
+.card-figure,
+.project-figure {
+  margin: 0;
+  min-width: 0;
+}
+.card-image-document {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.card-image-document img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: var(--white);
+}
+.visual-credit {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-block-start: 0.7rem;
+  overflow-wrap: anywhere;
+}
+.visual-credit a {
+  color: var(--rust);
+}
+.project-visual {
+  display: block;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.project-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+  background: var(--white);
+}
+.hero-work-samples {
+  min-width: 0;
+  border-top: 2px solid var(--rust);
+  padding-top: 1rem;
+}
+.hero-work-samples .project-visual {
+  padding: 0.75rem;
+}
+.hero-work-samples img {
+  max-height: 24rem;
+}
+@media (max-width: 760px) {
+  .hero {
+    padding-block-start: 2rem;
+  }
+  .hero-work-samples {
+    width: 100%;
   }
 }
