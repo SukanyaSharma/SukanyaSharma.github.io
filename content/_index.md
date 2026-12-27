@@ -22,6 +22,10 @@ navigation:
     anchor: archive
   - label: Engagements
     anchor: speaking
+  - label: Notes
+    anchor: notes
+  - label: Reading
+    anchor: reading
   - label: About
     anchor: about
   - label: Connect
