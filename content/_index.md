@@ -30,7 +30,7 @@ folder_groups:
   - label: Other interests
     style: interests
     items:
-      - label: Notes
+      - label: Field Notes
         anchor: notes
       - label: Reading
         anchor: reading
@@ -41,7 +41,7 @@ navigation:
     anchor: archive
   - label: Engagements
     anchor: speaking
-  - label: Notes
+  - label: Field Notes
     anchor: notes
   - label: Reading
     anchor: reading
