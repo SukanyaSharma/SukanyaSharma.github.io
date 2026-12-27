@@ -12,6 +12,14 @@ role: Research author
 featured: true
 featured_order: 3
 illustration: industry
+visual:
+  asset: assets/projects/industrial-parcels.png
+  width: 1978
+  height: 1268
+  alt: MAPC report map showing industrial parcels in purple across Greater Boston, with subregions, roads, municipal boundaries, and the original legend.
+  caption: 'Industrial parcels across MAPC subregions. Map 1 from the 2023 report.'
+  credit: 'Source: MAPC · Full report and credits'
+  source_url: https://metrocommon.mapc.org/reports/30
 skills:
   - Land use analysis
   - Economic research

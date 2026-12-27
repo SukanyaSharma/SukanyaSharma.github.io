@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">Local Action Units Resource Guide</title>
+  <desc id="desc">An original portfolio cover graphic for the MAPC resource guide, showing the themes of administration, capacity and tenant protections. This is not the official guide cover.</desc>
+  <rect width="1200" height="780" fill="#ece9df"/>
+  <rect x="42" y="42" width="1116" height="696" fill="#f7f3ea"/>
+  <rect x="42" y="42" width="1116" height="79" fill="#59654a"/>
+  <text x="83" y="92" fill="#ffffff" font-family="'Courier New',monospace" font-size="25">MAPC / PUBLIC RESOURCE / 2025</text>
+  <g fill="#252b29" font-family="Georgia,serif" font-size="93">
+    <text x="82" y="260">Local Action</text>
+    <text x="82" y="365">Units</text>
+    <text x="82" y="480" font-size="67" font-style="italic">Resource Guide</text>
+  </g>
+  <path d="M82 536H1118" stroke="#b9b69f" stroke-width="2"/>
+  <g fill="#59654a" font-family="'Courier New',monospace" font-size="26">
+    <text x="82" y="595">Administration</text>
+    <text x="538" y="595">Capacity</text>
+    <text x="82" y="642">Tenant protections</text>
+  </g>
+  <text x="82" y="704" fill="#555b52" font-family="'Courier New',monospace" font-size="20">Portfolio cover graphic · Original resource linked below</text>
+</svg>

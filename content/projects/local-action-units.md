@@ -12,6 +12,14 @@ role: Project manager
 featured: true
 featured_order: 2
 illustration: guide
+visual:
+  asset: assets/projects/local-action-units.svg
+  width: 1200
+  height: 780
+  alt: Portfolio cover graphic for MAPC's Local Action Units Resource Guide, highlighting administration, capacity and tenant protections.
+  caption: Portfolio cover graphic for the municipal resource guide; not the official guide cover.
+  credit: 'Source: MAPC · Original resource guide'
+  source_url: https://mapc.ma/lau-resource-guide
 skills:
   - Affordable housing
   - Municipal engagement
