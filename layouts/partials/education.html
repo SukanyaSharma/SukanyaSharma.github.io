@@ -7,10 +7,28 @@
       <div class="education-degree-heading">
         {{ with .level }}<p class="education-level">{{ . }}</p>{{ end }}
         <h3 id="{{ .id }}">{{ .title }}</h3>
-        <p>{{ .institution }} · {{ .period }}</p>
+        <p>{{ .institution }}</p>
+        <p class="education-degree-meta"><span>{{ .period }}</span>{{ with .location }}<span>{{ . }}</span>{{ end }}</p>
       </div>
     </div>
     {{ with .description }}<div class="education-degree-description">{{ $page.RenderString (dict "display" "block") . }}</div>{{ end }}
+    {{ with .timeline }}
+    <ol class="education-timeline">
+      {{ range . }}
+      <li class="education-milestone">
+        <div class="education-milestone-date">{{ .period }}</div>
+        <div class="education-milestone-body">
+          {{ with .type }}<p class="education-milestone-type">{{ . }}</p>{{ end }}
+          <h4>{{ .title }}</h4>
+          {{ with .organization }}<p class="education-milestone-organization">{{ . }}</p>{{ end }}
+          {{ with .location }}<p class="education-milestone-location">{{ . }}</p>{{ end }}
+          {{ with .description }}<div>{{ $page.RenderString (dict "display" "block") . }}</div>{{ end }}
+          {{ with .project }}{{ with site.GetPage . }}<p class="education-milestone-link"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}{{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+    {{ end }}
     <div class="education-work">
       {{ range .groups }}
       <details class="education-disclosure">

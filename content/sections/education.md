@@ -7,9 +7,38 @@ degrees:
     title: Master of Urban Planning
     institution: University of Illinois at Urbana-Champaign
     period: 2016–2018
+    location: Urbana-Champaign, Illinois, United States
     logo: assets/universities/illinois.svg
     description: Graduate research on short-term rentals and housing affordability.
+    timeline:
+      - period: 2017–2018
+        type: Research assistantship
+        title: Graduate research assistant
+        organization: Center for Culturally Responsive Evaluation and Assessment (CREA), University of Illinois
+        location: Urbana-Champaign, Illinois
+        description: Supported research communications and international conference programming, organization, and facilitation.
+        project: /projects/crea-research
+      - period: '2018'
+        type: Master’s thesis
+        title: Short-term rentals and rental affordability
+        organization: University of Illinois at Urbana-Champaign
+        location: Research focused on San Francisco, California
+        description: Examined Airbnb and rental affordability in San Francisco as part of the Master of Urban Planning.
+        project: /projects/airbnb-thesis
+      - period: 2018–2019
+        type: Subsequent university employment
+        title: E-learning assistant
+        organization: Office of E-learning, Gies College of Business, University of Illinois
+        location: Urbana-Champaign, Illinois
+        description: Supported online and blended course development and worked with instructors on real estate valuation content.
+        project: /projects/real-estate-learning
     groups:
+      - title: Graduate consulting
+        body: |
+          **[Housing and development market research]({{< relref "/projects/ibc-consulting" >}})** — Conducted market research and helped develop a market entry strategy through Illinois Business Consulting at Gies College of Business, working as part of an interdisciplinary team.
+      - title: Graduate scholarships
+        body: |
+          - JN Tata Endowment for Higher Education of Indians.
       - title: Selected graduate research and essays
         body: |
           Completed during my Master of Urban Planning studies at the University of Illinois at Urbana-Champaign (2016–2018). These works are academic research and coursework, separate from my professional planning portfolio.
@@ -28,9 +57,33 @@ degrees:
     title: Bachelor of Planning
     institution: School of Planning and Architecture, New Delhi
     period: 2012–2016
+    location: New Delhi, India
     logo: assets/universities/spa-delhi.svg
-    description: Gold Medal for Academic Excellence.
+    timeline:
+      - period: '2015'
+        type: Internship
+        title: Planning intern
+        organization: Town and Country Planning Organization, Government of India
+        location: New Delhi, India
+        description: Worked on Smart City indicators and their spatial implications, and supported the midterm appraisal of the 12th Five-Year Plan.
+        project: /projects/tcpo-internship
+      - period: '2016'
+        type: Bachelor’s thesis
+        title: Spatial implications of the Rurban Mission
+        organization: School of Planning and Architecture, New Delhi
+        location: Case study of Indore District, Madhya Pradesh, India
+        description: Examined the spatial implications of the Rurban Mission through an undergraduate planning thesis.
+        project: /projects/rurban-mission-thesis
+      - period: '2016'
+        type: Academic recognition
+        title: Gold Medal for Academic Excellence
+        organization: School of Planning and Architecture, New Delhi
+        location: New Delhi, India
     groups:
+      - title: Undergraduate scholarships and recognition
+        body: |
+          - Apoorva Rustagi Scholarship for Women in Planning.
+          - Certificate of Academic Excellence in Settlement Geography, School of Planning and Architecture, New Delhi.
       - title: Undergraduate research
         body: |
           - **[Spatial Implications of Rurban Mission in India — Indore District]({{< relref "/projects/rurban-mission-thesis" >}})** — Bachelor’s thesis examining the spatial implications of the Rurban Mission through a case study of Indore District.
