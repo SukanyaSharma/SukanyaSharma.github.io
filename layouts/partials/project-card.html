@@ -1,2 +1,2 @@
 <article class="project-card"><a class="card-image" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "illustration.html" .Params.illustration }}</a>
-<div class="card-meta"><span>{{ .Params.category }}</span><span>{{ .Params.period }}</span></div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><span class="role">{{ .Params.role }}</span></article>
+<div class="card-meta"><span>{{ .Params.category }}</span><span>{{ .Params.period }}</span></div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Params.subtitle }}<p class="project-subtitle"><em>{{ . }}</em></p>{{ end }}<p>{{ .Description }}</p><span class="role">{{ .Params.role }}</span></article>
