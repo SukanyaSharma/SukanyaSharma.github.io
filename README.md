@@ -348,7 +348,8 @@ Run individual stages with `just lint`, `just test`, or `just links`. `just ci` 
 - URLs are deduplicated; the report lists each source page that contains a destination.
 - URL fragments on local pages are validated. External page/PDF fragments are not validated; their HTTP destination is checked.
 - Exclusions require an **exact URL and an explanatory reason**. The only initial exception is the LinkedIn profile, which returned HTTP 999 to the automated client. It is reported as **skipped**, not passed, and needs manual review. No whole domain is excluded.
-- `reports/link-check.json` records passed, failed, and skipped destinations. CI uploads this as the **link-check-report** artifact, including on failure when the report exists.
+- HTTP 429 responses are retried; persistent rate limits are reported as warnings and do not block deployment. Other failures, including HTTP 404/410 and network failures, still block deployment. Warnings require manual review and do not establish availability.
+- `reports/link-check.json` records passed, failed, skipped, and warning destinations. CI uploads this as the **link-check-report** artifact, including on failure when the report exists.
 
 To investigate a failed run, open **Actions → Portfolio CI → failed run**, inspect the failing step, and download its link report. Fix dead links in Markdown. For a legitimate target that blocks automated clients, manually verify it before adding a narrowly scoped exclusion with a reason. Network failures can also reflect a temporarily unavailable server; rerun after investigating rather than hiding the status globally.
 
