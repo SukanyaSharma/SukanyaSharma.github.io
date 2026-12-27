@@ -1,3 +1,37 @@
+{{ $mapTopics := slice "Housing" "Land use" "Economic development" "Regional planning" }}
+<section class="topic-map" aria-labelledby="topic-map-title">
+<h3 id="topic-map-title">Explore overlapping topics</h3>
+<p>Choose one or more topics to find work at their intersection. Regional planning describes the scale of work and can overlap with any subject.</p>
+<div data-topic-controls hidden>
+<svg class="topic-map-diagram" viewBox="0 0 360 250" aria-hidden="true" focusable="false">
+<ellipse class="topic-region" cx="180" cy="132" rx="166" ry="104"/>
+<circle class="topic-housing" cx="125" cy="95" r="72"/>
+<circle class="topic-land" cx="235" cy="95" r="72"/>
+<circle class="topic-economy" cx="180" cy="165" r="72"/>
+<g text-anchor="middle" class="topic-map-labels">
+<text x="100" y="81">Housing</text>
+<text x="260" y="81">Land use</text>
+<text x="180" y="194">Economic</text><text x="180" y="209">development</text>
+<text x="180" y="19">Regional planning</text>
+</g>
+</svg>
+<p class="topic-map-note">Conceptual diagram: areas and overlaps are not proportional to project counts. Select topics below for actual matches.</p>
+<div class="filter-group" role="group" aria-label="Select overlapping topics">
+{{ range $mapTopics }}<button type="button" class="filter" data-map-topic="{{ . }}" aria-pressed="false" aria-controls="topic-map-results">{{ . }}</button>{{ end }}
+<button type="button" class="filter" data-map-reset aria-controls="topic-map-results">Clear topics</button>
+</div>
+<p role="status" data-map-count></p>
+</div>
+<ul id="topic-map-results" class="topic-map-results">
+{{ range (where site.RegularPages "Section" "projects").ByWeight }}
+{{ $tags := slice .Params.category }}
+{{ with index site.Data.topic_map .File.ContentBaseName }}{{ $tags = $tags | append . }}{{ end }}
+{{ with .Params.topics }}{{ $tags = $tags | append . }}{{ end }}
+{{ $tags = $tags | uniq }}
+<li data-map-project data-map-tags="{{ delimit $tags "|" }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="topic-map-tags">{{ delimit $tags " · " }}</span></li>
+{{ end }}
+</ul>
+</section>
 {{ $pages := where site.RegularPages "Section" "in" (slice "projects" "notes" "reading") }}
 {{ $events := (site.GetPage "/sections/speaking").Params.events }}
 {{ $topics := slice }}
