@@ -1,0 +1,4 @@
+{{ $tags := slice .Params.category }}
+{{ with index hugo.Data.topic_map .File.ContentBaseName }}{{ $tags = $tags | append . }}{{ end }}
+{{ with .Params.topics }}{{ $tags = $tags | append . }}{{ end }}
+{{ return ($tags | uniq) }}

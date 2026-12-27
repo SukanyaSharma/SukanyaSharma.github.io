@@ -45,7 +45,7 @@ test('skip link and filter controls work with the keyboard', async ({ page }) =>
   await expect(page.locator('.skip')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
-  const filter = page.locator('[data-filter]:not([data-filter="*"])').first();
+  const filter = page.locator('[data-topic-tile], [data-filter]:not([data-filter="*"])').first();
   await filter.focus();
   await page.keyboard.press('Enter');
   await expect(filter).toBeFocused();
@@ -174,7 +174,7 @@ test('forced colors retain a visible selected-filter cue', async ({ page, browse
   test.skip(browserName !== 'chromium', 'Forced-color emulation is checked in Chromium.');
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto(home);
-  const filter = page.locator('[data-filter]:not([data-filter="*"])').first();
+  const filter = page.locator('[data-topic-tile], [data-filter]:not([data-filter="*"])').first();
   await filter.click();
   expect(await filter.evaluate((node) => getComputedStyle(node).textDecorationLine)).toContain(
     'underline',
@@ -194,7 +194,7 @@ test('color-vision simulations preserve non-color filter cues', async ({
   for (const type of ['protanopia', 'deuteranopia', 'tritanopia', 'achromatopsia']) {
     await session.send('Emulation.setEmulatedVisionDeficiency', { type });
     await page.goto(home);
-    const filter = page.locator('[data-filter]:not([data-filter="*"])').first();
+    const filter = page.locator('[data-topic-tile], [data-filter]:not([data-filter="*"])').first();
     await filter.click();
     await expect(filter).toHaveAttribute('aria-pressed', 'true');
     expect(await filter.evaluate((node) => getComputedStyle(node).textDecorationLine)).toContain(
@@ -204,4 +204,36 @@ test('color-vision simulations preserve non-color filter cues', async ({
     await page.screenshot({ path: testInfo.outputPath(`${type}.png`) });
   }
   await session.detach();
+});
+
+test('topic tiles support keyboard intersection and reset on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto(home);
+  const housing = page.locator('[data-topic-tile="Housing"]');
+  test.skip((await housing.count()) === 0, 'Topic tiles are not configured.');
+  const workforce = page.locator('[data-topic-tile="Workforce development"]');
+  await housing.focus();
+  await page.keyboard.press('Enter');
+  await workforce.focus();
+  await page.keyboard.press('Space');
+  await expect(housing).toHaveAttribute('aria-pressed', 'true');
+  await expect(workforce).toHaveAttribute('aria-pressed', 'true');
+  const rows = page.locator('[data-project]:visible');
+  expect(await rows.count()).toBeGreaterThan(0);
+  for (const row of await rows.all()) {
+    const topics = (await row.getAttribute('data-topics')).split('|');
+    expect(topics).toContain('Housing');
+    expect(topics).toContain('Workforce development');
+  }
+  const result = await audit(page);
+  expect(result.layout).toEqual([]);
+  expect(result.violations).toEqual([]);
+  const reset = page.locator('[data-topic-reset]');
+  await reset.focus();
+  await page.keyboard.press('Enter');
+  await expect(reset).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-topic-tile][aria-pressed="true"]')).toHaveCount(0);
+  await expect(page.locator('[data-project]:visible')).toHaveCount(
+    await page.locator('[data-project]').count(),
+  );
 });

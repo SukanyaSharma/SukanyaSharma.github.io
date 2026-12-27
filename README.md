@@ -418,15 +418,21 @@ Edit `content/sections/notes.md` and `content/sections/reading.md` to add entrie
 
 ## Individual notes and reading entries
 
-Add Markdown files under `content/notes/` or `content/reading/`. Use `title`, `description`, `date`, optional `topics` (a YAML list), and `draft: true` until reviewed. The section indexes and homepage list published entries automatically. Topic browsing combines existing project categories and skills, engagement topics, and optional note and reading topics. An engagement may specify a `project` using an existing Hugo page path. Do not add unverified content.
+Add Markdown files under `content/notes/` or `content/reading/`. Use `title`, `description`, `date`, optional `topics` (a YAML list), and `draft: true` until reviewed. The section indexes and homepage list published entries automatically. Project topic browsing uses reviewed project classifications; detailed skills remain searchable and visible on project pages. Notes, reading, and engagements retain their own sections. An engagement may specify a `project` using an existing Hugo page path. Do not add unverified content.
 
 ## Content integrity
 
 Publish only user-confirmed facts or facts supported by reliable documentation. Do not invent roles, dates, outcomes, links, invitations, notes, reading entries or project imagery. Illustrations are decorative, not project documentation. Review sources and individual attribution before approving content changes. Where evidence is incomplete, omit unsupported specifics or retain the entry as a draft. Do not publish or link the historical CV.
 
-## Overlapping topic map
+## Compact topic browser
 
-The project map inherits primary categories from Markdown and uses additional reviewed classifications in `data/topic_map.yaml` (keyed by project filename without extension). Optional Markdown `topics` also contribute. Classifications are editorial labels, not new project facts. Select multiple topics to show their exact intersection. The diagram is schematic and does not encode project counts by area. The complete linked index remains available without JavaScript. Review new classifications in a content PR; do not infer regional scope solely from an employer's name.
+Configure the optional `ui.topic_tiles` list in `content/_index.md` with `label`, `topic`, and `icon`. Each tile is a multi-select button controlling the existing archive, alongside search. Multiple selected subjects use their exact intersection. `ui.topic_hint` explains this behavior and `ui.all_topics` labels a reset that clears topic selections while preserving search. The empty-state reset clears both topics and search.
+
+The archive inherits primary categories from project Markdown, adds reviewed classifications from `data/topic_map.yaml`, and includes optional project `topics`. `layouts/partials/project-topics.html` supplies these tags to each existing archive row. Tile labels can be shorter than their classification keys, such as “Workforce” for “Workforce development.” Review any new or changed project classifications in a content PR.
+
+With tiles configured, the old category-button row, conceptual overlap diagram, second project list, and generated skills/topic index are omitted. Without this configuration the legacy interface remains compatible. No projects or detailed skills are removed. Without JavaScript, filter controls stay hidden and the complete archive remains available.
+
+Tile selection uses a checkmark, underline, contrasting background, and `aria-pressed`, with visible keyboard focus and forced-color support. The grid has two columns and wraps its labels at narrow widths. A final unpaired tile spans both columns as a compact row, allowing Regional planning to remain available alongside the four subject tiles. No separate results component or chart dependency is added.
 
 ## Homepage folder shortcuts
 

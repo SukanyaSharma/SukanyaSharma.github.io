@@ -1,0 +1,24 @@
+{{ $ui := site.Home.Params.ui }}
+<section class="topic-browser" aria-labelledby="topic-browser-title">
+  <div class="topic-browser-heading">
+    {{ if .IsHome }}<h3 id="topic-browser-title">{{ $ui.topics_heading }}</h3>{{ else }}<h2 id="topic-browser-title">{{ $ui.topics_heading }}</h2>{{ end }}
+    <button class="filter topic-reset" type="button" data-topic-reset aria-pressed="true" aria-controls="archive-results">{{ $ui.all_topics }}</button>
+  </div>
+  <p id="topic-browser-hint" class="topic-browser-hint">{{ $ui.topic_hint }}</p>
+  <div class="topic-tiles" role="group" aria-labelledby="topic-browser-title" aria-describedby="topic-browser-hint">
+    {{ range $ui.topic_tiles }}
+    <button class="topic-tile" type="button" data-topic-tile="{{ .topic }}" data-topic-label="{{ .label }}" aria-pressed="false" aria-controls="archive-results">
+      <svg class="topic-tile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        {{ if eq .icon "housing" }}<path d="M3 11 12 3l9 8M5 10v11h14V10M9 21v-7h6v7"/>
+        {{ else if eq .icon "land" }}<path d="m3 3 18 2-2 16-16-2ZM3 10l17 2M10 4l-1 16"/>
+        {{ else if eq .icon "economy" }}<path d="M3 21h18M5 17v-5h4v5m3 0V8h4v9m3 0V3h3v14"/>
+        {{ else if eq .icon "workforce" }}<circle cx="9" cy="7" r="3"/><path d="M3 21v-4a6 6 0 0 1 12 0v4M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2"/>
+        {{ else if eq .icon "regional" }}<circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M7 5h10M6 7l5 10m7-10-5 10"/>
+        {{ end }}
+      </svg>
+      <span class="topic-tile-label">{{ .label }}</span>
+      <span class="topic-tile-check" aria-hidden="true">✓</span>
+    </button>
+    {{ end }}
+  </div>
+</section>

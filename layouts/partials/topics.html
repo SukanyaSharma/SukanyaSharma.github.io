@@ -1,3 +1,4 @@
+{{ if not site.Home.Params.ui.topic_tiles }}
 {{ $mapTopics := slice "Housing" "Land use" "Economic development" "Workforce development" "Regional planning" }}
 <section class="topic-map" aria-labelledby="topic-map-title">
 <h3 id="topic-map-title">Explore overlapping topics</h3>
@@ -44,3 +45,4 @@
 {{ range $pages }}{{ if or (eq .Params.category $topic) (in (default (slice) .Params.skills) $topic) (in (default (slice) .Params.topics) $topic) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
 {{ range $events }}{{ if in (default (slice) .topics) $topic }}<li><a href="{{ site.Home.RelPermalink }}#speaking">{{ .title }}</a></li>{{ end }}{{ end }}
 </ul></details>{{ end }}</div>
+{{ end }}
