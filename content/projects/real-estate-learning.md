@@ -4,7 +4,7 @@ card_title: Translating real estate knowledge into digital learning
 description: Support for online and blended learning, including content development for real estate valuation courses.
 category: Research & education
 experience_type: Professional
-period: 2018–2019
+period: 2017–Feb 2019
 weight: 10
 organization: Gies College of Business, University of Illinois
 place: Urbana-Champaign, Illinois
@@ -38,7 +38,7 @@ Work with the Office of E-learning at Gies College of Business supported faculty
 - Real estate course content
 - Online and blended course development support
 
-Work undertaken in 2018–2019. Course materials are not reproduced here.
+Student hourly work during graduate study in 2017–2018 was followed by full-time employment after graduation until February 2019. Course materials are not reproduced here.
 
 ## Collaboration & credits
 
