@@ -1,0 +1,3 @@
+{{ define "main" }}
+<main id="main" tabindex="-1" class="wrap standalone-section"><h1>{{ .Title }}</h1>{{ .Content }}<div class="archive-list">{{ range .RegularPages.ByDate.Reverse }}<article class="section-summary"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ with .Description }}<p>{{ . }}</p>{{ end }}</article>{{ end }}</div></main>
+{{ end }}

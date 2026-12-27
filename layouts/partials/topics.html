@@ -1,0 +1,10 @@
+{{ $pages := where site.RegularPages "Section" "in" (slice "projects" "notes" "reading") }}
+{{ $events := (site.GetPage "/sections/speaking").Params.events }}
+{{ $topics := slice }}
+{{ range $pages }}{{ with .Params.category }}{{ $topics = $topics | append . }}{{ end }}{{ range .Params.skills }}{{ $topics = $topics | append . }}{{ end }}{{ range .Params.topics }}{{ $topics = $topics | append . }}{{ end }}{{ end }}
+{{ range $events }}{{ range .topics }}{{ $topics = $topics | append . }}{{ end }}{{ end }}
+<div class="topic-index"><h3>{{ site.Home.Params.ui.topics_heading }}</h3>
+{{ range sort ($topics | uniq) }}{{ $topic := . }}<details><summary>{{ $topic }}</summary><ul>
+{{ range $pages }}{{ if or (eq .Params.category $topic) (in (default (slice) .Params.skills) $topic) (in (default (slice) .Params.topics) $topic) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+{{ range $events }}{{ if in (default (slice) .topics) $topic }}<li><a href="{{ site.Home.RelPermalink }}#speaking">{{ .title }}</a></li>{{ end }}{{ end }}
+</ul></details>{{ end }}</div>
