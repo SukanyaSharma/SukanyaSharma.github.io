@@ -1,6 +1,8 @@
 ---
 title: Speaking & professional engagements
 eyebrow: Professional engagements
+search_label: Filter engagements by role, event type, scope or topic
+count_template: '{visible} of {total} engagements'
 events:
   - year: '2026'
     title: The Urban Modular Playbook
