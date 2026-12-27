@@ -7,7 +7,7 @@ experience_type: Professional
 period: 2021–2022
 weight: 8
 organization: Metropolitan Area Planning Council
-place: Braintree, Framingham, Hudson, Lynn, and Revere, Massachusetts
+place: Braintree, Framingham, Hudson, and Lynn, Massachusetts
 role: Planning team contributor
 featured: false
 featured_order: 10
@@ -38,7 +38,7 @@ MAPC supported local recovery planning for Massachusetts communities through the
 
 ## My contribution
 
-- Contributed to recovery planning work associated with Braintree, Framingham, Hudson, Lynn, and Revere.
+- Contributed to recovery planning work associated with Braintree, Framingham, Hudson, and Lynn.
 
 ## Outputs & current status
 
@@ -48,4 +48,4 @@ Planning work completed. Individual implementation outcomes are not assessed her
 
 ## Collaboration & credits
 
-Team-based MAPC work with municipal partners. The South Braintree Square report credits Sukanya Sharma alongside Ralph Willmer and Will Dorfman. The linked municipal reports provide further project context and credits. Individual task assignments and the Revere final report remain to be documented.
+Team-based MAPC work with municipal partners. The South Braintree Square report credits Sukanya Sharma alongside Ralph Willmer and Will Dorfman. The linked municipal reports provide further project context and credits. Individual task assignments remain to be documented.

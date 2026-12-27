@@ -8,7 +8,7 @@ expertise:
   - Research & analysis
   - Partner coordination
 career:
-  - period: 2021–present
+  - period: 2021–2022; 2022–present
     organization: Metropolitan Area Planning Council
     description: Housing, land use, and economic development · Greater Boston
   - period: 2019–2021

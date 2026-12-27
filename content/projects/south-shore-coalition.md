@@ -4,7 +4,7 @@ card_title: Building connections across South Shore communities
 description: Coordination with municipal partners on planning priorities, zoning reform, and local capacity.
 category: Land use
 experience_type: Professional
-period: Since 2023
+period: Began in 2023
 weight: 2
 organization: Metropolitan Area Planning Council
 place: South Shore, Massachusetts

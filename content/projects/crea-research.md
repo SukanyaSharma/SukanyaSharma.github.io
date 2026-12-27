@@ -4,7 +4,7 @@ card_title: Supporting culturally responsive evaluation
 description: Graduate research assistance, communications, and conference support in educational evaluation and policy research.
 category: Research & education
 experience_type: Academic
-period: '2017'
+period: '2017–2018'
 weight: 12
 organization: Center for Culturally Responsive Evaluation and Assessment, University of Illinois
 place: Urbana-Champaign, Illinois
@@ -38,7 +38,7 @@ Graduate research work at the Center for Culturally Responsive Evaluation and As
 - Research and communications support
 - Conference programming and coordination
 
-Graduate assistantship in 2017.
+Graduate assistantship during 2017–2018.
 
 ## Collaboration & credits
 

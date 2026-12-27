@@ -8,7 +8,7 @@ period: 2018–2019
 weight: 10
 organization: Gies College of Business, University of Illinois
 place: Urbana-Champaign, Illinois
-role: Academic professional
+role: E-learning assistant
 featured: false
 featured_order: 10
 illustration: research
@@ -31,7 +31,7 @@ Work with the Office of E-learning at Gies College of Business supported faculty
 ## My contribution
 
 - Worked with instructors on content for real estate valuation courses.
-- Supported course development as a consultant, designer, developer, and evaluator.
+- Supported online and blended course development.
 
 ## Outputs & current status
 

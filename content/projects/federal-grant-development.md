@@ -1,10 +1,10 @@
 ---
-title: 'Federal Grant Development: Housing and Economic Opportunity'
+title: 'Federal Grant Development: Housing'
 card_title: Helping turn regional priorities into funded initiatives
-description: Contributions to successful federal funding efforts through HUD PRO Housing and the EDA Good Jobs Challenge.
+description: Contributions to HUD PRO Housing grant development.
 category: Economic development
 experience_type: Professional
-period: MAPC · since 2021
+period: MAPC
 weight: 6
 organization: Metropolitan Area Planning Council
 place: Greater Boston, Massachusetts
@@ -31,7 +31,7 @@ Public funding can support the transition from regional research and policy prio
 ## My contribution
 
 - Supported strategic grant writing with MAPC colleagues.
-- Helped secure federal funding through HUD’s PRO Housing program and the U.S. Economic Development Administration’s Good Jobs Challenge.
+- Contributed to HUD PRO Housing grant development.
 
 ## Outputs & current status
 
