@@ -56,6 +56,24 @@ ui:
   navigation: Main navigation
   all: All
   topics_heading: Browse by topic
+  all_topics: All topics
+  topic_hint: Select one or more topics to find shared work.
+  topic_tiles:
+    - label: Housing
+      topic: Housing
+      icon: housing
+    - label: Land use
+      topic: Land use
+      icon: land
+    - label: Economic development
+      topic: Economic development
+      icon: economy
+    - label: Workforce
+      topic: Workforce development
+      icon: workforce
+    - label: Regional planning
+      topic: Regional planning
+      icon: regional
   filter_label: Filter projects by focus
   search_label: Find a project
   search_placeholder: Topic, place, role, or year…
