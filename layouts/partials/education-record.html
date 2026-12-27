@@ -26,7 +26,7 @@
     {{ end }}
     <details class="education-record">
       <summary>{{ .work_label | default "Selected Academic Work" }}</summary>
-      <div class="education-work">
+      <div class="education-work education-record-content">
       {{ range .groups }}
       <details class="education-disclosure">
         <summary>{{ .title }}</summary>
