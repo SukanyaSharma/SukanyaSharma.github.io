@@ -3,23 +3,30 @@
   if (!controls) return;
   const search = document.querySelector('#project-search');
   const buttons = [...document.querySelectorAll('[data-filter]')];
+  const tiles = [...controls.querySelectorAll('[data-topic-tile]')];
+  const topicReset = controls.querySelector('[data-topic-reset]');
   const rows = [...document.querySelectorAll('[data-project]')];
   const count = document.querySelector('#results-count');
   const empty = document.querySelector('#no-results');
   let category = '*';
   function update() {
     const query = search.value.toLocaleLowerCase().trim();
+    const selected = tiles.filter((tile) => tile.getAttribute('aria-pressed') === 'true');
     let visible = 0;
     for (const row of rows) {
+      const topics = (row.dataset.topics || row.dataset.category).split('|');
       const matches =
         (category === '*' || row.dataset.category === category) &&
+        selected.every((tile) => topics.includes(tile.dataset.topicTile)) &&
         row.dataset.search.includes(query);
       row.hidden = !matches;
       if (matches) visible++;
     }
     count.textContent =
       count.dataset.countTemplate.replace('{visible}', visible).replace('{total}', rows.length) +
-      (category !== '*' ? ' · ' + category : '');
+      (category !== '*' ? ' · ' + category : '') +
+      (selected.length ? ' · ' + selected.map((tile) => tile.dataset.topicLabel).join(' + ') : '');
+    if (topicReset) topicReset.setAttribute('aria-pressed', String(selected.length === 0));
     empty.hidden = visible !== 0;
   }
   for (const button of buttons)
@@ -28,10 +35,21 @@
       for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
       update();
     });
+  for (const tile of tiles)
+    tile.addEventListener('click', () => {
+      tile.setAttribute('aria-pressed', String(tile.getAttribute('aria-pressed') !== 'true'));
+      update();
+    });
+  if (topicReset)
+    topicReset.addEventListener('click', () => {
+      for (const tile of tiles) tile.setAttribute('aria-pressed', 'false');
+      update();
+    });
   search.addEventListener('input', update);
   document.querySelector('#reset-filters').addEventListener('click', () => {
     search.value = '';
     category = '*';
+    for (const tile of tiles) tile.setAttribute('aria-pressed', 'false');
     for (const item of buttons)
       item.setAttribute('aria-pressed', String(item.dataset.filter === '*'));
     update();
