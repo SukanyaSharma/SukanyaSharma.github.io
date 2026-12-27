@@ -1110,6 +1110,90 @@ button {
 .education-degree-description {
   margin-top: 1rem;
 }
+.education-content .education-degree-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  font-size: 0.875rem;
+}
+.education-degree-meta > span:first-child {
+  font-weight: 700;
+}
+.education-timeline {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+}
+.education-milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 6.75rem) minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding: 0 0 1.75rem 1.5rem;
+}
+.education-milestone:last-child {
+  padding-bottom: 0;
+}
+.education-milestone::before {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  bottom: -0.6rem;
+  left: 0.25rem;
+  border-left: 1px solid var(--control-border);
+}
+.education-milestone:last-child::before {
+  display: none;
+}
+.education-milestone::after {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--paper);
+  border: 2px solid var(--deep);
+  border-radius: 50%;
+}
+.education-milestone-date {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.education-content .education-milestone-type {
+  display: inline-block;
+  margin: 0 0 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--deep);
+  background: var(--white);
+}
+.education-milestone h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.education-milestone-body {
+  min-width: 0;
+}
+.education-content .education-milestone-organization {
+  color: var(--ink);
+}
+.education-content .education-milestone-location {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+.education-milestone-link {
+  padding-top: 0.35rem;
+}
+@media (max-width: 600px) {
+  .education-milestone {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.4rem;
+  }
+}
 .education-work {
   margin-top: 1rem;
   border-left: 2px solid var(--line);
