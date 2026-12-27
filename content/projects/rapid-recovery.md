@@ -17,8 +17,6 @@ skills:
   - Economic development
   - Recovery planning
 links:
-  - label: Braintree and Hudson final reports (state directory)
-    url: https://www.mass.gov/lists/rapid-recovery-program-rrp-final-community-plans
   - label: Downtown Lynn final report
     url: https://www.lynnma.gov/UserFiles/Servers/Server_109726/File/CityGovernment/Departments/Planning%20Department/Lynn%20LRRP%20-%20No%20Appendix.pdf
   - label: Framingham final report
