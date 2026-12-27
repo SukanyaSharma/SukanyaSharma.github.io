@@ -24,6 +24,17 @@ events:
     topics: [Housing, Offsite construction]
     url: https://www.modularhome.org/2026-national-modular-housing-conference-speakers/
   - year: '2026'
+    title: Boston ADU Resource Fair
+    event: City of Boston · City Hall Plaza · May 16
+    role: Community outreach / resource table
+    project: /projects/regional-offsite-construction
+    scope: Local
+    event_type: Resource fair
+    tag: Other
+    topics: [Housing, Offsite construction]
+    description: Staffed the GB ROCS resource table with Emma Yudelevitch, sharing information with residents about accessory dwelling units and the benefits of offsite construction.
+    url: https://www.boston.gov/news/city-hall-plaza-adu-showcase-invites-residents-explore-new-housing-options
+  - year: '2026'
     title: Regional Action Plans
     event: Accelerating Offsite Construction for Housing · Greater Boston Symposium
     role: Panelist
@@ -34,13 +45,13 @@ events:
   - year: '2026'
     title: HUD Breakthrough Regional Pilots Summit
     event: NIBS and MOD X · Washington, DC · April 7
-    role: Invited regional representative
+    role: Presenter and regional representative
     project: /projects/regional-offsite-construction
     scope: National
     event_type: Summit
     tag: Other
     topics: [Offsite construction, Housing policy]
-    description: Represented Greater Boston alongside the City of Boston’s Housing Innovation Lab (iLab) at a national convening of regional pilot teams under a HUD-funded research initiative.
+    description: Represented Greater Boston alongside the City of Boston’s Housing Innovation Lab (iLab) and presented on GB ROCS and its contribution to the Northeast Regional Pilot Project Action Plans at a national convening under a HUD-funded research initiative.
   - year: '2025'
     title: 'Modular housing: A new frontier'
     event: 18th Massachusetts Housing Partnership Housing Institute · June 4
