@@ -166,7 +166,7 @@ test('reduced motion preference is honored', async ({ page }) => {
   );
   expect(
     await page
-      .locator('.card-image svg')
+      .locator('.card-image svg, .card-image img')
       .first()
       .evaluate((node) => getComputedStyle(node).transitionDuration),
   ).toBe('0s');
