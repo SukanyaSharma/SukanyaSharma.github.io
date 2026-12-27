@@ -150,6 +150,8 @@ build: assets
     hugo --minify --cleanDestinationDir
 ```
 
+Education degree cards are rendered by `layouts/partials/education.html` from the `degrees` front matter in `content/sections/education.md`. Each degree can include a local logo and expandable groups whose bodies use Markdown. Native `details` controls support touch and keyboard navigation without JavaScript. Store verified institutional SVGs in `assets/universities/` with their source notes; the asset generator copies them to `static/assets/universities/` without a network request.
+
 The `assets` recipe invokes `scripts/generate_assets.py`. It creates deterministic SVG illustrations and the favicon, copies the global CSS, and emits JavaScript from its source. All assets are reproducible without network access after tool installation. Shapes are abstract editorial artwork, not real project plans or research results. Graphic geometry is in the generator; its colors are controlled in CSS.
 
 Generated files live in `static/assets/` and `public/`. They are ignored by Git and excluded from the source package. Do not edit them: change Markdown, global CSS, layouts, or generator source, then run the appropriate recipe.

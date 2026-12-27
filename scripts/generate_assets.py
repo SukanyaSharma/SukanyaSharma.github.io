@@ -2,6 +2,7 @@
 """Generate all deployable assets from source. No network or third-party packages."""
 
 import re
+import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -21,6 +22,14 @@ def main():
     css = (ROOT / "styles/global.css").read_text()
     (output / "style.css").write_text(css)
     (output / "filter.js").write_text((ROOT / "scripts/archive.js").read_text())
+    # Keep verified institutional marks in source and publish local copies.
+    logo_output = output / "universities"
+    if logo_output.exists():
+        shutil.rmtree(logo_output)
+    logo_source = ROOT / "assets/universities"
+    for source in sorted(logo_source.glob("*.svg")):
+        logo_output.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, logo_output / source.name)
 
     def color(name):
         match = re.search(r"--" + re.escape(name) + r":\s*(#[0-9a-fA-F]{3,8})\s*[;}]", css)

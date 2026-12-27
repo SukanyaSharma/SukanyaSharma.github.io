@@ -43,10 +43,16 @@ with tempfile.TemporaryDirectory(prefix="portfolio-build-") as temporary:
     # Clean checkout must produce all assets without a checked-in generated image.
     run("just", "check")
     assets = root / "static/assets"
-    first = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in assets.iterdir()}
+    first = {
+        p.relative_to(assets).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in assets.rglob("*")
+        if p.is_file()
+    }
     run("just", "assets")
     assert first == {
-        p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in assets.iterdir()
+        p.relative_to(assets).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in assets.rglob("*")
+        if p.is_file()
     }, "Asset output is not deterministic"
     # A new file must be a draft until explicitly published.
     run("just", "new-project", "maintenance-example")

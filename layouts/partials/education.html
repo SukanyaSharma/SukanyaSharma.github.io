@@ -1,0 +1,26 @@
+{{ $page := . }}
+{{ with .Params.degrees }}
+  {{ range . }}
+  <article class="education-degree" aria-labelledby="{{ .id }}">
+    <div class="education-degree-header">
+      {{ with .logo }}<div class="education-logo"><img src="{{ . | relURL }}" alt="" width="64" height="72" loading="lazy" decoding="async"></div>{{ end }}
+      <div class="education-degree-heading">
+        {{ with .level }}<p class="education-level">{{ . }}</p>{{ end }}
+        <h3 id="{{ .id }}">{{ .title }}</h3>
+        <p>{{ .institution }} · {{ .period }}</p>
+      </div>
+    </div>
+    {{ with .description }}<div class="education-degree-description">{{ $page.RenderString (dict "display" "block") . }}</div>{{ end }}
+    <div class="education-work">
+      {{ range .groups }}
+      <details class="education-disclosure">
+        <summary>{{ .title }}</summary>
+        <div class="education-work-content">{{ $page.RenderString (dict "display" "block") .body }}</div>
+      </details>
+      {{ end }}
+    </div>
+  </article>
+  {{ end }}
+{{ else }}
+  {{ .Content }}
+{{ end }}
