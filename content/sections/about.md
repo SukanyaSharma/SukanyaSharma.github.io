@@ -27,4 +27,4 @@ Before joining MAPC, I worked on regional economic and workforce development at 
 
 I have a Master of Urban Planning from the University of Illinois at Urbana-Champaign and a Bachelor of Planning from the School of Planning and Architecture, New Delhi. I'm certified through the American Institute of Certified Planners (AICP).
 
-I grew up in India and now call Greater Boston home. I'm a working mom to two young children, building a career and raising a family here. I'm also navigating life in the U.S. on a visa, with the paperwork and uncertainty that come with putting down roots in another country.
+I grew up in India and now call Somerville home, where I'm raising two young children. Alongside my work as a planner, I'm navigating life in the U.S. on a visa, with the paperwork and uncertainty that come with putting down roots in another country.
