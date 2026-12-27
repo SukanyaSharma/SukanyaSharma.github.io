@@ -14,5 +14,5 @@
   <text x="68" y="600" fill="#59654a" font-family="'Courier New',monospace" font-size="27">REQUEST FOR INFORMATION</text>
   <text x="68" y="652" fill="#252b29" font-family="'Courier New',monospace" font-size="23">MAPC · Issued February 19, 2026</text>
   <text x="68" y="732" fill="#555b52" font-family="'Courier New',monospace" font-size="20">Portfolio cover graphic · Original RFI linked below</text>
-  <text x="905" y="462" fill="#f7f3ea" font-family="'Courier New',monospace" font-size="94" transform="rotate(-90 905 462)">RFI</text>
+  <text x="1024" y="390" text-anchor="middle" dominant-baseline="middle" fill="#f7f3ea" font-family="'Courier New',monospace" font-size="94" transform="rotate(-90 1024 390)">RFI</text>
 </svg>
