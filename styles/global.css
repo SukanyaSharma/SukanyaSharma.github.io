@@ -1347,3 +1347,19 @@ html[data-a11y-text-spacing] p {
     max-inline-size: 14rem;
   }
 }
+
+.engagement-controls {
+  margin-block: 1rem;
+  max-inline-size: 36rem;
+}
+.engagement-controls label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.engagement-controls input {
+  width: 100%;
+  border: 2px solid var(--control-border);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.5rem;
+}
