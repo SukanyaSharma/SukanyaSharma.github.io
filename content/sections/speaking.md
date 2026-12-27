@@ -11,10 +11,20 @@ events:
     title: Regional Action Plans
     event: Accelerating Offsite Construction for Housing · Greater Boston Symposium
     role: Panelist
-    url: null
+    url: https://www.linkedin.com/posts/mod-x_mod-x-greater-boston-2026-symposium-february-activity-7416495122806292480-DtOg
+  - year: '2025'
+    title: 'Modular housing: A new frontier'
+    event: 18th Massachusetts Housing Partnership Housing Institute · June 4
+    role: Speaker
+    url: https://www.housingtoolbox.org/assets/files/downloads/full-agenda-18-MHP-Housing-Institute.pdf
+  - year: '2024'
+    title: Route 27 Corridor Study — Project Update
+    event: Stoughton Planning Board · February 22
+    role: Presenter
+    url: https://stoughton.org/AgendaCenter/ViewFile/Minutes/_02222024-4297#page=3
 ---
 
-Conversations on housing production and regional approaches to offsite construction.
+Selected conference panels and public presentations on housing production, offsite construction, land use and zoning.
 
 ### Media coverage
 
