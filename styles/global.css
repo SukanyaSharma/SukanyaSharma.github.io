@@ -1500,3 +1500,59 @@ html[data-a11y-text-spacing] p {
     transform: none;
   }
 }
+
+.folder-navigation {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.folder-group {
+  min-width: 0;
+}
+.folder-group-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+.folder-group-items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.folder-group-interests {
+  border-inline-start: 1px solid currentColor;
+  padding-inline-start: 1rem;
+}
+.folder-group-interests .folder-group-items {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.folder-group-professional .folder-link .folder-back {
+  fill: #829b87;
+}
+.folder-group-professional .folder-link .folder-front {
+  fill: #a4b6a5;
+}
+.folder-group-interests .folder-link .folder-back {
+  fill: #b5a184;
+}
+.folder-group-interests .folder-link .folder-front {
+  fill: #d0c0a8;
+}
+.folder-group-interests .folder-link svg {
+  width: 3.25rem;
+}
+@media (max-width: 760px) {
+  .folder-navigation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .folder-group-interests {
+    border-inline-start: 0;
+    border-block-start: 1px solid currentColor;
+    padding-inline-start: 0;
+    padding-block-start: 0.75rem;
+  }
+}
+@media (max-width: 480px) {
+  .folder-group-professional .folder-group-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

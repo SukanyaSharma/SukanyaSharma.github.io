@@ -1,5 +1,5 @@
 ---
-title: Notes
+title: Field Notes
 description: Notes on planning, research and everyday life.
 ---
 
