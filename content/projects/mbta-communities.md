@@ -16,7 +16,9 @@ skills:
   - Zoning
   - Capacity modeling
   - Municipal collaboration
-links: []
+links:
+  - label: MAPC case study on Acton and Maynard (co-authored article)
+    url: https://www.mapc.org/planning101/acton-maynard-adopted-mbta-communities-act-zoning/
 draft: false
 ---
 
@@ -39,6 +41,10 @@ The work combined zoning analysis, capacity modeling, and coordination with muni
 - Municipal technical assistance
 
 Technical assistance work. Individual district decisions and outcomes belong to the participating municipalities.
+
+### Acton and Maynard
+
+Both towns adopted multifamily zoning amendments at their May 2024 Annual Town Meetings. The Acton overlay district received 69% support, and Maynard’s Section 3A subdistrict received 96% support. I co-authored MAPC’s July 2024 article documenting the two municipalities’ approaches with Andrea Harris-Long, Casey Williams, Emma Battaglia, and Sarah Scott.
 
 ## Collaboration & credits
 
