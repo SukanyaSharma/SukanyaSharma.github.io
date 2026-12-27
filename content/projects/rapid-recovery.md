@@ -16,7 +16,15 @@ skills:
   - Downtown planning
   - Economic development
   - Recovery planning
-links: []
+links:
+  - label: South Braintree Square final report
+    url: https://www.mass.gov/doc/braintree-rrp-final/download
+  - label: Downtown Hudson final report
+    url: https://townofhudson.org/DocumentCenter/View/691/Downtown-Hudson-Rapid-Recovery-Plan-PDF
+  - label: Downtown Lynn final report
+    url: https://www.lynnma.gov/UserFiles/Servers/Server_109726/File/CityGovernment/Departments/Planning%20Department/Lynn%20LRRP%20-%20No%20Appendix.pdf
+  - label: Framingham final report
+    url: https://framinghamma.gov/DocumentCenter/View/44105/Framingham-Local-Rapid-Recovery-Plan-Report
 draft: false
 ---
 
@@ -40,4 +48,4 @@ Planning work completed. Individual implementation outcomes are not assessed her
 
 ## Collaboration & credits
 
-Team-based MAPC work with municipal partners. Community-specific responsibilities should be expanded alongside the final plans.
+Team-based MAPC work with municipal partners. The South Braintree Square report credits Sukanya Sharma alongside Ralph Willmer and Will Dorfman. The linked municipal reports provide further project context and credits. Individual task assignments and the Revere final report remain to be documented.
