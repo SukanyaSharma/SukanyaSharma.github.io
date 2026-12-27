@@ -46,6 +46,10 @@ Technical assistance work. Individual district decisions and outcomes belong to 
 
 Both towns adopted multifamily zoning amendments at their May 2024 Annual Town Meetings. The Acton overlay district received 69% support, and Maynard’s Section 3A subdistrict received 96% support. I co-authored MAPC’s July 2024 article documenting the two municipalities’ approaches with Andrea Harris-Long, Casey Williams, Emma Battaglia, and Sarah Scott.
 
+### Rapid transit communities
+
+See the [Everett, Revere and Somerville project entry](/projects/rapid-transit-zoning/) for my project management role in this component of the regional technical assistance initiative.
+
 ## Collaboration & credits
 
 Collaborative work with MAPC colleagues and municipal staff. Specific district deliverables can be added as individual case studies.
