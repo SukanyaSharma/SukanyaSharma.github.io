@@ -6,6 +6,22 @@
     {
       "url": "https://www.linkedin.com/in/sharma-sukanya/",
       "reason": "LinkedIn returns HTTP 999 to automated clients. Check the profile manually; this exception does not verify that the profile is live."
+    },
+    {
+      "url": "https://www.academia.edu/30774684/The_tale_of_two_cities_New_York_and_Mumbai",
+      "reason": "Returns HTTP 403 to CI; verify academic publication manually. This exception does not establish availability."
+    },
+    {
+      "url": "https://www.academia.edu/30774720/Dangers_of_a_Single_Story_A_case_study_of_Dharavi_Slum_in_Mumbai_India",
+      "reason": "Returns HTTP 403 to CI; verify academic publication manually. This exception does not establish availability."
+    },
+    {
+      "url": "https://www.academia.edu/96366986/Impact_of_short_term_rentals_on_the_rental_affordability_in_San_Francisco_the_case_of_Airbnb",
+      "reason": "Returns HTTP 403 to CI; verify academic publication manually. This exception does not establish availability."
+    },
+    {
+      "url": "https://www.masslive.com/news/2026/04/can-robots-and-a-new-approach-to-modular-building-help-mass-add-housing.html",
+      "reason": "Returns HTTP 403 to CI; syndicated Yahoo article remains automatically checked. Verify original manually."
     }
   ]
 }
