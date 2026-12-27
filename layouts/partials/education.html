@@ -12,14 +12,7 @@
         <p class="education-degree-meta"><span>{{ .period }}</span>{{ with .location }}<span>{{ . }}</span>{{ end }}</p>
       </div>
     </div>
-    {{ with .record_label }}
-    <details class="education-record">
-      <summary>{{ . }}</summary>
-      <div class="education-record-content">{{ partial "education-record.html" (dict "page" $page "degree" $degree) }}</div>
-    </details>
-    {{ else }}
-      {{ partial "education-record.html" (dict "page" $page "degree" .) }}
-    {{ end }}
+    {{ partial "education-record.html" (dict "page" $page "degree" $degree) }}
   </article>
   {{ end }}
 {{ else }}
