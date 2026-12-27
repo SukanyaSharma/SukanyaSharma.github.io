@@ -1363,3 +1363,15 @@ html[data-a11y-text-spacing] p {
   color: var(--ink);
   padding: 0.5rem;
 }
+
+.topic-index {
+  margin-top: 2rem;
+}
+.topic-index details {
+  border-bottom: 1px solid var(--line);
+}
+.topic-index summary {
+  cursor: pointer;
+  padding: 0.65rem 0;
+  min-block-size: 2.75rem;
+}
