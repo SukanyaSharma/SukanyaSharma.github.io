@@ -23,6 +23,7 @@ events:
     title: HUD Breakthrough Regional Pilots Summit
     event: NIBS and MOD X · Washington, DC · April 7
     role: Invited regional representative
+    project: /projects/regional-offsite-construction
     scope: National
     event_type: Summit
     topics: [Offsite construction, Housing policy]
@@ -39,6 +40,7 @@ events:
     title: Route 27 Corridor Study — Project Update
     event: Stoughton Planning Board · February 22
     role: Presenter
+    project: /projects/stoughton-route-27
     scope: Local
     event_type: Public meeting
     topics: [Zoning, Land use]
