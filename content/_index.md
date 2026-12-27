@@ -5,7 +5,7 @@ credential: AICP
 description: I am a regional planner working on housing, land use and economic development at the Metropolitan Area Planning Council (MAPC). This site brings together my professional work, research and writing.
 eyebrow: Urban & regional planning · Greater Boston
 hero_title: Sukanya Sharma, AICP
-hero_emphasis: Urban planner
+hero_emphasis: Planning for housing and economic opportunity
 primary_cta: Explore the work
 secondary_cta: About
 art_label: Greater Boston

@@ -1,5 +1,5 @@
 ---
-title: Let’s talk about places, policy, and what comes next.
+title: Let’s connect.
 eyebrow: Connect
 link_label: Connect on LinkedIn
 link_url: https://www.linkedin.com/in/sharma-sukanya/
