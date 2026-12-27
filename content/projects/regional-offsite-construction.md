@@ -1,7 +1,6 @@
 ---
 title: Greater Boston Regional Offsite Construction Strategy
-card_title: A regional approach to offsite housing
-description: Coordinating a regional strategy to expand offsite housing construction through research on regulation, development demand, workforce, and manufacturing facility siting.
+description: A HUD PRO Housing-funded initiative to expand offsite construction, accelerate housing production and support good jobs in Greater Boston. Research addresses regulatory barriers, the development pipeline, workforce and labor, and manufacturing facility siting.
 category: Housing
 experience_type: Professional
 period: 2024–present
