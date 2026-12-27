@@ -1,5 +1,6 @@
 ---
 title: Local Action Units Resource Guide
+subtitle: Strengthening municipal capacity to administer locally created affordable housing
 description: A resource guide for municipalities on the administration of Local Action Units (LAUs), with a focus on rental units, municipal administrative capacity, rent increases and tenant protections.
 category: Housing
 experience_type: Professional
