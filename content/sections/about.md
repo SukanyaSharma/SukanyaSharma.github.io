@@ -19,14 +19,12 @@ career:
     description: Academic professional · Online learning development
 ---
 
-I love planning, and the regional scale is where I most enjoy working. I like looking beyond any one community to see how decisions about housing, land use, and jobs connect across a region.
+I am an urban planner and mother of two. I love planning, and I’ve found that I most enjoy working at the regional scale. I’m drawn to the connections between communities: how decisions about housing, land, and jobs affect one another, and what communities can accomplish by working together.
 
-I'm a Senior Regional Land Use Planner at the Metropolitan Area Planning Council (MAPC), where I work with local governments and other partners on housing policy, zoning, and economic development across Greater Boston.
+My background is in economic and workforce development. At the Champaign County Regional Planning Commission in Illinois, I worked on regional economic plans, industry research, and labor market analysis. Today, as a Senior Regional Land Use Planner at the Metropolitan Area Planning Council (MAPC), I work with cities and towns across Greater Boston on housing policy and zoning, with a focus on affordability, equity, and economic inclusion.
 
-My work includes helping municipalities plan for multifamily housing and developing guidance on managing locally created affordable housing. I also co-manage the Greater Boston Regional Offsite Construction Strategy, which examines how modular and panelized construction could expand housing production and support good jobs. These projects involve policy research, data analysis, and working with partners to develop recommendations they can use.
+I co-manage the [Greater Boston Regional Offsite Construction Strategy](https://www.mapc.org/resource-library/housing-offsite-construction-strategy/), a HUD PRO Housing initiative to expand offsite construction, accelerate housing production, and create good jobs. Working with municipalities, state agencies, industry experts, and workforce and labor partners, we’re developing a regional strategy to address barriers and strengthen Greater Boston’s offsite construction ecosystem.
 
-Before joining MAPC, I worked on regional economic and workforce development at the Champaign County Regional Planning Commission in Illinois, including labor market analysis and regional economic planning.
+I also enjoy developing project proposals and writing grants. At MAPC, I’ve helped secure federal funding through HUD’s PRO Housing program and the Economic Development Administration’s Good Jobs Challenge.
 
-I have a Master of Urban Planning from the University of Illinois at Urbana-Champaign and a Bachelor of Planning from the School of Planning and Architecture, New Delhi. I'm certified through the American Institute of Certified Planners (AICP).
-
-I grew up in India and now live in Somerville with my family. I'm raising two young children and building a career in planning. Being here on a visa means living with some uncertainty about the future, even as we make a home here.
+I grew up in India and studied planning at the School of Planning and Architecture in New Delhi before earning my Master of Urban Planning at the University of Illinois at Urbana-Champaign. I’m certified through the American Institute of Certified Planners (AICP). My family and I now call Somerville home.
