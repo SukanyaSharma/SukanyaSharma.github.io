@@ -15,6 +15,19 @@ focus:
   - Public-sector planning
   - Applied research
   - Regional collaboration
+folders:
+  - label: Projects
+    anchor: archive
+  - label: Research & writing
+    anchor: research
+  - label: Speaking & media
+    anchor: speaking
+  - label: Notes
+    anchor: notes
+  - label: Reading
+    anchor: reading
+  - label: About
+    anchor: about
 navigation:
   - label: Selected work
     anchor: work
