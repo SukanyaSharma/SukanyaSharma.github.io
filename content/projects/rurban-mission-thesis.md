@@ -20,4 +20,4 @@ draft: false
 
 ## Context & contribution
 
-My bachelor’s thesis examined the spatial implications of the Rurban Mission through a case study of Indore District, including village clusters. The research was supervised by R. Srinivas. This is presented as an undergraduate thesis.
+My bachelor’s thesis examined the spatial implications of the Rurban Mission through a case study of Indore District. This is presented as an undergraduate thesis.
