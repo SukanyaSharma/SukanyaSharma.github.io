@@ -56,6 +56,14 @@ ui:
   navigation: Main navigation
   all: All
   topics_heading: Browse by topic
+  archive_explorer: true
+  clear_topics: Clear topics
+  show_all: Show all
+  explorer_hint: Select one topic to explore related work, or combine two or more to see projects where those topics overlap. Choose Show all to browse all archived work.
+  explorer_start: Choose a topic to see related projects here, or select Show all to view the complete archive.
+  explorer_results_heading: Projects
+  explorer_search_label: Refine results
+  explorer_fallback: View all archived work
   all_topics: All topics
   topic_hint: Select one or more topics to find shared work.
   topic_tiles:
