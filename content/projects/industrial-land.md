@@ -1,7 +1,7 @@
 ---
 title: 'Land, Economy, Opportunity: Industrial Land Supply and Demand in Greater Boston'
-card_title: Understanding the land behind the regional economy
-description: Research connecting industrial land, businesses, employment, and real estate conditions to regional economic development policy.
+subtitle: Examining the role of industrial land in the regional economy
+description: A regional study of industrial land supply and demand, including industrial businesses and employment, land use trends and real estate market conditions, with policy recommendations for retaining industrial space.
 category: Economic development
 experience_type: Professional
 period: Published 2023

@@ -1,7 +1,7 @@
 ---
 title: Local Action Units Resource Guide
-card_title: Making affordable housing programs easier to administer
-description: A municipal resource guide informed by research and engagement on the administration of locally created affordable housing.
+subtitle: Strengthening municipal capacity to administer locally created affordable housing
+description: A resource guide for municipalities on the administration of Local Action Units (LAUs), with a focus on rental units, municipal administrative capacity, rent increases and tenant protections.
 category: Housing
 experience_type: Professional
 period: 2024–2025

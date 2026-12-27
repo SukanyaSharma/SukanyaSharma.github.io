@@ -1,6 +1,6 @@
 ---
 title: Selected work
-eyebrow: A closer look
+eyebrow: Professional projects
 ---
 
-Projects connecting housing delivery, municipal capacity, and the regional economy.
+A selection of planning projects and research undertaken at the Metropolitan Area Planning Council (MAPC).
