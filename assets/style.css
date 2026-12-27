@@ -2198,3 +2198,29 @@ body {
   background: var(--surface);
   border-radius: 0.35rem;
 }
+
+/* Editorial hero navigation links. */
+.hero-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding-block: 0.4rem;
+  color: var(--olive);
+  font: 500 1.0625rem/1.5 var(--mono);
+  text-decoration: none;
+}
+.hero-work-link > span:first-child {
+  min-inline-size: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.3em;
+}
+.hero-work-link > span[aria-hidden='true'] {
+  flex-shrink: 0;
+  font-size: 1.15em;
+}
+.hero-work-link:hover {
+  color: var(--ink);
+}
