@@ -1429,3 +1429,74 @@ html[data-a11y-text-spacing] p {
 .topic-workforce {
   fill: #6c9baa;
 }
+
+/* Folder shortcuts supplement the ordinary site navigation. */
+.folder-navigation {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 1.5rem 2rem;
+}
+.folder-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 0.25rem;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-radius: 0.5rem;
+}
+.folder-link svg {
+  width: 4rem;
+  max-width: 100%;
+  height: auto;
+  transition: transform 150ms ease;
+}
+.folder-back {
+  fill: #829b87;
+  stroke: #526b58;
+}
+.folder-paper {
+  fill: #faf8f2;
+}
+.folder-front {
+  fill: #a4b6a5;
+  stroke: #526b58;
+}
+.folder-link:nth-child(n + 4) .folder-back {
+  fill: #b5a184;
+}
+.folder-link:nth-child(n + 4) .folder-front {
+  fill: #d0c0a8;
+}
+.folder-link:hover span,
+.folder-link:focus-visible span {
+  text-decoration: underline;
+}
+.folder-link:hover svg,
+.folder-link:focus-visible svg {
+  transform: translateY(-3px);
+}
+@media (max-width: 700px) {
+  .folder-navigation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .folder-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder-link svg {
+    transition: none;
+  }
+  .folder-link:hover svg,
+  .folder-link:focus-visible svg {
+    transform: none;
+  }
+}

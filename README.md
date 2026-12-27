@@ -425,3 +425,7 @@ Publish only user-confirmed facts or facts supported by reliable documentation. 
 ## Overlapping topic map
 
 The project map inherits primary categories from Markdown and uses additional reviewed classifications in `data/topic_map.yaml` (keyed by project filename without extension). Optional Markdown `topics` also contribute. Classifications are editorial labels, not new project facts. Select multiple topics to show their exact intersection. The diagram is schematic and does not encode project counts by area. The complete linked index remains available without JavaScript. Review new classifications in a content PR; do not infer regional scope solely from an employer's name.
+
+## Homepage folder shortcuts
+
+Edit the `folders` list in `content/_index.md` to change folder labels or destination anchors. Each destination must exist on the homepage. Folder artwork is decorative SVG; links work without JavaScript. Existing navigation remains available.
