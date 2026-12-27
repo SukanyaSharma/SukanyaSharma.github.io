@@ -1,6 +1,6 @@
 ---
-title: Research grounded in implementation.
-eyebrow: About my practice
+title: About me
+eyebrow: Background
 expertise:
   - Housing policy
   - Land use & zoning
@@ -19,8 +19,10 @@ career:
     description: Academic professional · Online learning development
 ---
 
-I am a Senior Regional Land Use Planner at the Metropolitan Area Planning Council in Greater Boston. My work brings together housing policy, zoning, economic development, and collaboration across municipalities.
+I'm a Senior Regional Land Use Planner at the Metropolitan Area Planning Council (MAPC). I work with local governments and other partners on housing policy, zoning, and economic development across Greater Boston.
 
-Across roles in regional planning, workforce development, and research, I have focused on understanding how places function—and how public institutions can turn that understanding into practical action.
+My work includes helping municipalities plan for multifamily housing and developing guidance on managing locally created affordable housing. I also co-manage the Greater Boston Regional Offsite Construction Strategy, which examines how modular and panelized construction could expand housing production and support good jobs. These projects involve policy research, data analysis, and working with partners to develop recommendations they can use.
 
-I hold a Master of Urban Planning from the University of Illinois at Urbana-Champaign and a Bachelor of Planning from the School of Planning and Architecture, New Delhi. I am certified through the American Institute of Certified Planners.
+Before joining MAPC, I worked on regional economic and workforce development at the Champaign County Regional Planning Commission in Illinois, including labor market analysis and regional economic planning.
+
+I have a Master of Urban Planning from the University of Illinois at Urbana-Champaign and a Bachelor of Planning from the School of Planning and Architecture, New Delhi. I'm certified through the American Institute of Certified Planners (AICP).
