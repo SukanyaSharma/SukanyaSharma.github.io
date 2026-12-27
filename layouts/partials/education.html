@@ -1,6 +1,7 @@
 {{ $page := . }}
 {{ with .Params.degrees }}
   {{ range . }}
+  {{ $degree := . }}
   <article class="education-degree" aria-labelledby="{{ .id }}">
     <div class="education-degree-header">
       {{ with .logo }}<div class="education-logo"><img src="{{ . | relURL }}" alt="" width="64" height="72" decoding="async"></div>{{ end }}
@@ -11,32 +12,14 @@
         <p class="education-degree-meta"><span>{{ .period }}</span>{{ with .location }}<span>{{ . }}</span>{{ end }}</p>
       </div>
     </div>
-    {{ with .description }}<div class="education-degree-description">{{ $page.RenderString (dict "display" "block") . }}</div>{{ end }}
-    {{ with .timeline }}
-    <ol class="education-timeline">
-      {{ range . }}
-      <li class="education-milestone">
-        <div class="education-milestone-date">{{ .period }}</div>
-        <div class="education-milestone-body">
-          {{ with .type }}<p class="education-milestone-type">{{ . }}</p>{{ end }}
-          <h4>{{ .title }}</h4>
-          {{ with .organization }}<p class="education-milestone-organization">{{ . }}</p>{{ end }}
-          {{ with .location }}<p class="education-milestone-location">{{ . }}</p>{{ end }}
-          {{ with .description }}<div>{{ $page.RenderString (dict "display" "block") . }}</div>{{ end }}
-          {{ with .project }}{{ with site.GetPage . }}<p class="education-milestone-link"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}{{ end }}
-        </div>
-      </li>
-      {{ end }}
-    </ol>
+    {{ with .record_label }}
+    <details class="education-record">
+      <summary>{{ . }}</summary>
+      <div class="education-record-content">{{ partial "education-record.html" (dict "page" $page "degree" $degree) }}</div>
+    </details>
+    {{ else }}
+      {{ partial "education-record.html" (dict "page" $page "degree" .) }}
     {{ end }}
-    <div class="education-work">
-      {{ range .groups }}
-      <details class="education-disclosure">
-        <summary>{{ .title }}</summary>
-        <div class="education-work-content">{{ $page.RenderString (dict "display" "block") .body }}</div>
-      </details>
-      {{ end }}
-    </div>
   </article>
   {{ end }}
 {{ else }}

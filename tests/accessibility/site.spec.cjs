@@ -14,7 +14,8 @@ async function audit(page, profile = 'normal') {
 
 async function expandEducationWork(page) {
   for (const group of await page.locator('#research details').all()) {
-    if ((await group.getAttribute('open')) === null) await group.locator('summary').click();
+    if ((await group.getAttribute('open')) === null)
+      await group.locator(':scope > summary').click();
   }
 }
 
@@ -84,11 +85,15 @@ test('education work expands and collapses with the keyboard without JavaScript'
   try {
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:4175' + home);
-    const groups = page.locator('#research details');
+    const records = page.locator('#research .education-record');
+    const groups =
+      (await records.count()) > 0 ? records : page.locator('#research .education-disclosure');
     test.skip((await groups.count()) === 0, 'Education work groups are not configured.');
-    for (const group of await groups.all()) {
-      const summary = group.locator('summary');
-      const body = group.locator('.education-work-content');
+    async function openGroup(group) {
+      const summary = group.locator(':scope > summary');
+      const body = group.locator(
+        ':scope > .education-record-content, :scope > .education-work-content',
+      );
       await expect(body).toBeHidden();
       await summary.focus();
       await page.keyboard.press('Enter');
@@ -99,8 +104,21 @@ test('education work expands and collapses with the keyboard without JavaScript'
         viewport: document.documentElement.clientWidth,
       }));
       expect(layout.width).toBeLessThanOrEqual(layout.viewport + 1);
+    }
+    async function closeGroup(group) {
+      await group.locator(':scope > summary').focus();
       await page.keyboard.press('Space');
-      await expect(body).toBeHidden();
+      await expect(
+        group.locator(':scope > .education-record-content, :scope > .education-work-content'),
+      ).toBeHidden();
+    }
+    for (const group of await groups.all()) {
+      await openGroup(group);
+      for (const child of await group.locator('.education-disclosure').all()) {
+        await openGroup(child);
+        await closeGroup(child);
+      }
+      await closeGroup(group);
     }
   } finally {
     await context.close();
