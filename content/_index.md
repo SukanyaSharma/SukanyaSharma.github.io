@@ -6,8 +6,8 @@ description: I am a regional planner working on housing, land use and economic d
 eyebrow: Urban & regional planning · Greater Boston
 hero_title: Sukanya Sharma, AICP
 hero_emphasis: Planning for housing and economic opportunity
-primary_cta: Explore the work
-secondary_cta: About
+primary_cta: Explore my work
+primary_cta_anchor: work
 art_label: Greater Boston
 art_caption: Housing · Land use · Economic opportunity
 hero_visual: /projects/industrial-land
