@@ -1433,7 +1433,7 @@ html[data-a11y-text-spacing] p {
 /* Folder shortcuts supplement the ordinary site navigation. */
 .folder-navigation {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 0.75rem;
   margin-block: 1.5rem 2rem;
 }
@@ -1480,16 +1480,6 @@ html[data-a11y-text-spacing] p {
 .folder-link:hover svg,
 .folder-link:focus-visible svg {
   transform: translateY(-3px);
-}
-@media (max-width: 700px) {
-  .folder-navigation {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 360px) {
-  .folder-navigation {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .folder-link svg {
@@ -1554,5 +1544,37 @@ html[data-a11y-text-spacing] p {
 @media (max-width: 480px) {
   .folder-group-professional .folder-group-items {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile folder shortcuts: consistent two-column tiles and readable labels. */
+@media (max-width: 760px) {
+  .folder-navigation {
+    width: 100%;
+    min-width: 0;
+    gap: 1rem;
+  }
+  .folder-group-professional .folder-group-items,
+  .folder-group-interests .folder-group-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .folder-link {
+    min-width: 0;
+    min-height: 6rem;
+    padding: 0.5rem;
+    gap: 0.25rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    overflow-wrap: normal;
+  }
+  .folder-link svg,
+  .folder-group-interests .folder-link svg {
+    width: 3.5rem;
+    flex-shrink: 0;
+  }
+  .folder-link span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 }
