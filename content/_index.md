@@ -2,13 +2,13 @@
 title: Sukanya Sharma, AICP | Planning & Research
 name: Sukanya Sharma
 credential: AICP
-description: I work across housing, land use, and economic development—connecting research, policy, and regional collaboration to help communities put plans into practice.
+description: I am a regional planner working on housing, land use and economic development at the Metropolitan Area Planning Council (MAPC). This site brings together my professional work, research and writing.
 eyebrow: Urban & regional planning · Greater Boston
-hero_title: Planning places.
-hero_emphasis: Connecting systems.
+hero_title: Sukanya Sharma, AICP
+hero_emphasis: Urban planner
 primary_cta: Explore the work
-secondary_cta: About my practice
-art_label: From individual places to regional possibilities.
+secondary_cta: About
+art_label: Greater Boston
 art_caption: Housing · Land use · Economic opportunity
 focus_label: A practice across places and scales
 focus:
@@ -20,6 +20,12 @@ navigation:
     anchor: work
   - label: Archive
     anchor: archive
+  - label: Engagements
+    anchor: speaking
+  - label: Notes
+    anchor: notes
+  - label: Reading
+    anchor: reading
   - label: About
     anchor: about
   - label: Connect
@@ -51,4 +57,4 @@ ui:
   back: Back to the archive
 ---
 
-I work across housing, land use, and economic development—connecting research, policy, and regional collaboration to help communities put plans into practice.
+I am a regional planner working on housing, land use and economic development at the Metropolitan Area Planning Council (MAPC). This site brings together my professional work, research and writing.
