@@ -2299,9 +2299,6 @@ body {
   font: 1.65rem/1.3 var(--serif);
   margin: 2.5rem 0 0.75rem;
 }
-.standalone-about .expertise {
-  margin-top: 0;
-}
 
 /* Shared selected-folder indication: underline is retained without color perception. */
 .folder-link[aria-current] {
@@ -2334,13 +2331,22 @@ body {
 .standalone-speaking .media-coverage > h2 {
   color: var(--rust);
 }
-.standalone-about .expertise span {
-  background: var(--header-surface);
-  border: 1px solid var(--header-line);
-  border-radius: 0.25rem;
-  padding: 0.35rem 0.65rem;
+.practice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 2.5rem;
+  max-width: 38rem;
   margin: 0;
+  padding-inline-start: 1.25rem;
   color: var(--ink);
+}
+.practice-list li::marker {
+  color: var(--olive);
+}
+@media (max-width: 540px) {
+  .practice-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .standalone-about .career-row > div {
   font-weight: 600;
