@@ -16,6 +16,7 @@ focus:
   - Public-sector planning
   - Applied research
   - Regional collaboration
+standalone_folders: true
 folder_groups:
   - label: Work
     style: professional
@@ -24,32 +25,42 @@ folder_groups:
         anchor: archive
       - label: About Me
         anchor: about
+        page: /about
       - label: Academic Profile
         anchor: research
-      - label: Speaking & media
+        page: /academic-profile
+      - label: Speaking & Media
         anchor: speaking
+        page: /speaking
   - label: Other interests
     style: interests
     items:
       - label: Field Notes
         anchor: notes
+        page: /notes
       - label: Reading
         anchor: reading
+        page: /reading
 navigation:
   - label: Selected work
     anchor: work
   - label: Archive
     anchor: archive
-  - label: Engagements
+  - label: Speaking & Media
     anchor: speaking
+    page: /speaking
   - label: Field Notes
     anchor: notes
+    page: /notes
   - label: Reading
     anchor: reading
+    page: /reading
   - label: About Me
     anchor: about
+    page: /about
   - label: Academic Profile
     anchor: research
+    page: /academic-profile
   - label: Connect
     anchor: contact
 copyright: © 2026 Sukanya Sharma

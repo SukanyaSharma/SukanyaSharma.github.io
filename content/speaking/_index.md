@@ -1,5 +1,6 @@
 ---
-title: Speaking, engagements & media
+title: Speaking, Engagements & Media
+description: Selected professional engagements and public presentations on housing production, offsite construction, land use and zoning.
 eyebrow: Professional engagements
 media_heading: Media coverage
 media_items:

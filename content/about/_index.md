@@ -1,5 +1,7 @@
 ---
-title: About me
+title: About Me
+description: Background, areas of practice and career history of Sukanya Sharma, AICP.
+career_heading: Career history
 eyebrow: Background
 expertise:
   - Housing policy
