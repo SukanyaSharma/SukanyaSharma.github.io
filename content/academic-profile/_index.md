@@ -12,7 +12,7 @@ degrees:
     period: 2016–2018
     location: Urbana-Champaign, Illinois, United States
     logo: assets/universities/illinois.svg
-    description: '**GPA:** 3.91/4.00'
+    description: '*GPA: 3.91/4.00*'
     timeline:
       - period: '2017'
         type: Consulting · one semester
@@ -75,7 +75,7 @@ degrees:
     period: 2012–2016
     location: New Delhi, India
     logo: assets/universities/spa-delhi.svg
-    description: '**Gold Medal for Academic Excellence**'
+    description: '*Gold Medal for Academic Excellence*'
     timeline:
       - period: Summer 2014
         type: Summer internship
