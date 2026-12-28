@@ -27,6 +27,10 @@ def main():
     media_source = ROOT / "assets/projects"
     if media_source.exists():
         shutil.copytree(media_source, output / "projects", dirs_exist_ok=True)
+    # Publish editorial artwork independently of project work samples.
+    illustration_source = ROOT / "assets/illustrations"
+    if illustration_source.exists():
+        shutil.copytree(illustration_source, output / "illustrations", dirs_exist_ok=True)
     # Keep verified institutional marks in source and publish local copies.
     logo_output = output / "universities"
     if logo_output.exists():

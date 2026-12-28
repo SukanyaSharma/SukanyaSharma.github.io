@@ -2656,3 +2656,29 @@ body {
     border-inline-start-color: CanvasText;
   }
 }
+
+/* Standalone homepage art, separate from factual project work samples. */
+.hero-editorial-art {
+  width: min(100%, 27rem);
+  min-width: 0;
+  justify-self: end;
+  align-self: center;
+  margin: 0;
+}
+.hero-editorial-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+@media (max-width: 760px) {
+  .hero-editorial-art {
+    width: min(100%, 20rem);
+    justify-self: center;
+  }
+}
+@media print {
+  .hero-editorial-art {
+    display: none;
+  }
+}

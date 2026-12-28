@@ -10,7 +10,12 @@ primary_cta: Explore my work
 primary_cta_anchor: work
 art_label: Greater Boston
 art_caption: Housing · Land use · Economic opportunity
-hero_visual: /projects/industrial-land
+hero_art:
+  asset: assets/illustrations/urban-printmaking.webp
+  width: 960
+  height: 960
+  alt: Abstract printmaking illustration of curving paths, buildings and trees in olive, rust and ochre.
+  credit: AI-generated editorial illustration.
 focus:
   - Public-sector planning
   - Applied research
