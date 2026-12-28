@@ -2363,6 +2363,10 @@ body {
 .standalone-academic .education-level {
   color: var(--rust);
 }
+.standalone-academic .education-degree-description {
+  color: var(--olive);
+  font-size: 0.9375rem;
+}
 .standalone-academic .education-record > summary {
   background: var(--header-surface);
 }
@@ -2429,4 +2433,38 @@ body {
 }
 .career-duties li + li {
   margin-block-start: 0.65rem;
+}
+
+/* Background uses ordinary section links and native disclosures. */
+.standalone-background {
+  max-width: 68rem;
+}
+.background-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.background-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.background-block {
+  margin-top: 2.5rem;
+}
+.background-block > h2 {
+  color: var(--rust);
+  font: 1.65rem/1.3 var(--serif);
+  margin: 0 0 1rem;
+}
+.background-block > h3 {
+  font: 1.2rem/1.4 var(--serif);
+  margin: 0 0 0.75rem;
+}
+.standalone-background .career-line {
+  margin-top: 1.5rem;
 }

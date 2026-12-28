@@ -11,3 +11,5 @@ Keep visual provenance separate from Sukanya's contribution to each project. Pub
 Original industrial map asset: https://metrocommon.mapc.org/system/refinery/images/W1siZiIsIjIwMjMvMDIvMTAvbHo0djRjb25nX2ltYWdlMDA3LnBuZyJdXQ/image007.png
 
 Published project photography can replace the original cover graphics once the photographer, specific project and reuse terms are verified. Do not substitute a credit to MAPC for a photographer's credit, and do not assign a permissive license unless the source actually supplies one.
+
+Regional tourism business-density map: `regional-tourism-business-density.png` is the original 640 × 330 PNG from MAPC's [Regional Cultural Tourism Project — Regional Market Analysis](https://www.mapc.org/resource-library/regional-cultural-tourism/#One), downloaded unchanged on December 27, 2026. MAPC identifies the source as its [web-based regional tourism map](https://experience.arcgis.com/experience/399537a111ea40b3ba7fa87f38322998/). Original image: https://www.mapc.org/wp-content/uploads/2023/02/Map2.png. The original legend and attribution are retained; no permissive license or individual authorship is claimed.
