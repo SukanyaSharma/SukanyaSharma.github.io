@@ -61,9 +61,7 @@ def main():
     (output / "favicon.svg").write_text(
         f'{svg_open}<rect width="100" height="100" rx="10" fill="{color("accent")}"/>{mark}</svg>\n'
     )
-    print(
-        f"Generated CSS, JavaScript, five SVG illustrations, brand mark, and favicon in {output}"
-    )
+    print(f"Generated CSS, JavaScript, five SVG illustrations, brand mark, and favicon in {output}")
 
 
 if __name__ == "__main__":
