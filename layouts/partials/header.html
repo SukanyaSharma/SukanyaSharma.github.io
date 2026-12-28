@@ -1,4 +1,4 @@
 {{ $home := site.Home }}
 <a class="skip" href="#main">{{ $home.Params.ui.skip }}</a>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="{{ $home.RelPermalink }}"><img class="brand-mark" src="{{ "assets/brand.svg" | relURL }}" alt="" width="48" height="48"><span class="brand-name">{{ $home.Params.name }}, <span class="brand-credential">{{ $home.Params.credential }}</span></span></a>
-{{ if not .IsHome }}<nav class="nav" aria-label="{{ $home.Params.ui.navigation }}">{{ range $home.Params.navigation }}<a{{ if eq .anchor "contact" }} class="contact-nav"{{ end }} href="{{ if .page }}{{ (site.GetPage .page).RelPermalink }}{{ else }}{{ $home.RelPermalink }}#{{ .anchor }}{{ end }}">{{ .label }}</a>{{ end }}</nav>{{ end }}</div></header>
+</div></header>

@@ -346,9 +346,19 @@ test('folder navigation keeps projects on home and opens the five dedicated page
     ['Field Notes', 'notes/'],
     ['Reading', 'reading/'],
   ]) {
-    await page.goto(home);
     await folders.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(home + route);
     await expect(page.locator('main h1')).toBeVisible();
+    await expect(folders.getByRole('link')).toHaveCount(6);
+    await expect(folders.locator('svg')).toHaveCount(6);
+    await expect(folders.getByRole('link', { name: label, exact: true })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    await expect(folders.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute(
+      'href',
+      /\/#archive$/,
+    );
+    await expect(page.locator('.site-header .brand-mark')).toBeVisible();
   }
 });
