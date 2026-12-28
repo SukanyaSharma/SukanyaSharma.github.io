@@ -147,3 +147,5 @@ degrees:
         body: |
           - **[Spatial Implications of Rurban Mission in India — Indore District]({{< relref "/projects/rurban-mission-thesis" >}})** — Bachelor’s thesis examining the spatial implications of the Rurban Mission through a case study of Indore District.
 ---
+
+I've spent the past seven years working in urban and regional planning. Here's a little more about my professional journey, education and credentials.
