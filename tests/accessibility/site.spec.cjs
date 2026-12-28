@@ -17,7 +17,7 @@ async function audit(page, profile = 'normal') {
 }
 
 async function expandEducationWork(page) {
-  for (const group of await page.locator('#research details').all()) {
+  for (const group of await page.locator('#research details, .career-record').all()) {
     if ((await group.getAttribute('open')) === null)
       await group.locator(':scope > summary').click();
   }
@@ -28,7 +28,7 @@ for (const url of manifest.pages) {
     for (const width of manifest.widths) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(url);
-      if (url === academic) await expandEducationWork(page);
+      if (url === academic || url === home + 'about/') await expandEducationWork(page);
       const result = await audit(page);
       expect(result.layout, `Layout at ${width}px: ${url}`).toEqual([]);
       expect(result.violations, `axe violations at ${width}px: ${url}`).toEqual([]);
@@ -36,7 +36,7 @@ for (const url of manifest.pages) {
     for (const profile of ['text-200', 'text-spacing']) {
       await page.setViewportSize({ width: 320, height: 900 });
       await page.goto(url);
-      if (url === academic) await expandEducationWork(page);
+      if (url === academic || url === home + 'about/') await expandEducationWork(page);
       const result = await audit(page, profile);
       expect(result.layout, `${profile} at 320px: ${url}`).toEqual([]);
     }
@@ -360,5 +360,35 @@ test('folder navigation keeps projects on home and opens the five dedicated page
       /\/#archive$/,
     );
     await expect(page.locator('.site-header .brand-mark')).toBeVisible();
+  }
+});
+
+test('professional experience disclosures work with keyboard and no JavaScript', async ({
+  browser,
+}) => {
+  test.skip(!manifest.pages.includes(home + 'about/'), 'About page is not configured.');
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 900 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4175' + home + 'about/');
+    const records = page.locator('.career-record');
+    test.skip((await records.count()) === 0, 'Employer responsibilities are not configured.');
+    await expect(records).toHaveCount(3);
+    for (const record of await records.all()) {
+      const summary = record.locator('summary');
+      const duties = record.locator('.career-duties');
+      await expect(duties).toBeHidden();
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      await expect(duties).toBeVisible();
+      expect(await duties.locator('li').count()).toBeGreaterThan(0);
+      await page.keyboard.press('Enter');
+      await expect(duties).toBeHidden();
+    }
+  } finally {
+    await context.close();
   }
 });
