@@ -22,7 +22,7 @@ links:
   - label: Framingham final report
     url: https://framinghamma.gov/DocumentCenter/View/44105/Framingham-Local-Rapid-Recovery-Plan-Report
   - label: Revere final report
-    url: https://www.mass.gov/doc/revere-rrp-final/download
+    url: https://files.aptuitivcdn.com/GB7r14nbKy-1182/docs/ComDev/New%20Folder/Final-Revere-LRRP-Plan-2.mapc-1.pdf
 draft: false
 ---
 
