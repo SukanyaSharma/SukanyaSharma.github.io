@@ -10,7 +10,7 @@ expertise:
   - Research & analysis
   - Stakeholder engagement
 career:
-  - period: 2021–2022; 2022–present
+  - period: 2021–present
     organization: Metropolitan Area Planning Council
     description: Senior Regional Land Use Planner; previously Regional Planner II · Greater Boston
     duties:
