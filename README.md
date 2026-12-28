@@ -71,20 +71,20 @@ The result is `dist/sukanya-portfolio-source.zip`. It includes this README and t
 
 ## Where to edit
 
-| Change                                                                                 | Source                          |
-| -------------------------------------------------------------------------------------- | ------------------------------- |
-| Project narrative and metadata                                                         | `content/projects/<project>.md` |
-| Name, homepage introduction, navigation, shared labels                                 | `content/_index.md`             |
-| Selected work heading/description                                                      | `content/sections/selected.md`  |
-| Biography, expertise, and career history                                               | `content/sections/about.md`     |
-| Education                                                                              | `content/sections/education.md` |
-| Speaking                                                                               | `content/sections/speaking.md`  |
-| Contact copy and link                                                                  | `content/sections/contact.md`   |
-| Archive introduction                                                                   | `content/projects/_index.md`    |
-| **All colors, fonts, spacing, layouts, responsive behavior, and illustration palette** | **`styles/global.css`**         |
-| Page markup and reusable components                                                    | `layouts/`                      |
-| Generated graphic geometry                                                             | `scripts/generate_assets.py`    |
-| Filtering behavior                                                                     | `scripts/archive.js`            |
+| Change                                                                                 | Source                               |
+| -------------------------------------------------------------------------------------- | ------------------------------------ |
+| Project narrative and metadata                                                         | `content/projects/<project>.md`      |
+| Name, homepage introduction, navigation, shared labels                                 | `content/_index.md`                  |
+| Selected work heading/description                                                      | `content/sections/selected.md`       |
+| Biography, expertise, and career history                                               | `content/about/_index.md`            |
+| Education                                                                              | `content/academic-profile/_index.md` |
+| Speaking                                                                               | `content/speaking/_index.md`         |
+| Contact copy and link                                                                  | `content/sections/contact.md`        |
+| Archive introduction                                                                   | `content/projects/_index.md`         |
+| **All colors, fonts, spacing, layouts, responsive behavior, and illustration palette** | **`styles/global.css`**              |
+| Page markup and reusable components                                                    | `layouts/`                           |
+| Generated graphic geometry                                                             | `scripts/generate_assets.py`         |
+| Filtering behavior                                                                     | `scripts/archive.js`                 |
 
 Markdown files use YAML front matter between `---` lines for titles, dates, roles, categories, links, and other metadata. The narrative below it is ordinary Markdown. Hugo renders headings, emphasis, lists, tables, code blocks, and other supported Markdown directly. Raw HTML is disabled for content, so project files cannot introduce inline styling.
 
@@ -150,7 +150,7 @@ build: assets
     hugo --minify --cleanDestinationDir
 ```
 
-Education degree cards are rendered by `layouts/partials/education.html` from the `degrees` front matter in `content/sections/education.md`. Each degree can include a local logo, a location, a chronological `timeline` list, and expandable groups whose bodies use Markdown. Set `record_label` to keep the detailed chronology and work inside a collapsed native disclosure, leaving the degree summary visible. Timeline entries support `period`, `type`, `title`, `organization`, `location`, Markdown `description`, and a `project` page reference. They render as a vertical list with date labels; on narrow screens the dates stack above each entry. Date labels reflect the source precision and do not imply that overlapping roles occurred sequentially. Native `details` controls support touch and keyboard navigation without JavaScript. Store verified institutional SVGs in `assets/universities/` with their source notes; the asset generator copies them to `static/assets/universities/` without a network request.
+Education degree cards are rendered by `layouts/partials/education.html` from the `degrees` front matter in `content/academic-profile/_index.md`. Each degree can include a local logo, a location, a chronological `timeline` list, and expandable groups whose bodies use Markdown. Set `record_label` to keep the detailed chronology and work inside a collapsed native disclosure, leaving the degree summary visible. Timeline entries support `period`, `type`, `title`, `organization`, `location`, Markdown `description`, and a `project` page reference. They render as a vertical list with date labels; on narrow screens the dates stack above each entry. Date labels reflect the source precision and do not imply that overlapping roles occurred sequentially. Native `details` controls support touch and keyboard navigation without JavaScript. Store verified institutional SVGs in `assets/universities/` with their source notes; the asset generator copies them to `static/assets/universities/` without a network request.
 
 The `assets` recipe invokes `scripts/generate_assets.py`. It creates deterministic SVG illustrations and the favicon, copies the global CSS, and emits JavaScript from its source. All assets are reproducible without network access after tool installation. Shapes are abstract editorial artwork, not real project plans or research results. Graphic geometry is in the generator; its colors are controlled in CSS.
 
@@ -414,7 +414,7 @@ Whenever recipes, script names, output folders, prerequisites, lint/link-check c
 
 ## Notes, reading and engagements
 
-Edit `content/sections/notes.md` and `content/sections/reading.md` to add entries using Markdown headings, dates and links. Both sections appear on the homepage. Edit `content/sections/speaking.md` to add events; `tag` provides a static Conference, Public meeting, or Other label, while `event_type` retains the more specific type for the source record. Optional `scope`, `topics`, and `description` appear in the engagement list. Use invited roles only when confirmed. Every engagement is visible without a search or filter control. Add existing media coverage to `media_items` with `title`, `url`, `publication`, `author`, `date`, `iso_date`, `description`, and optional `related_links`. `media_heading` labels a full-width coverage section before the event list, rendered by `layouts/partials/engagements.html`. Keep the Markdown body to the section introduction so media is not squeezed into the summary column. Content changes require a review pull request.
+Add entries as Markdown under `content/notes/` and `content/reading/` using Markdown headings, dates and links. Each folder opens its own listing page. Edit `content/speaking/_index.md` to add events; `tag` provides a static Conference, Public meeting, or Other label, while `event_type` retains the more specific type for the source record. Optional `scope`, `topics`, and `description` appear in the engagement list. Use invited roles only when confirmed. Every engagement is visible without a search or filter control. Add existing media coverage to `media_items` with `title`, `url`, `publication`, `author`, `date`, `iso_date`, `description`, and optional `related_links`. `media_heading` labels a full-width coverage section before the event list, rendered by `layouts/partials/engagements.html`. Keep the Markdown body to the section introduction so media is not squeezed into the summary column. Content changes require a review pull request.
 
 ## Individual notes and reading entries
 
@@ -440,7 +440,7 @@ Topic selections have a checkmark, underline, contrasting background, and `aria-
 
 ## Homepage folder shortcuts
 
-Edit the `folder_groups` list in `content/_index.md` to change group labels, folder labels or destination anchors. The professional and interests styles distinguish the two groups through labels, layout, icon size and color. Each destination must exist on the homepage. Folder artwork is decorative SVG; links work without JavaScript. Existing navigation remains available.
+Edit the `folder_groups` list in `content/_index.md` to change group labels, folder labels or destinations. Set `page` to a dedicated Hugo page path, or omit it for a homepage `anchor`. Projects retains its homepage archive anchor beneath Selected Work, and the other folders link to dedicated pages. The professional and interests styles distinguish the groups through layout, icon size and color. Folder artwork is decorative SVG; links work without JavaScript. Existing navigation remains available.
 
 Project cards use the full project title. An optional `subtitle` in project Markdown frontmatter provides an italicized statement of project purpose; avoid unsupported outcomes or promotional claims.
 

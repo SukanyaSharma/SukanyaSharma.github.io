@@ -1,5 +1,6 @@
 ---
 title: Academic Profile
+description: Academic background, research and selected graduate and undergraduate work.
 eyebrow: Background
 degrees:
   - id: graduate-study
