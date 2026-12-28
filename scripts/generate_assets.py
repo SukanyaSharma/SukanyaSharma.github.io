@@ -89,19 +89,21 @@ def main():
             if command == "Z":
                 break
             if command == "C":
-                a, b, c, d, e, f = map(float, tokens[i:i + 6])
+                a, b, c, d, e, f = map(float, tokens[i : i + 6])
                 x, y = current
                 for step in range(1, 41):
                     t = step / 40
                     u = 1 - t
-                    points.append((
-                        u**3*x + 3*u*u*t*a + 3*u*t*t*c + t**3*e,
-                        u**3*y + 3*u*u*t*b + 3*u*t*t*d + t**3*f,
-                    ))
+                    points.append(
+                        (
+                            u**3 * x + 3 * u * u * t * a + 3 * u * t * t * c + t**3 * e,
+                            u**3 * y + 3 * u * u * t * b + 3 * u * t * t * d + t**3 * f,
+                        )
+                    )
                 current = (e, f)
                 i += 6
             elif command == "M":
-                current = tuple(map(float, tokens[i:i + 2]))
+                current = tuple(map(float, tokens[i : i + 2]))
                 points.append(current)
                 i += 2
             elif command == "V":
@@ -126,18 +128,17 @@ def main():
             )
             for left, right in zip(crossings[::2], crossings[1::2]):
                 start, end = max(0, round(left)), min(width, round(right))
-                pixels[(y * width + start) * 3:(y * width + end) * 3] = fill * (end - start)
+                pixels[(y * width + start) * 3 : (y * width + end) * 3] = fill * (end - start)
 
     def chunk(kind, data):
         return (
-            struct.pack(">I", len(data)) + kind + data
-            + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+            struct.pack(">I", len(data))
+            + kind
+            + data
+            + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
         )
 
-    rows = b"".join(
-        b"\x00" + pixels[y * width * 3:(y + 1) * width * 3]
-        for y in range(height)
-    )
+    rows = b"".join(b"\x00" + pixels[y * width * 3 : (y + 1) * width * 3] for y in range(height))
     (output / "social-logo.png").write_bytes(
         b"\x89PNG\r\n\x1a\n"
         + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
