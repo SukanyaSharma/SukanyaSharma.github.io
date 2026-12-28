@@ -304,6 +304,25 @@ button {
   gap: 2.5rem;
   font-size: 0.875rem;
 }
+.focus-strip div:only-child {
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem 1.25rem;
+  color: var(--olive);
+}
+@media (min-width: 761px) {
+  .focus-strip div:only-child span + span::before {
+    content: '';
+    display: inline-block;
+    width: 0.25rem;
+    height: 0.25rem;
+    margin-inline-end: 1.25rem;
+    vertical-align: 0.15em;
+    border-radius: 50%;
+    background: var(--rust);
+  }
+}
 .section {
   padding: 5.5rem 0;
 }
