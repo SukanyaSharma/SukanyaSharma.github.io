@@ -1,0 +1,3 @@
+{{ with site.GetPage "/sections/contact" }}
+<section id="contact" class="contact" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="eyebrow">{{ .Params.eyebrow }}</p><h2 id="contact-title">{{ .Title }}</h2>{{ .Content }}</div><a class="button" href="{{ .Params.link_url }}">{{ .Params.link_label }}</a></div></section>
+{{ end }}

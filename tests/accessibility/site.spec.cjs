@@ -412,6 +412,19 @@ test('Background groups experience, education, and credentials without duplicati
   await expect(page).toHaveURL(academic + '#research');
 });
 
+test('contact links are consistent on home, About Me, and Background', async ({ page }) => {
+  for (const route of [home, home + 'about/', academic]) {
+    await page.goto(route);
+    const contact = page.locator('main #contact');
+    await expect(contact).toHaveCount(1);
+    await expect(contact.getByRole('heading', { level: 2 })).toHaveText('Let’s connect.');
+    const link = contact.getByRole('link', { name: 'Connect on LinkedIn' });
+    await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/sharma-sukanya/');
+    await link.focus();
+    await expect(link).toBeFocused();
+  }
+});
+
 test('About profile preserves reading order and accessible emphasis', async ({ page }) => {
   const about = home + 'about/';
   test.skip(!manifest.pages.includes(about), 'About page is not configured.');

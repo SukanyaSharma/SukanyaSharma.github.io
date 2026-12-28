@@ -1,5 +1,5 @@
 {{ define "main" }}
-<main id="main" tabindex="-1" class="wrap standalone-section standalone-background standalone-academic">
+<main id="main" tabindex="-1"><div class="wrap standalone-section standalone-background standalone-academic">
   <h1>{{ .Title }}</h1>
   <nav class="background-jump" aria-label="Background sections">
     <a href="#experience">{{ .Params.career_heading }}</a>
@@ -22,5 +22,5 @@
     <h2 id="credentials-title">{{ .Params.credentials_heading }}</h2>
     <div class="background-paper"><p>{{ .Params.credential }}</p></div>
   </section>
-</main>
+</div>{{ partial "contact.html" . }}</main>
 {{ end }}
