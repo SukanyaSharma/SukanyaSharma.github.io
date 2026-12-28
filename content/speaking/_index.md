@@ -72,6 +72,26 @@ events:
     tag: Public meeting
     topics: [Zoning, Land use]
     url: https://stoughton.org/AgendaCenter/ViewFile/Minutes/_02222024-4297#page=3
+  - year: '2023'
+    title: Campanelli Industrial Rezoning Study
+    event: Stoughton Planning Board · June 8
+    role: Presenter
+    project: /projects/stoughton-campanelli
+    scope: Local
+    event_type: Public meeting
+    tag: Public meeting
+    topics: [Zoning, Land use, Economic development]
+    url: https://stoughton.org/DocumentCenter/View/2085/Campanelli-Presentation-6-8-23-PDF
+  - year: '2022'
+    title: Marshfield Economic Development Plan — Project Kickoff
+    event: Marshfield Planning Board · May 23
+    role: Co-presenter
+    project: /projects/marshfield-economic-development
+    scope: Local
+    event_type: Public meeting
+    tag: Public meeting
+    topics: [Economic development, Land use]
+    url: https://cms3.revize.com/revize/marshfield/mn_05232022_-_approved.pdf
 ---
 
 Selected professional engagements and public presentations on housing production, offsite construction, land use and zoning.

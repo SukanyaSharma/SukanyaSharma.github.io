@@ -1,7 +1,7 @@
 ---
 title: Local Action Units Resource Guide
 subtitle: Strengthening municipal capacity to administer locally created affordable housing
-description: A resource guide for municipalities on the administration of Local Action Units (LAUs), with a focus on rental units, municipal administrative capacity, rent increases and tenant protections.
+description: A resource guide for municipalities, informed by research and engagement with 14 communities, addressing the administration of Local Action Units (LAUs), rent increases, tenant protections and municipal capacity.
 category: Housing
 experience_type: Professional
 period: 2024–2025
@@ -28,6 +28,8 @@ skills:
 links:
   - label: Explore the resource guide
     url: https://mapc.ma/lau-resource-guide
+  - label: MARPA regional planning project showcase
+    url: https://www.mapc.org/wp-content/uploads/2026/03/MARPA-DLTA-Day-Projects.pdf
 draft: false
 ---
 
@@ -37,7 +39,9 @@ How can municipalities strengthen their capacity to administer and preserve loca
 
 ## Context
 
-Local Action Units connect local housing decisions with ongoing responsibilities for affordability. This project explored administrative capacity, rent increases, tenant protections, and the information municipalities need to manage these programs.
+Local Action Units are affordable homes created through local action without direct state financial subsidies or a comprehensive permit. Their long-term affordability depends in part on effective local administration. As rent increases can outpace tenant income growth, even income-restricted rental housing can present displacement risks. Municipalities also identified a need for practical tools to administer these homes consistently.
+
+The project brought together 14 communities to identify administrative challenges, explore rent increase practices and tenant protections, and consider ways to strengthen local capacity, including shared housing services.
 
 ## My contribution
 
@@ -48,10 +52,10 @@ Local Action Units connect local housing decisions with ongoing responsibilities
 ## Outputs & current status
 
 - Municipal resource guide published in 2025
-- Municipal focus groups and practitioner interviews
+- Research and engagement with 14 municipalities, including advisory group discussions and municipal focus groups, as well as practitioner interviews
 - Resource release webinar
 
-Guide published. The resource is an output of the project; long-term effects on local administration have not been measured here.
+The guide was published in 2025 and highlighted in the Massachusetts Association of Regional Planning Agencies’ 2026 regional planning project showcase. It gives municipalities a shared resource for improving LAU administration and protecting long-term affordability; effects on tenant displacement or local administrative capacity have not been measured here.
 
 ## Collaboration & credits
 
