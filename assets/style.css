@@ -2390,3 +2390,37 @@ body {
     outline-offset: -3px;
   }
 }
+
+/* Professional experience uses the same native disclosure treatment as academic work. */
+.career-record {
+  background: var(--white);
+}
+.career-record > summary {
+  background: var(--header-surface);
+}
+.career-record-heading {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.career-employer {
+  color: var(--ink);
+  font: 1.25rem/1.35 var(--serif);
+}
+.career-description {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.career-period {
+  color: var(--muted);
+  font: 400 0.875rem/1.5 var(--mono);
+}
+.career-duties {
+  max-width: 78ch;
+  padding-inline-start: 1.25rem;
+  margin: 0.5rem 0 0;
+}
+.career-duties li + li {
+  margin-block-start: 0.65rem;
+}
