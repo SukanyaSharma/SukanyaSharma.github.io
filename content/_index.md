@@ -11,7 +11,6 @@ primary_cta_anchor: work
 art_label: Greater Boston
 art_caption: Housing · Land use · Economic opportunity
 hero_visual: /projects/industrial-land
-focus_label: How I work
 focus:
   - Public-sector planning
   - Applied research
