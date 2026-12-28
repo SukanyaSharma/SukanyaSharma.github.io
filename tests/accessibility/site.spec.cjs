@@ -341,7 +341,7 @@ test('folder navigation keeps projects on home and opens the five dedicated page
   await expect(page.locator('#archive .archive-explorer')).toBeVisible();
   for (const [label, route] of [
     ['About Me', 'about/'],
-    ['Academic Profile', 'academic-profile/'],
+    ['Education', 'academic-profile/'],
     ['Speaking & Media', 'speaking/'],
     ['Field Notes', 'notes/'],
     ['Reading', 'reading/'],
