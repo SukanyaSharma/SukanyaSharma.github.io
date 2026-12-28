@@ -25,9 +25,9 @@ folder_groups:
       - label: About Me
         anchor: about
         page: /about
-      - label: Education
-        anchor: research
-        page: /academic-profile
+      - label: Background
+        anchor: background
+        page: /background
       - label: Speaking & Media
         anchor: speaking
         page: /speaking
@@ -57,9 +57,9 @@ navigation:
   - label: About Me
     anchor: about
     page: /about
-  - label: Education
-    anchor: research
-    page: /academic-profile
+  - label: Background
+    anchor: background
+    page: /background
   - label: Connect
     anchor: contact
 copyright: © 2026 Sukanya Sharma

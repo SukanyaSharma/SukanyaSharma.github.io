@@ -5,9 +5,7 @@ const manifest = JSON.parse(readFileSync('public/__qa/manifest.json', 'utf8'));
 const axePath = require.resolve('axe-core/axe.min.js');
 const checksPath = path.resolve('tests/accessibility/checks.js');
 const home = manifest.prefix + '/';
-const academic = manifest.pages.includes(home + 'academic-profile/')
-  ? home + 'academic-profile/'
-  : home;
+const academic = manifest.pages.includes(home + 'background/') ? home + 'background/' : home;
 const speaking = manifest.pages.includes(home + 'speaking/') ? home + 'speaking/' : home;
 
 async function audit(page, profile = 'normal') {
@@ -28,7 +26,7 @@ for (const url of manifest.pages) {
     for (const width of manifest.widths) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(url);
-      if (url === academic || url === home + 'about/') await expandEducationWork(page);
+      if (url === academic) await expandEducationWork(page);
       const result = await audit(page);
       expect(result.layout, `Layout at ${width}px: ${url}`).toEqual([]);
       expect(result.violations, `axe violations at ${width}px: ${url}`).toEqual([]);
@@ -36,7 +34,7 @@ for (const url of manifest.pages) {
     for (const profile of ['text-200', 'text-spacing']) {
       await page.setViewportSize({ width: 320, height: 900 });
       await page.goto(url);
-      if (url === academic || url === home + 'about/') await expandEducationWork(page);
+      if (url === academic) await expandEducationWork(page);
       const result = await audit(page, profile);
       expect(result.layout, `${profile} at 320px: ${url}`).toEqual([]);
     }
@@ -341,7 +339,7 @@ test('folder navigation keeps projects on home and opens the five dedicated page
   await expect(page.locator('#archive .archive-explorer')).toBeVisible();
   for (const [label, route] of [
     ['About Me', 'about/'],
-    ['Education', 'academic-profile/'],
+    ['Background', 'background/'],
     ['Speaking & Media', 'speaking/'],
     ['Field Notes', 'notes/'],
     ['Reading', 'reading/'],
@@ -366,14 +364,14 @@ test('folder navigation keeps projects on home and opens the five dedicated page
 test('professional experience disclosures work with keyboard and no JavaScript', async ({
   browser,
 }) => {
-  test.skip(!manifest.pages.includes(home + 'about/'), 'About page is not configured.');
+  test.skip(academic === home, 'Background page is not configured.');
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 320, height: 900 },
   });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4175' + home + 'about/');
+    await page.goto('http://127.0.0.1:4175' + academic);
     const records = page.locator('.career-record');
     test.skip((await records.count()) === 0, 'Employer responsibilities are not configured.');
     await expect(records).toHaveCount(3);
@@ -391,4 +389,25 @@ test('professional experience disclosures work with keyboard and no JavaScript',
   } finally {
     await context.close();
   }
+});
+
+test('Background groups experience, education, and credentials without duplicating the About page', async ({
+  page,
+}) => {
+  await page.goto(academic);
+  await expect(page.locator('main h1')).toHaveText('Background');
+  await expect(page.locator('#experience .career-record')).toHaveCount(3);
+  await expect(page.locator('#research .education-degree')).toHaveCount(2);
+  await expect(page.locator('#credentials')).toContainText(
+    'American Institute of Certified Planners',
+  );
+  for (const section of ['experience', 'research', 'credentials']) {
+    await page.locator(`.background-jump a[href="#${section}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+  }
+  await page.goto(home + 'about/');
+  await expect(page.locator('.career-record, .education-degree')).toHaveCount(0);
+  await page.goto(home + 'academic-profile/');
+  await page.getByRole('link', { name: 'View Education' }).click();
+  await expect(page).toHaveURL(academic + '#research');
 });

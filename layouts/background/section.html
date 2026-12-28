@@ -1,0 +1,23 @@
+{{ define "main" }}
+<main id="main" tabindex="-1" class="wrap standalone-section standalone-background standalone-academic">
+  <h1>{{ .Title }}</h1>
+  <nav class="background-jump" aria-label="Background sections">
+    <a href="#experience">{{ .Params.career_heading }}</a>
+    <a href="#research">{{ .Params.education_heading }}</a>
+    <a href="#credentials">{{ .Params.credentials_heading }}</a>
+  </nav>
+  <section class="background-block" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">{{ .Params.career_heading }}</h2>
+    <h3>{{ site.Home.Params.ui.skills }}</h3>
+    <ul class="practice-list">{{ range .Params.expertise }}<li>{{ . }}</li>{{ end }}</ul><div class="career-line">{{ range .Params.career }}{{ if .duties }}<details class="education-record career-record"><summary><span class="career-record-heading"><span class="career-employer">{{ .organization }}</span><span class="career-description">{{ .description }}</span><span class="career-period">{{ .period }}</span></span></summary><div class="education-record-content"><ul class="career-duties">{{ range .duties }}<li>{{ . }}</li>{{ end }}</ul></div></details>{{ else }}<div class="career-row"><time>{{ .period }}</time><div>{{ .organization }}<small>{{ .description }}</small></div></div>{{ end }}{{ end }}</div>
+  </section>
+  <section class="background-block" id="research" aria-labelledby="education-title">
+    <h2 id="education-title">{{ .Params.education_heading }}</h2>
+    <div class="education-content">{{ partial "education.html" . }}</div>
+  </section>
+  <section class="background-block" id="credentials" aria-labelledby="credentials-title">
+    <h2 id="credentials-title">{{ .Params.credentials_heading }}</h2>
+    <p>{{ .Params.credential }}</p>
+  </section>
+</main>
+{{ end }}
