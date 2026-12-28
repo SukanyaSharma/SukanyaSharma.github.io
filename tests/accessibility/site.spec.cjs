@@ -462,3 +462,19 @@ test('About profile preserves reading order and accessible emphasis', async ({ p
   await expect(link).toBeVisible();
   await expect(paragraphs.last()).toBeVisible();
 });
+
+test('homepage artwork is independent of the industrial land project map', async ({ page }) => {
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(home);
+    const art = page.locator('.hero-editorial-art');
+    await expect(art).toBeVisible();
+    const image = art.locator('img');
+    await expect(image).toHaveAttribute('src', /urban-printmaking\.webp$/);
+    await expect(image).toHaveAttribute('alt', /Abstract printmaking illustration/);
+    await expect(art.locator('figcaption')).toContainText('AI-generated editorial illustration.');
+    expect(await image.evaluate((node) => node.complete && node.naturalWidth > 0)).toBe(true);
+    await expect(page.locator('.hero img[src*="industrial-parcels"]')).toHaveCount(0);
+    await expect(page.locator('#work img[src*="industrial-parcels"]')).toHaveCount(1);
+  }
+});
