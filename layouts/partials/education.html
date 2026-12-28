@@ -7,7 +7,7 @@
       {{ with .logo }}<div class="education-logo"><img src="{{ . | relURL }}" alt="" width="64" height="72" decoding="async"></div>{{ end }}
       <div class="education-degree-heading">
         {{ with .level }}<p class="education-level">{{ . }}</p>{{ end }}
-        {{ if $page.IsSection }}<h2 id="{{ .id }}">{{ .title }}</h2>{{ else }}<h3 id="{{ .id }}">{{ .title }}</h3>{{ end }}
+        {{ if and $page.IsSection (ne $page.Section "background") }}<h2 id="{{ .id }}">{{ .title }}</h2>{{ else }}<h3 id="{{ .id }}">{{ .title }}</h3>{{ end }}
         <p>{{ .institution }}</p>
         <p class="education-degree-meta"><span>{{ .period }}</span>{{ with .location }}<span>{{ . }}</span>{{ end }}</p>
       </div>

@@ -1,3 +1,11 @@
 {{ define "main" }}
-<main id="main" tabindex="-1" class="wrap standalone-section standalone-academic"><h1>{{ .Title }}</h1><div id="research" class="education-content">{{ partial "education.html" . }}</div></main>
+{{ $background := site.GetPage "/background" }}
+<main id="main" tabindex="-1" class="wrap standalone-section standalone-academic">
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }} <a id="research" href="{{ $background.RelPermalink }}#research">View Education</a>.</p>
+  <ul>
+    <li><a id="graduate-study" href="{{ $background.RelPermalink }}#graduate-study">Graduate Studies</a></li>
+    <li><a id="undergraduate-study" href="{{ $background.RelPermalink }}#undergraduate-study">Undergraduate Studies</a></li>
+  </ul>
+</main>
 {{ end }}
