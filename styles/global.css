@@ -2363,6 +2363,10 @@ body {
 .standalone-academic .education-level {
   color: var(--rust);
 }
+.standalone-academic .education-degree-description {
+  color: var(--olive);
+  font-size: 0.9375rem;
+}
 .standalone-academic .education-record > summary {
   background: var(--header-surface);
 }
