@@ -3,7 +3,7 @@ title: About Me
 description: Personal introduction and planning interests of Sukanya Sharma, AICP.
 ---
 
-**I am an urban planner and _mother of two._** I love planning, and I’ve found that I most enjoy working at the regional scale. I’m drawn to the connections between communities: how decisions about housing, land, and jobs affect one another, and what communities can accomplish by working together.
+**I’m an urban planner and a _mother of two wonderful kids._** I love planning, and I’ve found that I most enjoy working at the regional scale. I’m drawn to the connections between communities: how decisions about housing, land, and jobs affect one another, and what communities can accomplish by working together.
 
 My background is in **economic and workforce development.** At the Champaign County Regional Planning Commission in Illinois, I worked on regional economic plans, industry research, and labor market analysis. Today, as a Senior Regional Land Use Planner at the Metropolitan Area Planning Council (MAPC), I work with cities and towns across Greater Boston on housing policy and zoning, with a focus on affordability, equity, and economic inclusion.
 
@@ -11,4 +11,4 @@ I co-manage the [Greater Boston Regional Offsite Construction Strategy](https://
 
 I also enjoy developing project proposals and writing grants. At MAPC, I’ve helped secure federal funding through **HUD’s PRO Housing program** and the **Economic Development Administration’s Good Jobs Challenge.**
 
-I grew up in India and studied planning at the School of Planning and Architecture in New Delhi before earning my Master of Urban Planning at the University of Illinois at Urbana-Champaign. I’m certified through the American Institute of Certified Planners (AICP). _My family and I now call Somerville home._
+I grew up in India and studied planning at the School of Planning and Architecture in New Delhi before earning my Master of Urban Planning at the University of Illinois at Urbana-Champaign. I’m certified through the American Institute of Certified Planners (AICP). _Today, my family and I call Somerville home, and I get to live, work, and raise my children in the very region I help plan for._

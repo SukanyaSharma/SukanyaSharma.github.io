@@ -438,8 +438,12 @@ test('About profile preserves reading order and accessible emphasis', async ({ p
   });
   await expect(page.getByRole('heading', { level: 1, name: 'About Me' })).toBeVisible();
   await expect(paragraphs).toHaveCount(5);
-  await expect(paragraphs.first()).toContainText('I am an urban planner and mother of two.');
-  await expect(paragraphs.last()).toContainText('My family and I now call Somerville home.');
+  await expect(paragraphs.first()).toContainText(
+    'I’m an urban planner and a mother of two wonderful kids.',
+  );
+  await expect(paragraphs.last()).toContainText(
+    'Today, my family and I call Somerville home, and I get to live, work, and raise my children in the very region I help plan for.',
+  );
   await expect(art).toHaveAttribute('aria-hidden', 'true');
   await link.focus();
   await expect(link).toBeFocused();
