@@ -18,6 +18,8 @@ skills:
 links:
   - label: Read the public project document
     url: https://www.townofholliston.us/DocumentCenter/View/1386/Economic-Development-Vision-Service-Model-Plan-PDF
+  - label: MAPC report and acknowledgments
+    url: https://www.mapc.org/wp-content/uploads/2024/01/Holliston-Economic-Development-Vision-Service-Model-Plan.pdf
 draft: false
 ---
 
@@ -27,7 +29,7 @@ MAPC worked with the Town of Holliston and its Economic Development Committee to
 
 ## My contribution
 
-Credited in the plan acknowledgments as a project contributor.
+Credited on page 2 of the plan as a member of MAPC’s Land Use team.
 
 ## Outputs & credits
 
