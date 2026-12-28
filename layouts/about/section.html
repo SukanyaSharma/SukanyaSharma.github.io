@@ -1,3 +1,3 @@
 {{ define "main" }}
-<main id="main" tabindex="-1" class="wrap standalone-section standalone-about"><h1>{{ .Title }}</h1><div class="about-copy">{{ .Content }}</div></main>
+<main id="main" tabindex="-1"><div class="wrap standalone-section standalone-about"><h1>{{ .Title }}</h1><div class="about-copy">{{ .Content }}</div></div>{{ partial "contact.html" . }}</main>
 {{ end }}
