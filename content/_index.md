@@ -106,4 +106,4 @@ ui:
   back: Back to the archive
 ---
 
-I am a regional planner working on housing, land use and economic development at the Metropolitan Area Planning Council (MAPC). This site brings together my professional work, research and writing.
+I am a regional planner working on housing, land use and economic development at the [Metropolitan Area Planning Council (MAPC)](https://www.mapc.org/aboutus/), a public regional planning agency serving 101 cities and towns across Greater Boston. Here, I share a little of what I do, what I think about, and what I'm learning along the way.
