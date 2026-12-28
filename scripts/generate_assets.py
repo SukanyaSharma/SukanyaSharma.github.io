@@ -65,6 +65,86 @@ def main():
     (output / "favicon.svg").write_text(
         f'{svg_open}<rect width="100" height="100" rx="10" fill="{color("accent")}"/>{mark}</svg>\n'
     )
+
+    # Raster social card: use the same vector paths as the header mark.
+    # PNG encoding uses only the standard library for reproducible builds.
+    import struct
+    import zlib
+
+    width, height = 1200, 630
+    scale = 3.6
+    offset_x, offset_y = 420, 135
+    background = bytes.fromhex(color("paper").lstrip("#"))
+    pixels = bytearray(background * width * height)
+    for path in ET.fromstring(f"{svg_open}{mark}</svg>"):
+        tokens = re.findall(r"[MCVHZ]|-?\d+(?:\.\d+)?", path.attrib["d"])
+        points = []
+        current = (0.0, 0.0)
+        command = ""
+        i = 0
+        while i < len(tokens):
+            if tokens[i].isalpha():
+                command = tokens[i]
+                i += 1
+            if command == "Z":
+                break
+            if command == "C":
+                a, b, c, d, e, f = map(float, tokens[i:i + 6])
+                x, y = current
+                for step in range(1, 41):
+                    t = step / 40
+                    u = 1 - t
+                    points.append((
+                        u**3*x + 3*u*u*t*a + 3*u*t*t*c + t**3*e,
+                        u**3*y + 3*u*u*t*b + 3*u*t*t*d + t**3*f,
+                    ))
+                current = (e, f)
+                i += 6
+            elif command == "M":
+                current = tuple(map(float, tokens[i:i + 2]))
+                points.append(current)
+                i += 2
+            elif command == "V":
+                current = (current[0], float(tokens[i]))
+                points.append(current)
+                i += 1
+            elif command == "H":
+                current = (float(tokens[i]), current[1])
+                points.append(current)
+                i += 1
+            else:
+                raise ValueError(f"Unsupported logo path command: {command}")
+        points = [(offset_x + x * scale, offset_y + y * scale) for x, y in points]
+        edges = list(zip(points, points[1:] + points[:1]))
+        fill = bytes.fromhex(path.attrib["fill"].lstrip("#"))
+        for y in range(height):
+            scan = y + 0.5
+            crossings = sorted(
+                x1 + (scan - y1) * (x2 - x1) / (y2 - y1)
+                for (x1, y1), (x2, y2) in edges
+                if min(y1, y2) <= scan < max(y1, y2)
+            )
+            for left, right in zip(crossings[::2], crossings[1::2]):
+                start, end = max(0, round(left)), min(width, round(right))
+                pixels[(y * width + start) * 3:(y * width + end) * 3] = fill * (end - start)
+
+    def chunk(kind, data):
+        return (
+            struct.pack(">I", len(data)) + kind + data
+            + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+        )
+
+    rows = b"".join(
+        b"\x00" + pixels[y * width * 3:(y + 1) * width * 3]
+        for y in range(height)
+    )
+    (output / "social-logo.png").write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(rows, 9))
+        + chunk(b"IEND", b"")
+    )
+
     print(f"Generated CSS, JavaScript, five SVG illustrations, brand mark, and favicon in {output}")
 
 
