@@ -67,6 +67,8 @@
   --deep: #252b29;
   --muted: #555b52;
   --paper: #f7f3ea;
+  --header-surface: #e7e9dd;
+  --header-line: #cbd0bf;
   --line: #d4cbbb;
   --accent: #e5e5d5;
   --rust: #9c442f;
@@ -139,8 +141,8 @@ button {
   top: 1rem;
 }
 .site-header {
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  background: var(--header-surface);
+  border-bottom: 1px solid var(--header-line);
 }
 .header-inner {
   min-height: 6rem;
@@ -152,15 +154,30 @@ button {
   gap: 2rem;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  max-width: 100%;
   text-decoration: none;
-  font: 1.55rem var(--serif);
+  font: 500 2rem/1.2 var(--serif);
   letter-spacing: -0.04em;
   white-space: normal;
 }
-.brand span {
-  font: 0.875rem var(--sans);
-  letter-spacing: 0.03em;
-  margin-left: 0.5rem;
+.brand-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+}
+.brand-name {
+  min-width: 0;
+}
+.brand-credential {
+  color: var(--olive);
+  font: 500 0.95rem var(--mono);
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 .nav {
   display: flex;
@@ -915,9 +932,14 @@ button {
     padding: 1rem 0;
   }
   .brand {
-    font-size: 1.4rem;
+    gap: 0.65rem;
+    font-size: clamp(1.3rem, 5.5vw, 1.75rem);
   }
-  .brand span {
+  .brand-mark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .brand-credential {
     font-size: 0.875rem;
   }
   .nav {

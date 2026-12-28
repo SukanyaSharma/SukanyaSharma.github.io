@@ -88,6 +88,7 @@ with tempfile.TemporaryDirectory(prefix="portfolio-build-") as temporary:
     )
     assert "New research category" in index, "Archive did not discover the category"
     assert "/portfolio/assets/style.css" in page, "Stylesheet escaped repository subpath"
+    assert "/portfolio/assets/brand.svg" in page, "Brand mark escaped repository subpath"
     assert "/portfolio/projects/maintenance-example/" in index, (
         "Project link escaped repository subpath"
     )

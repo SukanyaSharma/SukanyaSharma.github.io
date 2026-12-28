@@ -49,7 +49,7 @@ just assets
 | `static/assets/style.css`                                                              | `styles/global.css`                                            |
 | `static/assets/filter.js`                                                              | `scripts/archive.js`                                           |
 | `static/assets/housing.svg`, `guide.svg`, `industry.svg`, `zoning.svg`, `research.svg` | Geometry in `scripts/generate_assets.py`; colors in global CSS |
-| `static/assets/favicon.svg`                                                            | Generator geometry; `--ink` and `--accent` in global CSS       |
+| `static/assets/brand.svg`, `static/assets/favicon.svg`                                 | Generator geometry; `--olive`, `--rust`, `--accent` in CSS     |
 | `public/`                                                                              | Hugo renders Markdown/templates and copies generated assets    |
 
 To prove the output can be recreated from source, remove generated files and rebuild:
