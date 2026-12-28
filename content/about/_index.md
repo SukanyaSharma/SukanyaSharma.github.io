@@ -11,4 +11,4 @@ I co-manage the [Greater Boston Regional Offsite Construction Strategy](https://
 
 I also enjoy developing project proposals and writing grants. At MAPC, I’ve helped secure federal funding through **HUD’s PRO Housing program** and the **Economic Development Administration’s Good Jobs Challenge.**
 
-I grew up in India and studied planning at the School of Planning and Architecture in New Delhi before earning my Master of Urban Planning at the University of Illinois at Urbana-Champaign. I’m certified through the American Institute of Certified Planners (AICP). *My family and I now call Somerville home.*
+I grew up in India and studied planning at the School of Planning and Architecture in New Delhi before earning my Master of Urban Planning at the University of Illinois at Urbana-Champaign. I’m certified through the American Institute of Certified Planners (AICP). _My family and I now call Somerville home._
