@@ -410,7 +410,9 @@ test('Background groups experience, education, and credentials without duplicati
     ['research', 'Education'],
     ['credentials', 'Professional Credentials'],
   ]) {
-    await expect(page.locator(`#${section}`).getByRole('heading', { level: 2 })).toHaveText(heading);
+    await expect(page.locator(`#${section}`).getByRole('heading', { level: 2 })).toHaveText(
+      heading,
+    );
   }
   await page.goto(home + 'about/');
   await expect(page.locator('.career-record, .education-degree')).toHaveCount(0);
