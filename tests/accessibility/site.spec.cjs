@@ -424,3 +424,37 @@ test('contact links are consistent on home, About Me, and Background', async ({ 
     await expect(link).toBeFocused();
   }
 });
+
+test('About profile preserves reading order and accessible emphasis', async ({ page }) => {
+  const about = home + 'about/';
+  test.skip(!manifest.pages.includes(about), 'About page is not configured.');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(about);
+  const copy = page.locator('.about-editorial');
+  const paragraphs = copy.locator(':scope > p');
+  const art = copy.locator('.about-art');
+  const link = copy.getByRole('link', {
+    name: 'Greater Boston Regional Offsite Construction Strategy',
+  });
+  await expect(page.getByRole('heading', { level: 1, name: 'About Me' })).toBeVisible();
+  await expect(paragraphs).toHaveCount(5);
+  await expect(paragraphs.first()).toContainText('I am an urban planner and mother of two.');
+  await expect(paragraphs.last()).toContainText('My family and I now call Somerville home.');
+  await expect(art).toHaveAttribute('aria-hidden', 'true');
+  await link.focus();
+  await expect(link).toBeFocused();
+  expect(await link.evaluate((node) => getComputedStyle(node).textDecorationLine)).toContain(
+    'underline',
+  );
+  const first = await paragraphs.nth(1).boundingBox();
+  const second = await paragraphs.nth(2).boundingBox();
+  expect(first.x + first.width).toBeLessThanOrEqual(second.x + 1);
+  await page.setViewportSize({ width: 320, height: 900 });
+  const mobileFirst = await paragraphs.nth(1).boundingBox();
+  const mobileSecond = await paragraphs.nth(2).boundingBox();
+  expect(mobileFirst.y + mobileFirst.height).toBeLessThanOrEqual(mobileSecond.y + 1);
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(art).toBeHidden();
+  await expect(link).toBeVisible();
+  await expect(paragraphs.last()).toBeVisible();
+});
