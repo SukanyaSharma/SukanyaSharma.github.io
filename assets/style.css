@@ -714,7 +714,7 @@ button {
   font-size: 0.875rem;
   color: var(--muted);
 }
-.talk-row h3 {
+.talk-row :is(h2, h3) {
   font: 1.4rem var(--serif);
   margin: 0 0 0.25rem;
 }
@@ -1091,7 +1091,7 @@ button {
   .talk-row .talk-role {
     grid-column: 2;
   }
-  .talk-row h3 {
+  .talk-row :is(h2, h3) {
     font-size: 1.25rem;
   }
   .contact {
@@ -1316,7 +1316,7 @@ button {
   font-weight: 700;
   margin: 0 0 0.25rem;
 }
-.education-degree-heading h3 {
+.education-degree-heading :is(h2, h3) {
   margin: 0 0 0.35rem;
   font-size: 1.25rem;
 }
@@ -1383,7 +1383,7 @@ button {
   color: var(--deep);
   background: var(--white);
 }
-.education-milestone h4 {
+.education-milestone :is(h3, h4) {
   margin: 0 0 0.4rem;
   font-size: 1rem;
   line-height: 1.5;
@@ -2025,7 +2025,7 @@ html[data-a11y-text-spacing] p {
   width: 100%;
   min-width: 0;
 }
-.media-coverage > h3 {
+.media-coverage > :is(h2, h3) {
   margin: 0 0 1rem;
   font: 1.6rem var(--serif);
 }
@@ -2047,7 +2047,7 @@ html[data-a11y-text-spacing] p {
   font-size: 0.9rem;
   font-weight: 700;
 }
-.media-card h4 {
+.media-card :is(h3, h4) {
   max-width: 45ch;
   margin: 0 0 0.75rem;
   font: 1.7rem/1.35 var(--serif);
@@ -2074,7 +2074,7 @@ html[data-a11y-text-spacing] p {
   .media-card {
     padding: 1.25rem;
   }
-  .media-card h4 {
+  .media-card :is(h3, h4) {
     font-size: 1.4rem;
   }
 }
@@ -2270,4 +2270,32 @@ body {
 }
 .hero-work-link:hover {
   color: var(--ink);
+}
+
+/* Dedicated portfolio pages retain the same editorial typography. */
+.standalone-section > .talks {
+  border-top: 0;
+  padding: 0;
+}
+.standalone-section .section-head h1 {
+  margin: 0;
+  font: clamp(2.2rem, 4.2vw, 3rem)/1.15 var(--serif);
+}
+.standalone-about {
+  max-width: 58rem;
+}
+.standalone-about .about-copy > p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0 0 1.5rem;
+}
+.standalone-about .career-line {
+  margin-top: 0.75rem;
+}
+.standalone-about h2 {
+  font: 1.65rem/1.3 var(--serif);
+  margin: 2.5rem 0 0.75rem;
+}
+.standalone-about .expertise {
+  margin-top: 0;
 }
