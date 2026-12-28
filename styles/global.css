@@ -1706,7 +1706,13 @@ html[data-a11y-text-spacing] p {
 
 /* Restrained editorial layout. */
 .hero h1 {
-  font-size: clamp(2.4rem, 4.5vw, 4.5rem);
+  font-size: clamp(2.2rem, 3.9vw, 3.9rem);
+}
+.hero-title-credential {
+  color: var(--muted);
+  font: 500 clamp(0.875rem, 0.44em, 1.2rem)/1.2 var(--mono);
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 .hero-title-emphasis {
   font-size: 0.55em;
