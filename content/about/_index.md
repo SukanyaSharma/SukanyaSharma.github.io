@@ -1,24 +1,38 @@
 ---
 title: About Me
-description: Background, areas of practice and career history of Sukanya Sharma, AICP.
-career_heading: Career history
+description: Background, areas of practice and professional experience of Sukanya Sharma, AICP.
+career_heading: Professional experience
 eyebrow: Background
 expertise:
   - Housing policy
   - Land use & zoning
   - Economic development
   - Research & analysis
-  - Partner coordination
+  - Stakeholder engagement
 career:
-  - period: 2021–2022; 2022–present
+  - period: 2021–present
     organization: Metropolitan Area Planning Council
-    description: Housing, land use, and economic development · Greater Boston
+    description: Senior Regional Land Use Planner; previously Regional Planner II · Greater Boston
+    duties:
+      - Co-manage the HUD PRO Housing-funded Greater Boston Regional Offsite Construction Strategy, working with municipalities, state agencies, industry and workforce partners to strengthen the regional offsite construction ecosystem.
+      - Lead and contribute to housing and land use projects, including master planning, corridor zoning studies, mapping and housing policy research. Supported MBTA Communities Section 3A implementation through zoning capacity analysis and compliance modeling.
+      - Managed development of the Local Action Units Resource Guide, a resource for municipalities administering locally restricted affordable housing.
+      - Supported strategic grant development, including successful applications for HUD PRO Housing and EDA's Good Jobs Challenge.
+      - Facilitated cross-municipal collaboration and stakeholder engagement through regional and subregional planning, including the South Shore Coalition.
+      - Earlier work at MAPC focused on economic recovery, workforce development, downtown planning and industrial land supply and demand research.
   - period: 2019–2021
     organization: Champaign County Regional Planning Commission
-    description: Economic and workforce development · Illinois
+    description: Economic Development Planner & Workforce Development Specialist · Urbana, Illinois
+    duties:
+      - Prepared regional economic development plans for a six-county region and analyzed target industries and workforce development activities.
+      - Conducted labor-shed analysis and business needs assessments through a state-funded Workforce Innovation Grant.
+      - Led preparation of market and labor studies, contributed to housing studies and conducted policy analysis and strategic planning for economic and community development.
   - period: 2018–2019
     organization: Gies College of Business, University of Illinois
-    description: Academic professional · Online learning development
+    description: Academic Professional, Office of E-learning · Urbana-Champaign, Illinois
+    duties:
+      - Worked with faculty to adapt in-person courses for blended and online delivery and support the use of technology in teaching.
+      - Worked with instructors across multiple semesters to design, develop and evaluate real estate valuation course content.
 ---
 
 I am an urban planner and mother of two. I love planning, and I’ve found that I most enjoy working at the regional scale. I’m drawn to the connections between communities: how decisions about housing, land, and jobs affect one another, and what communities can accomplish by working together.
