@@ -25,7 +25,7 @@ folder_groups:
       - label: About Me
         anchor: about
         page: /about
-      - label: Academic Profile
+      - label: Education
         anchor: research
         page: /academic-profile
       - label: Speaking & Media
@@ -57,7 +57,7 @@ navigation:
   - label: About Me
     anchor: about
     page: /about
-  - label: Academic Profile
+  - label: Education
     anchor: research
     page: /academic-profile
   - label: Connect
