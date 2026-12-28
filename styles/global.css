@@ -2152,6 +2152,9 @@ body {
   margin-block-start: 0.7rem;
   overflow-wrap: anywhere;
 }
+.featured-grid .card-figure .visual-credit {
+  font-size: 0.75rem;
+}
 .visual-credit a {
   color: var(--rust);
 }
