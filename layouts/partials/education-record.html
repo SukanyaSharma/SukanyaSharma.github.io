@@ -12,7 +12,7 @@
         <div class="education-milestone-date">{{ .period }}</div>
         <div class="education-milestone-body">
           {{ with .type }}<p class="education-milestone-type">{{ . }}</p>{{ end }}
-          <h4>{{ .title }}</h4>
+          {{ if $page.IsSection }}<h3>{{ .title }}</h3>{{ else }}<h4>{{ .title }}</h4>{{ end }}
           {{ with .organization }}<p class="education-milestone-organization">{{ . }}</p>{{ end }}
           {{ with .location }}<p class="education-milestone-location">{{ . }}</p>{{ end }}
           {{ with .description }}<div>{{ $page.RenderString (dict "display" "block") . }}</div>{{ end }}

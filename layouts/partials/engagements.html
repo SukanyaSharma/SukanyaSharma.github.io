@@ -1,16 +1,16 @@
 <section id="speaking" class="section talks" aria-labelledby="speaking-title">
   <div class="section-head">
-    <div><p class="eyebrow">{{ .Params.eyebrow }}</p><h2 id="speaking-title">{{ .Title }}</h2></div>
+    <div><p class="eyebrow">{{ .Params.eyebrow }}</p>{{ if .IsSection }}<h1 id="speaking-title">{{ .Title }}</h1>{{ else }}<h2 id="speaking-title">{{ .Title }}</h2>{{ end }}</div>
     <div class="section-summary">{{ .Content }}</div>
   </div>
   {{ with .Params.media_items }}
   <section id="media" class="media-coverage" aria-labelledby="media-title">
-    <h3 id="media-title">{{ $.Params.media_heading }}</h3>
+    {{ if $.IsSection }}<h2 id="media-title">{{ $.Params.media_heading }}</h2>{{ else }}<h3 id="media-title">{{ $.Params.media_heading }}</h3>{{ end }}
     <div class="media-list">
       {{ range . }}
       <article class="media-card" data-media-coverage>
         <p class="media-outlet">{{ .publication }}</p>
-        <h4><a href="{{ .url }}">{{ .title }}</a></h4>
+        {{ if $.IsSection }}<h3><a href="{{ .url }}">{{ .title }}</a></h3>{{ else }}<h4><a href="{{ .url }}">{{ .title }}</a></h4>{{ end }}
         <p class="media-byline">{{ with .author }}{{ . }} · {{ end }}<time datetime="{{ .iso_date }}">{{ .date }}</time></p>
         <div class="media-description">{{ $.RenderString (dict "display" "block") .description }}</div>
         {{ with .related_links }}<div class="media-links">{{ range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>{{ end }}
@@ -25,7 +25,7 @@
       <time>{{ .year }}</time>
       <div>
         <span class="engagement-tag">{{ .tag | default .event_type }}</span>
-        <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        {{ if $.IsSection }}<h2>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h2>{{ else }}<h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>{{ end }}
         <p>{{ .event }}</p>
         {{ $meta := slice }}{{ with .scope }}{{ $meta = $meta | append . }}{{ end }}{{ range .topics }}{{ $meta = $meta | append . }}{{ end }}
         {{ with $meta }}<p class="engagement-meta">{{ delimit . " · " }}</p>{{ end }}

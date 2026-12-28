@@ -1,0 +1,3 @@
+{{ define "main" }}
+<main id="main" tabindex="-1" class="wrap standalone-section standalone-about"><p class="eyebrow">{{ .Params.eyebrow }}</p><h1>{{ .Title }}</h1><div class="about-copy">{{ .Content }}</div><h2>{{ site.Home.Params.ui.skills }}</h2><div class="expertise">{{ range .Params.expertise }}<span>{{ . }}</span>{{ end }}</div><h2>{{ .Params.career_heading }}</h2><div class="career-line">{{ range .Params.career }}<div class="career-row"><time>{{ .period }}</time><div>{{ .organization }}<small>{{ .description }}</small></div></div>{{ end }}</div></main>
+{{ end }}

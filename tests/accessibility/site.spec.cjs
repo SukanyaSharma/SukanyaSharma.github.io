@@ -5,6 +5,10 @@ const manifest = JSON.parse(readFileSync('public/__qa/manifest.json', 'utf8'));
 const axePath = require.resolve('axe-core/axe.min.js');
 const checksPath = path.resolve('tests/accessibility/checks.js');
 const home = manifest.prefix + '/';
+const academic = manifest.pages.includes(home + 'academic-profile/')
+  ? home + 'academic-profile/'
+  : home;
+const speaking = manifest.pages.includes(home + 'speaking/') ? home + 'speaking/' : home;
 
 async function audit(page, profile = 'normal') {
   await page.addScriptTag({ path: axePath });
@@ -24,7 +28,7 @@ for (const url of manifest.pages) {
     for (const width of manifest.widths) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(url);
-      if (url === home) await expandEducationWork(page);
+      if (url === academic) await expandEducationWork(page);
       const result = await audit(page);
       expect(result.layout, `Layout at ${width}px: ${url}`).toEqual([]);
       expect(result.violations, `axe violations at ${width}px: ${url}`).toEqual([]);
@@ -32,7 +36,7 @@ for (const url of manifest.pages) {
     for (const profile of ['text-200', 'text-spacing']) {
       await page.setViewportSize({ width: 320, height: 900 });
       await page.goto(url);
-      if (url === home) await expandEducationWork(page);
+      if (url === academic) await expandEducationWork(page);
       const result = await audit(page, profile);
       expect(result.layout, `${profile} at 320px: ${url}`).toEqual([]);
     }
@@ -86,7 +90,7 @@ test('education work expands and collapses with the keyboard without JavaScript'
   });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4175' + home);
+    await page.goto('http://127.0.0.1:4175' + academic);
     const records = page.locator('#research .education-record');
     const groups =
       (await records.count()) > 0 ? records : page.locator('#research .education-disclosure');
@@ -281,7 +285,7 @@ test('engagements have static tags and media is prominent across desktop and pho
   page,
   browser,
 }, testInfo) => {
-  await page.goto(home);
+  await page.goto(speaking);
   const media = page.locator('#media');
   test.skip((await media.count()) === 0, 'Structured media coverage is not configured.');
   await expect(page.locator('#speaking input, #speaking select, #speaking button')).toHaveCount(0);
@@ -293,7 +297,7 @@ test('engagements have static tags and media is prominent across desktop and pho
     expect(['Conference', 'Public meeting', 'Other']).toContain(await tag.innerText());
     expect(await tag.evaluate((node) => node.tagName)).toBe('SPAN');
   }
-  const original = page.locator('[data-media-coverage] h4 a');
+  const original = page.locator('[data-media-coverage] :is(h3, h4) a');
   await expect(original).toHaveAttribute('href', /masslive\.com/);
   await expect(page.locator('[data-media-coverage]')).toContainText('MassLive');
   await expect(page.locator('[data-media-coverage]')).toContainText('Scott Kirsner');
@@ -315,11 +319,36 @@ test('engagements have static tags and media is prominent across desktop and pho
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const noScript = await context.newPage();
-    await noScript.goto('http://127.0.0.1:4175' + home);
+    await noScript.goto('http://127.0.0.1:4175' + speaking);
     await expect(noScript.locator('#media')).toBeVisible();
     for (const entry of await noScript.locator('[data-engagement]').all())
       await expect(entry).toBeVisible();
   } finally {
     await context.close();
+  }
+});
+
+test('folder navigation keeps projects on home and opens the five dedicated pages', async ({
+  page,
+}) => {
+  test.skip(academic === home, 'Dedicated folder pages are not configured.');
+  await page.goto(home);
+  const folders = page.locator('.folder-navigation');
+  await expect(folders.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute(
+    'href',
+    '#archive',
+  );
+  await expect(page.locator('#archive .archive-explorer')).toBeVisible();
+  for (const [label, route] of [
+    ['About Me', 'about/'],
+    ['Academic Profile', 'academic-profile/'],
+    ['Speaking & Media', 'speaking/'],
+    ['Field Notes', 'notes/'],
+    ['Reading', 'reading/'],
+  ]) {
+    await page.goto(home);
+    await folders.getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL(home + route);
+    await expect(page.locator('main h1')).toBeVisible();
   }
 });
