@@ -1,5 +1,5 @@
 ---
-title: Selected work
+title: Selected Works
 eyebrow: Professional projects
 ---
 
