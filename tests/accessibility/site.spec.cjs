@@ -401,9 +401,16 @@ test('Background groups experience, education, and credentials without duplicati
   await expect(page.locator('#credentials')).toContainText(
     'American Institute of Certified Planners',
   );
-  for (const section of ['experience', 'research', 'credentials']) {
-    await page.locator(`.background-jump a[href="#${section}"]`).click();
-    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+  await expect(page.locator('.background-jump')).toHaveCount(0);
+  await expect(page.locator('main h1 + p')).toHaveText(
+    /I['’]ve spent the past seven years working in urban and regional planning\. Here['’]s a little more about my professional journey, education and credentials\./,
+  );
+  for (const [section, heading] of [
+    ['experience', 'Professional Experience'],
+    ['research', 'Education'],
+    ['credentials', 'Professional Credentials'],
+  ]) {
+    await expect(page.locator(`#${section}`).getByRole('heading', { level: 2 })).toHaveText(heading);
   }
   await page.goto(home + 'about/');
   await expect(page.locator('.career-record, .education-degree')).toHaveCount(0);
