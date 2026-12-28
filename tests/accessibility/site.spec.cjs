@@ -412,7 +412,7 @@ test('Background groups experience, education, and credentials without duplicati
   await expect(page).toHaveURL(academic + '#research');
 });
 
-test('About editorial profile preserves reading order and accessible emphasis', async ({ page }) => {
+test('About profile preserves reading order and accessible emphasis', async ({ page }) => {
   const about = home + 'about/';
   test.skip(!manifest.pages.includes(about), 'About page is not configured.');
   await page.setViewportSize({ width: 1440, height: 900 });
