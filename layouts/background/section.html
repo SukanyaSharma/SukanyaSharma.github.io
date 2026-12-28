@@ -1,11 +1,7 @@
 {{ define "main" }}
 <main id="main" tabindex="-1"><div class="wrap standalone-section standalone-background standalone-academic">
   <h1>{{ .Title }}</h1>
-  <nav class="background-jump" aria-label="Background sections">
-    <a href="#experience">{{ .Params.career_heading }}</a>
-    <a href="#research">{{ .Params.education_heading }}</a>
-    <a href="#credentials">{{ .Params.credentials_heading }}</a>
-  </nav>
+  {{ .Content }}
   <section class="background-block" id="experience" aria-labelledby="experience-title">
     <h2 id="experience-title">{{ .Params.career_heading }}</h2>
     <div class="background-paper">
